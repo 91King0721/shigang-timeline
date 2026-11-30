@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T14:28:29Z",
+  "title": "Design System: 中国近现代史纲要 · 1949中心时间轴背诵工作台",
+  "extensions": {
+    "colorMeta": {
+      "chrome-navy": {
+        "role": "primary",
+        "displayName": "深海军蓝结构主色 (Chrome Navy)",
+        "canonical": "oklch(31.4% 0.068 255)",
+        "tonalRamp": [
+          "oklch(16% 0.029 255)",
+          "oklch(28% 0.046 255)",
+          "oklch(40% 0.060 255)",
+          "oklch(52% 0.068 255)",
+          "oklch(64% 0.063 255)",
+          "oklch(76% 0.046 255)",
+          "oklch(86% 0.027 255)",
+          "oklch(95% 0.014 255)"
+        ]
+      },
+      "chrome-navy-deep": {
+        "role": "primary",
+        "displayName": "深海凹槽底色 (Abyssal Navy)",
+        "canonical": "oklch(25.8% 0.054 255)",
+        "tonalRamp": [
+          "oklch(16% 0.023 255)",
+          "oklch(28% 0.037 255)",
+          "oklch(40% 0.048 255)",
+          "oklch(52% 0.054 255)",
+          "oklch(64% 0.050 255)",
+          "oklch(76% 0.037 255)",
+          "oklch(86% 0.022 255)",
+          "oklch(95% 0.011 255)"
+        ]
+      },
+      "chrome-navy-border": {
+        "role": "primary",
+        "displayName": "深海军蓝细边框 (Navy Chrome Hairline)",
+        "canonical": "oklch(40.4% 0.082 254)",
+        "tonalRamp": [
+          "oklch(16% 0.034 254)",
+          "oklch(28% 0.056 254)",
+          "oklch(40% 0.072 254)",
+          "oklch(52% 0.082 254)",
+          "oklch(64% 0.075 254)",
+          "oklch(76% 0.056 254)",
+          "oklch(86% 0.033 254)",
+          "oklch(95% 0.016 254)"
+        ]
+      },
+      "chrome-navy-text": {
+        "role": "primary",
+        "displayName": "深海军蓝浅银字色 (Silver-Blue Chrome Text)",
+        "canonical": "oklch(88.0% 0.028 253)",
+        "tonalRamp": [
+          "oklch(16% 0.012 253)",
+          "oklch(28% 0.019 253)",
+          "oklch(40% 0.025 253)",
+          "oklch(52% 0.028 253)",
+          "oklch(64% 0.026 253)",
+          "oklch(76% 0.019 253)",
+          "oklch(86% 0.011 253)",
+          "oklch(95% 0.006 253)"
+        ]
+      },
+      "accent-cobalt": {
+        "role": "primary",
+        "displayName": "学术钴蓝交互主色 (Editorial Cobalt)",
+        "canonical": "oklch(51.1% 0.199 262)",
+        "tonalRamp": [
+          "oklch(16% 0.084 262)",
+          "oklch(28% 0.136 262)",
+          "oklch(40% 0.176 262)",
+          "oklch(52% 0.199 262)",
+          "oklch(64% 0.184 262)",
+          "oklch(76% 0.136 262)",
+          "oklch(86% 0.080 262)",
+          "oklch(95% 0.040 262)"
+        ]
+      },
+      "accent-cobalt-hover": {
+        "role": "primary",
+        "displayName": "学术钴蓝悬停色 (Cobalt Hover)",
+        "canonical": "oklch(44.1% 0.173 262)",
+        "tonalRamp": [
+          "oklch(16% 0.073 262)",
+          "oklch(28% 0.117 262)",
+          "oklch(40% 0.152 262)",
+          "oklch(52% 0.173 262)",
+          "oklch(64% 0.159 262)",
+          "oklch(76% 0.117 262)",
+          "oklch(86% 0.069 262)",
+          "oklch(95% 0.035 262)"
+        ]
+      },
+      "accent-cobalt-soft": {
+        "role": "primary",
+        "displayName": "钴蓝浅底色 (Cobalt Soft Wash)",
+        "canonical": "oklch(94.6% 0.021 259)",
+        "tonalRamp": [
+          "oklch(16% 0.009 259)",
+          "oklch(28% 0.014 259)",
+          "oklch(40% 0.019 259)",
+          "oklch(52% 0.021 259)",
+          "oklch(64% 0.020 259)",
+          "oklch(76% 0.014 259)",
+          "oklch(86% 0.008 259)",
+          "oklch(95% 0.004 259)"
+        ]
+      },
+      "pivot-crimson": {
+        "role": "secondary",
+        "displayName": "1949枢轴朱红 (Pivot Crimson Stamp)",
+        "canonical": "oklch(53.0% 0.168 30)",
+        "tonalRamp": [
+          "oklch(16% 0.071 30)",
+          "oklch(28% 0.114 30)",
+          "oklch(40% 0.148 30)",
+          "oklch(52% 0.168 30)",
+          "oklch(64% 0.155 30)",
+          "oklch(76% 0.114 30)",
+          "oklch(86% 0.067 30)",
+          "oklch(95% 0.034 30)"
+        ]
+      },
+      "pivot-crimson-soft": {
+        "role": "secondary",
+        "displayName": "朱红浅底色 (Crimson Soft Wash)",
+        "canonical": "oklch(95.6% 0.019 22)",
+        "tonalRamp": [
+          "oklch(16% 0.008 22)",
+          "oklch(28% 0.013 22)",
+          "oklch(40% 0.016 22)",
+          "oklch(52% 0.019 22)",
+          "oklch(64% 0.017 22)",
+          "oklch(76% 0.013 22)",
+          "oklch(86% 0.007 22)",
+          "oklch(95% 0.004 22)"
+        ]
+      },
+      "pivot-crimson-border": {
+        "role": "secondary",
+        "displayName": "朱红细边框 (Crimson Hairline)",
+        "canonical": "oklch(82.6% 0.059 26)",
+        "tonalRamp": [
+          "oklch(16% 0.025 26)",
+          "oklch(28% 0.040 26)",
+          "oklch(40% 0.052 26)",
+          "oklch(52% 0.059 26)",
+          "oklch(64% 0.054 26)",
+          "oklch(76% 0.040 26)",
+          "oklch(86% 0.024 26)",
+          "oklch(95% 0.012 26)"
+        ]
+      },
+      "state-mastered": {
+        "role": "tertiary",
+        "displayName": "已掌握祖母绿 (Mastered Emerald)",
+        "canonical": "oklch(52.7% 0.137 150)",
+        "tonalRamp": [
+          "oklch(16% 0.058 150)",
+          "oklch(28% 0.093 150)",
+          "oklch(40% 0.121 150)",
+          "oklch(52% 0.137 150)",
+          "oklch(64% 0.126 150)",
+          "oklch(76% 0.093 150)",
+          "oklch(86% 0.055 150)",
+          "oklch(95% 0.027 150)"
+        ]
+      },
+      "state-mastered-bg": {
+        "role": "tertiary",
+        "displayName": "已掌握浅绿底 (Mastered Soft Wash)",
+        "canonical": "oklch(96.2% 0.043 157)",
+        "tonalRamp": [
+          "oklch(16% 0.018 157)",
+          "oklch(28% 0.029 157)",
+          "oklch(40% 0.038 157)",
+          "oklch(52% 0.043 157)",
+          "oklch(64% 0.040 157)",
+          "oklch(76% 0.029 157)",
+          "oklch(86% 0.017 157)",
+          "oklch(95% 0.009 157)"
+        ]
+      },
+      "state-mastered-border": {
+        "role": "tertiary",
+        "displayName": "已掌握绿边框 (Mastered Border)",
+        "canonical": "oklch(83.2% 0.079 156)",
+        "tonalRamp": [
+          "oklch(16% 0.033 156)",
+          "oklch(28% 0.054 156)",
+          "oklch(40% 0.070 156)",
+          "oklch(52% 0.079 156)",
+          "oklch(64% 0.073 156)",
+          "oklch(76% 0.054 156)",
+          "oklch(86% 0.032 156)",
+          "oklch(95% 0.016 156)"
+        ]
+      },
+      "state-vague": {
+        "role": "tertiary",
+        "displayName": "模糊琥珀金 (Vague Amber)",
+        "canonical": "oklch(55.5% 0.146 49)",
+        "tonalRamp": [
+          "oklch(16% 0.061 49)",
+          "oklch(28% 0.099 49)",
+          "oklch(40% 0.128 49)",
+          "oklch(52% 0.146 49)",
+          "oklch(64% 0.134 49)",
+          "oklch(76% 0.099 49)",
+          "oklch(86% 0.058 49)",
+          "oklch(95% 0.029 49)"
+        ]
+      },
+      "state-vague-bg": {
+        "role": "tertiary",
+        "displayName": "模糊浅琥珀底 (Vague Soft Wash)",
+        "canonical": "oklch(96.2% 0.058 96)",
+        "tonalRamp": [
+          "oklch(16% 0.024 96)",
+          "oklch(28% 0.039 96)",
+          "oklch(40% 0.051 96)",
+          "oklch(52% 0.058 96)",
+          "oklch(64% 0.053 96)",
+          "oklch(76% 0.039 96)",
+          "oklch(86% 0.023 96)",
+          "oklch(95% 0.012 96)"
+        ]
+      },
+      "state-vague-border": {
+        "role": "tertiary",
+        "displayName": "模糊琥珀边框 (Vague Border)",
+        "canonical": "oklch(84.6% 0.100 88)",
+        "tonalRamp": [
+          "oklch(16% 0.042 88)",
+          "oklch(28% 0.068 88)",
+          "oklch(40% 0.088 88)",
+          "oklch(52% 0.100 88)",
+          "oklch(64% 0.092 88)",
+          "oklch(76% 0.068 88)",
+          "oklch(86% 0.040 88)",
+          "oklch(95% 0.020 88)"
+        ]
+      },
+      "state-unseen-bg": {
+        "role": "tertiary",
+        "displayName": "未背冷灰底 (Unseen Cool Tint)",
+        "canonical": "oklch(96.9% 0.008 254)",
+        "tonalRamp": [
+          "oklch(16% 0.005 254)",
+          "oklch(28% 0.008 254)",
+          "oklch(40% 0.011 254)",
+          "oklch(52% 0.012 254)",
+          "oklch(64% 0.011 254)",
+          "oklch(76% 0.008 254)",
+          "oklch(86% 0.005 254)",
+          "oklch(95% 0.002 254)"
+        ]
+      },
+      "state-unseen-border": {
+        "role": "tertiary",
+        "displayName": "未背冷灰边 (Unseen Border)",
+        "canonical": "oklch(86.5% 0.027 255)",
+        "tonalRamp": [
+          "oklch(16% 0.012 255)",
+          "oklch(28% 0.019 255)",
+          "oklch(40% 0.024 255)",
+          "oklch(52% 0.027 255)",
+          "oklch(64% 0.025 255)",
+          "oklch(76% 0.019 255)",
+          "oklch(86% 0.011 255)",
+          "oklch(95% 0.005 255)"
+        ]
+      },
+      "stage-early": {
+        "role": "tertiary",
+        "displayName": "早期探索赭铜色 (Ochre Bronze)",
+        "canonical": "oklch(50.7% 0.121 51)",
+        "tonalRamp": [
+          "oklch(16% 0.051 51)",
+          "oklch(28% 0.082 51)",
+          "oklch(40% 0.107 51)",
+          "oklch(52% 0.121 51)",
+          "oklch(64% 0.111 51)",
+          "oklch(76% 0.082 51)",
+          "oklch(86% 0.048 51)",
+          "oklch(95% 0.024 51)"
+        ]
+      },
+      "stage-soc": {
+        "role": "tertiary",
+        "displayName": "社会主义革命深青色 (Teal Archive)",
+        "canonical": "oklch(51.1% 0.086 186)",
+        "tonalRamp": [
+          "oklch(16% 0.036 186)",
+          "oklch(28% 0.059 186)",
+          "oklch(40% 0.076 186)",
+          "oklch(52% 0.086 186)",
+          "oklch(64% 0.079 186)",
+          "oklch(76% 0.059 186)",
+          "oklch(86% 0.034 186)",
+          "oklch(95% 0.017 186)"
+        ]
+      },
+      "stage-exp": {
+        "role": "tertiary",
+        "displayName": "社会主义探索靛紫色 (Indigo Violet)",
+        "canonical": "oklch(49.1% 0.241 293)",
+        "tonalRamp": [
+          "oklch(16% 0.101 293)",
+          "oklch(28% 0.164 293)",
+          "oklch(40% 0.212 293)",
+          "oklch(52% 0.241 293)",
+          "oklch(64% 0.222 293)",
+          "oklch(76% 0.164 293)",
+          "oklch(86% 0.096 293)",
+          "oklch(95% 0.048 293)"
+        ]
+      },
+      "bg-app": {
+        "role": "neutral",
+        "displayName": "工作区冷纸底色 (Cool Paper)",
+        "canonical": "oklch(98.8% 0.003 265)",
+        "tonalRamp": [
+          "oklch(16% 0.005 265)",
+          "oklch(28% 0.008 265)",
+          "oklch(40% 0.011 265)",
+          "oklch(52% 0.012 265)",
+          "oklch(64% 0.011 265)",
+          "oklch(76% 0.008 265)",
+          "oklch(86% 0.005 265)",
+          "oklch(95% 0.002 265)"
+        ]
+      },
+      "bg-surface": {
+        "role": "neutral",
+        "displayName": "正文纸面纯白 (Pure Sheet)",
+        "canonical": "oklch(100.0% 0.000 0)",
+        "tonalRamp": [
+          "oklch(16% 0.000 0)",
+          "oklch(28% 0.000 0)",
+          "oklch(40% 0.000 0)",
+          "oklch(52% 0.000 0)",
+          "oklch(64% 0.000 0)",
+          "oklch(76% 0.000 0)",
+          "oklch(86% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "bg-rail": {
+        "role": "neutral",
+        "displayName": "导航轨浅冷灰 (Pale Slate Rail)",
+        "canonical": "oklch(97.2% 0.006 255)",
+        "tonalRamp": [
+          "oklch(16% 0.005 255)",
+          "oklch(28% 0.008 255)",
+          "oklch(40% 0.011 255)",
+          "oklch(52% 0.012 255)",
+          "oklch(64% 0.011 255)",
+          "oklch(76% 0.008 255)",
+          "oklch(86% 0.005 255)",
+          "oklch(95% 0.002 255)"
+        ]
+      },
+      "bg-marginalia": {
+        "role": "neutral",
+        "displayName": "旁注栏冰板岩底 (Ice-Slate Marginalia)",
+        "canonical": "oklch(96.5% 0.009 248)",
+        "tonalRamp": [
+          "oklch(16% 0.005 248)",
+          "oklch(28% 0.008 248)",
+          "oklch(40% 0.011 248)",
+          "oklch(52% 0.012 248)",
+          "oklch(64% 0.011 248)",
+          "oklch(76% 0.008 248)",
+          "oklch(86% 0.005 248)",
+          "oklch(95% 0.002 248)"
+        ]
+      },
+      "bg-hover": {
+        "role": "neutral",
+        "displayName": "交互悬停蓝灰 (Slate Hover Tint)",
+        "canonical": "oklch(95.2% 0.013 252)",
+        "tonalRamp": [
+          "oklch(16% 0.006 252)",
+          "oklch(28% 0.009 252)",
+          "oklch(40% 0.012 252)",
+          "oklch(52% 0.013 252)",
+          "oklch(64% 0.012 252)",
+          "oklch(76% 0.009 252)",
+          "oklch(86% 0.005 252)",
+          "oklch(95% 0.003 252)"
+        ]
+      },
+      "bg-focus": {
+        "role": "neutral",
+        "displayName": "聚焦选中淡蓝洗底 (Cobalt Focus Wash)",
+        "canonical": "oklch(96.3% 0.017 264)",
+        "tonalRamp": [
+          "oklch(16% 0.007 264)",
+          "oklch(28% 0.012 264)",
+          "oklch(40% 0.015 264)",
+          "oklch(52% 0.017 264)",
+          "oklch(64% 0.016 264)",
+          "oklch(76% 0.012 264)",
+          "oklch(86% 0.007 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "主正文深墨色 (Deep Ink)",
+        "canonical": "oklch(25.2% 0.046 260)",
+        "tonalRamp": [
+          "oklch(16% 0.019 260)",
+          "oklch(28% 0.031 260)",
+          "oklch(40% 0.040 260)",
+          "oklch(52% 0.046 260)",
+          "oklch(64% 0.042 260)",
+          "oklch(76% 0.031 260)",
+          "oklch(86% 0.018 260)",
+          "oklch(95% 0.009 260)"
+        ]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "次级说明板岩墨 (Slate Ink)",
+        "canonical": "oklch(44.0% 0.055 256)",
+        "tonalRamp": [
+          "oklch(16% 0.023 256)",
+          "oklch(28% 0.038 256)",
+          "oklch(40% 0.049 256)",
+          "oklch(52% 0.055 256)",
+          "oklch(64% 0.051 256)",
+          "oklch(76% 0.038 256)",
+          "oklch(86% 0.022 256)",
+          "oklch(95% 0.011 256)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "弱化辅助钢墨 (Muted Steel Ink)",
+        "canonical": "oklch(52.0% 0.058 254)",
+        "tonalRamp": [
+          "oklch(16% 0.024 254)",
+          "oklch(28% 0.039 254)",
+          "oklch(40% 0.051 254)",
+          "oklch(52% 0.058 254)",
+          "oklch(64% 0.053 254)",
+          "oklch(76% 0.039 254)",
+          "oklch(86% 0.023 254)",
+          "oklch(95% 0.012 254)"
+        ]
+      },
+      "border-hairline": {
+        "role": "neutral",
+        "displayName": "全站1px细线 (Hairline Rule)",
+        "canonical": "oklch(89.9% 0.021 253)",
+        "tonalRamp": [
+          "oklch(16% 0.009 253)",
+          "oklch(28% 0.015 253)",
+          "oklch(40% 0.019 253)",
+          "oklch(52% 0.021 253)",
+          "oklch(64% 0.020 253)",
+          "oklch(76% 0.015 253)",
+          "oklch(86% 0.009 253)",
+          "oklch(95% 0.004 253)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "加强分隔细线 (Strong Hairline)",
+        "canonical": "oklch(82.6% 0.038 255)",
+        "tonalRamp": [
+          "oklch(16% 0.016 255)",
+          "oklch(28% 0.026 255)",
+          "oklch(40% 0.033 255)",
+          "oklch(52% 0.038 255)",
+          "oklch(64% 0.035 255)",
+          "oklch(76% 0.026 255)",
+          "oklch(86% 0.015 255)",
+          "oklch(95% 0.008 255)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display · 抽认卡核心题干",
+        "purpose": "仅用于抽认卡突击视图核心问题提示；内部年份焦点 .year-big 以等宽体放大至 38px（手机端 32px）。"
+      },
+      "headline": {
+        "displayName": "Headline · 阶段与顶栏标题",
+        "purpose": "用于顶栏应用标题、10个历史阶段头栏名称与专题防混卡片标题。"
+      },
+      "title": {
+        "displayName": "Title · 事件行与旁注标题",
+        "purpose": "用于事件正文核心语句、旁注会议标题按钮及阶段结论框小标题。"
+      },
+      "body": {
+        "displayName": "Body · 史实与详注正文",
+        "purpose": "用于文档全局基准行高（1.6）、近代探索条目、会议决定/意义与专题逻辑条文。"
+      },
+      "label": {
+        "displayName": "Label · 交互控件与胶囊标签",
+        "purpose": "用于全局控制条按钮、阶段导航项、模式页签与三态熟练度开关。"
+      },
+      "mono-year": {
+        "displayName": "Mono-Year · 等宽年代坐标",
+        "purpose": "专用于 1840—2022 四位年份、年代跨度、距1949年差角标与熟练度统计计数（强制 tabular-nums）。"
+      }
+    },
+    "shadows": [
+      {
+        "name": "search-overlay",
+        "value": "0 12px 32px rgba(0, 0, 0, 0.16)",
+        "purpose": "仅用于顶栏全局搜索结果下拉浮层（.search-overlay），使其与吸顶控制区清晰分层。"
+      },
+      {
+        "name": "sync-dialog",
+        "value": "0 20px 44px rgba(0, 0, 0, 0.22)",
+        "purpose": "仅用于背诵进度统计与跨端同步原生 <dialog> 模态框。"
+      },
+      {
+        "name": "toast",
+        "value": "0 8px 20px rgba(0, 0, 0, 0.22)",
+        "purpose": "仅用于底部居中的短时操作反馈提示条（.toast）。"
+      }
+    ],
+    "motion": [
+      {
+        "name": "duration-fast",
+        "value": "0.12s",
+        "purpose": "熟练度三态按钮（.mastery-btn）快速状态切换。"
+      },
+      {
+        "name": "duration-standard",
+        "value": "0.15s",
+        "purpose": "模式页签、标尺刻度、挖空遮罩、事件行与旁注卡片默认交互过渡。"
+      },
+      {
+        "name": "duration-progress",
+        "value": "0.2s",
+        "purpose": "顶栏搜索框聚焦宽度展开（210px -> 260px）与抽认卡进度条推进。"
+      },
+      {
+        "name": "duration-bar",
+        "value": "0.25s",
+        "purpose": "左侧阶段导航栏 2px 掌握度进度条平滑填充。"
+      },
+      {
+        "name": "ease-standard",
+        "value": "ease",
+        "purpose": "常规背景、文字与边框色默认缓动曲线。"
+      },
+      {
+        "name": "ease-focus-pulse",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "跳转定位后 pulseFocus（0.45s）闪烁确认动画缓动曲线。"
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms !important",
+        "purpose": "在 prefers-reduced-motion: reduce 下禁用过渡与平滑滚动，保障零眩晕体验。"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "767px"
+      },
+      {
+        "name": "tablet-max",
+        "value": "1179px"
+      },
+      {
+        "name": "desktop-min",
+        "value": "1180px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Action Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "主行动钴蓝按钮，用于进度同步弹窗复制口令、空状态复位及抽认卡核心操作。",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\">复制当前同步口令</button>",
+      "css": ".ds-btn-primary { border: 1px solid var(--accent-cobalt, #1D5BD6); background-color: var(--accent-cobalt, #1D5BD6); color: #FFFFFF; padding: 8px 14px; border-radius: var(--radius-sm, 4px); font-size: 13px; font-weight: 600; min-height: 36px; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-primary:hover { background-color: var(--accent-cobalt-hover, #1749B0); border-color: var(--accent-cobalt-hover, #1749B0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; } .ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Secondary Action Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "冷灰细边次级按钮，用于导出备份、重新洗牌及抽认卡切题等辅助指令。",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\">导出进度 JSON 文件</button>",
+      "css": ".ds-btn-secondary { border: 1px solid var(--border-strong, #B6C8DF); background-color: var(--bg-surface, #FFFFFF); color: var(--ink-primary, #152238); padding: 8px 14px; border-radius: var(--radius-sm, 4px); font-size: 13px; font-weight: 500; min-height: 36px; cursor: pointer; transition: background-color 0.15s ease, border-color 0.15s ease; } .ds-btn-secondary:hover { background-color: var(--bg-hover, #E9F0F8); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; } .ds-btn-secondary:active { background-color: var(--bg-focus, #EDF3FF); }"
+    },
+    {
+      "name": "Header Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "顶栏深海槽全局检索输入框，支持快捷键 / 聚焦与年份、会议、考点实时高亮检索。",
+      "html": "<div class=\"ds-search-wrap\"><svg class=\"ds-ico-search\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><line x1=\"21\" y1=\"21\" x2=\"16.65\" y2=\"16.65\"/></svg><input type=\"search\" class=\"ds-search-input\" placeholder=\"搜年份/会议/考点 (/)\" aria-label=\"全局搜索史纲考点\" /></div>",
+      "css": ".ds-search-wrap { position: relative; display: inline-flex; align-items: center; } .ds-ico-search { position: absolute; left: 10px; width: 16px; height: 16px; stroke: var(--chrome-navy-text, #CBD9EA); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; } .ds-search-input { width: 210px; height: 34px; padding: 0 28px 0 32px; border-radius: var(--radius-sm, 4px); border: 1px solid var(--chrome-navy-border, #274A74); background-color: var(--chrome-navy-deep, #10243D); color: #FFFFFF; font-size: 13px; transition: width 0.2s ease, border-color 0.15s ease; } .ds-search-input::placeholder { color: #9FB5D1; } .ds-search-input:hover { border-color: #5179AA; } .ds-search-input:focus { outline: none; width: 260px; border-color: #6096FA; } .ds-search-input:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Mode Switcher Tabs",
+      "kind": "nav",
+      "refersTo": "nav-mode-tabs",
+      "description": "顶栏三视图学习模式切换器，内嵌 SVG 图标切换时间轴精背、政策链防混与抽认卡突击。",
+      "html": "<nav class=\"ds-mode-tabs\" role=\"tablist\" aria-label=\"学习模式切换\"><button type=\"button\" class=\"ds-mode-tab\" role=\"tab\" aria-selected=\"true\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><line x1=\"6\" y1=\"4\" x2=\"6\" y2=\"20\"/><circle cx=\"6\" cy=\"7\" r=\"2\"/><circle cx=\"6\" cy=\"17\" r=\"2\"/><line x1=\"11\" y1=\"7\" x2=\"20\" y2=\"7\"/><line x1=\"11\" y1=\"12\" x2=\"20\" y2=\"12\"/><line x1=\"11\" y1=\"17\" x2=\"20\" y2=\"17\"/></svg><span>时间轴精背</span></button><button type=\"button\" class=\"ds-mode-tab\" role=\"tab\" aria-selected=\"false\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h12\"/><path d=\"M13 4l3 3-3 3\"/><path d=\"M4 17h16\"/><path d=\"M17 14l3 3-3 3\"/></svg><span>政策链防混</span></button><button type=\"button\" class=\"ds-mode-tab\" role=\"tab\" aria-selected=\"false\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"14\" height=\"14\" rx=\"2\"/><path d=\"M17 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2\"/></svg><span>抽认卡突击</span></button></nav>",
+      "css": ".ds-mode-tabs { display: inline-flex; align-items: center; gap: 4px; background-color: var(--chrome-navy-deep, #10243D); padding: 3px; border-radius: var(--radius-md, 8px); border: 1px solid var(--chrome-navy-border, #274A74); } .ds-mode-tab { border: 1px solid transparent; background: transparent; color: var(--chrome-navy-text, #CBD9EA); padding: 6px 12px; font-size: 13px; font-weight: 500; border-radius: 6px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; min-height: 34px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-mode-tab .ds-ico { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-mode-tab:hover { color: #FFFFFF; background-color: rgba(255, 255, 255, 0.08); } .ds-mode-tab[aria-selected=\"true\"] { background-color: var(--accent-cobalt, #1D5BD6); color: #FFFFFF; font-weight: 600; } .ds-mode-tab:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Cloze Dimension & Inline Mask",
+      "kind": "chip",
+      "refersTo": "chip-cloze-toggle",
+      "description": "分维度挖空开关与行内深海蓝回忆遮罩块，支持点击单条揭示或复位重背。",
+      "html": "<div class=\"ds-cloze-demo\"><button type=\"button\" class=\"ds-cloze-toggle\" aria-pressed=\"true\"><svg class=\"ds-ico\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg><span>遮会议定位/意义</span></button><button type=\"button\" class=\"ds-cloze-mask\">确立农村包围城市道路</button><button type=\"button\" class=\"ds-cloze-mask ds-revealed\">遵义会议：生死攸关转折点</button></div>",
+      "css": ".ds-cloze-demo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; } .ds-cloze-toggle { border: 1px solid var(--border-strong, #B6C8DF); background-color: var(--bg-surface, #FFFFFF); color: var(--ink-primary, #152238); padding: 4px 10px; font-size: 12px; border-radius: var(--radius-sm, 4px); display: inline-flex; align-items: center; gap: 5px; min-height: 30px; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-cloze-toggle .ds-ico { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; } .ds-cloze-toggle:hover { background-color: var(--bg-hover, #E9F0F8); } .ds-cloze-toggle[aria-pressed=\"true\"] { background-color: var(--chrome-navy, #173253); border-color: var(--chrome-navy, #173253); color: #FFFFFF; font-weight: 600; } .ds-cloze-mask { display: inline; border: 1px solid var(--border-strong, #B6C8DF); background-color: var(--chrome-navy, #173253); color: transparent; border-radius: 3px; padding: 2px 8px; font-size: 13px; position: relative; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; } .ds-cloze-mask::after { content: \"点击回忆\"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: #D7E3F3; letter-spacing: 0.04em; pointer-events: none; } .ds-cloze-mask:hover { background-color: #214572; border-color: var(--accent-cobalt, #1D5BD6); } .ds-cloze-mask.ds-revealed { background-color: var(--accent-cobalt-soft, #E5EEFC); color: var(--ink-primary, #152238); border-color: var(--accent-cobalt, #1D5BD6); } .ds-cloze-mask.ds-revealed::after { display: none; } .ds-cloze-toggle:focus-visible, .ds-cloze-mask:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Mastery Tri-State Pill Group",
+      "kind": "chip",
+      "refersTo": "chip-mastery-group",
+      "description": "未背/模糊/掌握三态熟练度标记组，以琥珀与祖母绿语义洗底实时反馈背诵进度。",
+      "html": "<div class=\"ds-mastery-cell\" role=\"group\" aria-label=\"掌握程度标记\"><button type=\"button\" class=\"ds-mastery-btn\" data-level=\"unseen\">未背</button><button type=\"button\" class=\"ds-mastery-btn ds-active\" data-level=\"vague\">模糊</button><button type=\"button\" class=\"ds-mastery-btn ds-active\" data-level=\"mastered\">掌握</button></div>",
+      "css": ".ds-mastery-cell { display: inline-flex; align-items: center; gap: 3px; } .ds-mastery-btn { border: 1px solid var(--border-hairline, #D4DFEC); background-color: transparent; color: var(--ink-muted, #526B8A); padding: 4px 8px; font-size: 11px; font-weight: 500; border-radius: var(--radius-sm, 4px); min-height: 28px; cursor: pointer; transition: all 0.12s ease; } .ds-mastery-btn:hover { border-color: var(--border-strong, #B6C8DF); color: var(--ink-primary, #152238); background-color: var(--bg-hover, #E9F0F8); } .ds-mastery-btn[data-level=\"mastered\"].ds-active { background-color: var(--state-mastered-bg, #DCFCE7); border-color: var(--state-mastered-border, #9ED8B3); color: var(--state-mastered, #15803D); font-weight: 700; } .ds-mastery-btn[data-level=\"vague\"].ds-active { background-color: var(--state-vague-bg, #FEF3C7); border-color: var(--state-vague-border, #E8C97E); color: var(--state-vague, #B45309); font-weight: 700; } .ds-mastery-btn[data-level=\"unseen\"].ds-active { background-color: var(--bg-rail, #F3F6FA); border-color: var(--border-strong, #B6C8DF); color: var(--ink-primary, #152238); font-weight: 600; } .ds-mastery-btn:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; }"
+    },
+    {
+      "name": "Timeline Spine Event Row",
+      "kind": "custom",
+      "refersTo": "card-timeline-row",
+      "description": "连续 2px 时间脊线上的核心事件行，集成等宽年份、距1949年差标签、旁注锚点与熟练度控制。",
+      "html": "<div class=\"ds-spine-list\"><div class=\"ds-timeline-row ds-has-meeting ds-active\"><div class=\"ds-year-cell\"><span class=\"ds-year-num\">1945</span><span class=\"ds-offset-tag\">-4年</span></div><div class=\"ds-event-cell\"><div class=\"ds-event-title\">中共七大／抗战胜利</div><button type=\"button\" class=\"ds-mtg-anchor-btn\">旁注：中共七大 (1945) →</button></div><div class=\"ds-row-status\"><span class=\"ds-status-pill\">已掌握</span></div></div></div>",
+      "css": ".ds-spine-list { position: relative; background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #D4DFEC); padding-left: 34px; } .ds-spine-list::before { content: \"\"; position: absolute; left: 20px; top: 0; bottom: 0; width: 2px; background-color: var(--chrome-navy, #173253); } .ds-timeline-row { position: relative; padding: 12px 14px; display: grid; grid-template-columns: 98px 1fr auto; gap: 12px; align-items: start; transition: background-color 0.15s ease; } .ds-timeline-row:hover { background-color: #F7FAFE; } .ds-timeline-row.ds-active { background-color: var(--bg-focus, #EDF3FF); outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: -2px; } .ds-timeline-row::before { content: \"\"; position: absolute; left: -19px; top: 19px; width: 10px; height: 10px; border-radius: 50%; background-color: var(--chrome-navy, #173253); border: 2px solid var(--chrome-navy, #173253); } .ds-timeline-row::after { content: \"\"; position: absolute; left: -9px; top: 23px; width: 9px; height: 2px; background-color: var(--border-strong, #B6C8DF); } .ds-year-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; } .ds-year-num { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 19px; font-weight: 700; line-height: 1.25; color: var(--chrome-navy, #173253); } .ds-offset-tag { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background-color: var(--bg-rail, #F3F6FA); color: var(--ink-secondary, #3E5471); border: 1px solid var(--border-hairline, #D4DFEC); } .ds-event-title { font-size: 15px; line-height: 1.55; color: var(--ink-primary, #152238); font-weight: 500; margin-bottom: 6px; } .ds-mtg-anchor-btn { border: 1px solid #BDD2F5; background-color: var(--accent-cobalt-soft, #E5EEFC); color: var(--chrome-navy, #173253); padding: 3px 8px; border-radius: var(--radius-sm, 4px); font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease, color 0.15s ease; } .ds-mtg-anchor-btn:hover { background-color: var(--accent-cobalt, #1D5BD6); border-color: var(--accent-cobalt, #1D5BD6); color: #FFFFFF; } .ds-mtg-anchor-btn:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; } .ds-status-pill { font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 4px; background-color: var(--state-mastered-bg, #DCFCE7); border: 1px solid var(--state-mastered-border, #9ED8B3); color: var(--state-mastered, #15803D); }"
+    },
+    {
+      "name": "Conference Marginalia Card",
+      "kind": "card",
+      "refersTo": "card-marginalia-meeting",
+      "description": "右栏重要会议同步旁注卡片，固定「提出/决定」与「定位/意义」双字段结构，静止态零投影。",
+      "html": "<article class=\"ds-mtg-card ds-active\"><div class=\"ds-mtg-card-head\"><button type=\"button\" class=\"ds-mtg-name-btn\"><span class=\"ds-tabular\">1935</span><span>遵义会议</span><span class=\"ds-offset-tag\">-14年</span></button></div><div class=\"ds-mtg-field\"><span class=\"ds-mtg-field-label\">提出/决定：</span><span>纠正博古、李德军事和组织错误，确立毛泽东在党和红军领导地位。</span></div><div class=\"ds-mtg-field\"><span class=\"ds-mtg-field-label\">定位/意义：</span><span>挽救党、挽救红军、挽救中国革命，党的历史上生死攸关的转折点。</span></div></article>",
+      "css": ".ds-mtg-card { background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-hairline, #D4DFEC); border-radius: var(--radius-sm, 4px); padding: 11px 12px; transition: border-color 0.15s ease, background-color 0.15s ease; } .ds-mtg-card:hover { border-color: var(--border-strong, #B6C8DF); } .ds-mtg-card.ds-active { border: 2px solid var(--accent-cobalt, #1D5BD6); background-color: var(--bg-focus, #EDF3FF); padding: 10px 11px; } .ds-mtg-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 6px; } .ds-mtg-name-btn { border: 0; background: transparent; padding: 0; text-align: left; font-size: 14px; font-weight: 700; color: var(--accent-cobalt, #1D5BD6); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; } .ds-mtg-name-btn:hover { text-decoration: underline; text-underline-offset: 3px; } .ds-mtg-name-btn:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; } .ds-tabular { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-variant-numeric: tabular-nums; } .ds-offset-tag { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background-color: var(--bg-rail, #F3F6FA); color: var(--ink-secondary, #3E5471); border: 1px solid var(--border-hairline, #D4DFEC); } .ds-mtg-field { font-size: 13px; line-height: 1.55; color: var(--ink-primary, #152238); margin-top: 5px; } .ds-mtg-field-label { font-weight: 700; color: var(--chrome-navy, #173253); }"
+    },
+    {
+      "name": "1949 Central Pivot Landmark Band",
+      "kind": "custom",
+      "refersTo": "card-pivot-1949",
+      "description": "1949 新中国成立全轴中心枢轴地标带，以朱红 2px 边框切分建国前 109 年与建国后 73 年双向推演。",
+      "html": "<div class=\"ds-pivot-band\"><div class=\"ds-pivot-head\"><div class=\"ds-pivot-title\"><span class=\"ds-pivot-zero-badge\">坐标 0 年</span><span>1949 中华人民共和国成立 · 全轴中心枢轴</span></div><button type=\"button\" class=\"ds-pivot-btn\">定位 1949</button></div><div class=\"ds-pivot-split\"><div class=\"ds-pivot-arm\"><strong>向前推（1840—1949 · 共109年）</strong><span>完成第一大任务：民族独立、人民解放</span></div><div class=\"ds-pivot-arm\"><strong>向后推（1949—2022 · 共73年）</strong><span>推进第二大任务：国家富强、人民幸福</span></div></div></div>",
+      "css": ".ds-pivot-band { background-color: var(--pivot-crimson-soft, #FDECEB); border: 2px solid var(--pivot-crimson, #B93829); border-radius: var(--radius-md, 8px); padding: 14px 16px; } .ds-pivot-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; } .ds-pivot-title { font-size: 17px; font-weight: 800; color: var(--pivot-crimson, #B93829); display: flex; align-items: center; gap: 8px; } .ds-pivot-zero-badge { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-size: 12px; background-color: var(--pivot-crimson, #B93829); color: #FFFFFF; padding: 2px 8px; border-radius: 3px; } .ds-pivot-btn { border: 1px solid var(--pivot-crimson, #B93829); background-color: var(--pivot-crimson, #B93829); color: #FFFFFF; padding: 4px 10px; border-radius: var(--radius-sm, 4px); font-size: 12px; font-weight: 700; cursor: pointer; transition: background-color 0.15s ease; } .ds-pivot-btn:hover { background-color: #9A2B1E; } .ds-pivot-btn:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; } .ds-pivot-split { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--pivot-crimson-border, #EAB8B2); display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .ds-pivot-arm { background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--pivot-crimson-border, #EAB8B2); border-radius: var(--radius-sm, 4px); padding: 9px 12px; font-size: 12px; line-height: 1.45; color: var(--ink-primary, #152238); } .ds-pivot-arm strong { display: block; font-size: 13px; color: var(--chrome-navy, #173253); margin-bottom: 2px; }"
+    },
+    {
+      "name": "Flashcard Assault Surface",
+      "kind": "card",
+      "refersTo": "card-flashcard",
+      "description": "抽认卡突击自测主卡片，采用 12px 大圆角与 38px 等宽大年份焦点，底部配置 48px 揭示主按钮。",
+      "html": "<article class=\"ds-flash-card\"><div class=\"ds-flash-meta\"><span class=\"ds-flash-tag\">看年份背事件</span><span class=\"ds-flash-tag\">社会主义革命时期 (1950—1956)</span></div><div class=\"ds-flash-prompt\"><span class=\"ds-year-big\">1956</span><span>社会主义革命时期（+7年）发生了什么核心事件？</span></div><button type=\"button\" class=\"ds-flash-reveal-btn\">揭示答案 (Space)</button></article>",
+      "css": ".ds-flash-card { background-color: var(--bg-surface, #FFFFFF); border: 1px solid var(--border-strong, #B6C8DF); border-radius: var(--radius-lg, 12px); padding: 26px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; } .ds-flash-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; } .ds-flash-tag { font-size: 12px; padding: 2px 8px; border-radius: 3px; background-color: var(--bg-marginalia, #EFF4F9); border: 1px solid var(--border-hairline, #D4DFEC); font-weight: 600; color: var(--chrome-navy, #173253); } .ds-flash-prompt { font-size: 24px; font-weight: 700; line-height: 1.45; color: var(--ink-primary, #152238); text-align: center; padding: 12px 0; } .ds-year-big { font-family: ui-monospace, \"SF Mono\", Menlo, monospace; font-variant-numeric: tabular-nums; font-size: 38px; color: var(--chrome-navy, #173253); display: block; margin-bottom: 6px; } .ds-flash-reveal-btn { width: 100%; min-height: 48px; border-radius: var(--radius-md, 8px); border: 1px solid var(--accent-cobalt, #1D5BD6); background-color: var(--accent-cobalt, #1D5BD6); color: #FFFFFF; font-size: 15px; font-weight: 600; cursor: pointer; transition: background-color 0.15s ease; } .ds-flash-reveal-btn:hover { background-color: var(--accent-cobalt-hover, #1749B0); } .ds-flash-reveal-btn:focus-visible { outline: 2px solid var(--accent-cobalt, #1D5BD6); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "1949枢轴校勘与旁注工作台",
+    "overview": "本设计系统专为高信息密度、强时序关联的历史背诵场景打造，借鉴学术校勘本（Critical Edition）与双栏旁注（Marginalia）的版式秩序，将长达 1840—2022 年的 10 个历史阶段、52 个主轴事件与 32 场重要会议拆解为「主轴正文 + 同步旁注」的精密学习仪器。整体拒绝花哨营销 Hero 与层叠投影卡片，首屏即呈现 `1840 ◀ 1949 ▶ 2022` 年代坐标标尺、挖空自测条与三栏校勘工作区。\n\n系统以色彩冷暖和 1px 细线构建清晰的认知坐标：冷色调海军蓝（#173253）统治顶部工具栏与 1840—1949 建国前脊线，钴蓝（#1D5BD6）标定 1949—2022 建国后轴线与当前选中焦点，朱红（#B93829）则被严格克制地保留给「1949 新中国成立」基准零点坐标及重大历史转折节点，使考生在任何设备上都能一眼定位「以 1949 为中点向前倒推、向后顺推」的历史脉络。",
+    "keyCharacteristics": [
+      "**学术校勘版式密度**：全站静止态容器采用 0 投影设计，依靠 1px 冷灰细线（#D4DFEC / #B6C8DF）与四级浅冷灰底色（#FAFBFD → #FFFFFF → #F3F6FA → #EFF4F9）切分导航轨、主时间轴与旁注栏。",
+      "**1949 红蓝双极坐标轴**：1840—1949（#173253）与 1949—2022（#1D5BD6）形成冷色调连续时序对比，1949 基准坐标与土地革命转折序列采用朱红（#B93829）高优先级破局。",
+      "**等宽对齐的年代精度**：所有年份、距 1949 年差、进度计数均强制使用等宽数字（`tabular-nums`），确保 52 个年份节点在垂直脊线上严丝合缝。",
+      "**零外部依赖的双环境韧性**：原生系统无衬线体与等宽字体栈配合内联 SVG 矢量图标（16×16px），保障 GitHub Pages 线上访问与本地离线双击打开均可秒级呈现且高对比易读。",
+      "**全端触控与键鼠对等**：桌面端三栏联动支持全键盘快捷键；平板端（768px—1179px）与手机端（≤767px）所有可交互按钮及熟练度药丸统一抬升至 ≥44px 触控热区并适配安全区。"
+    ],
+    "rules": [
+      {
+        "name": "The 1949 Crimson Pivot Rule",
+        "body": "朱红色（#B93829）在时间轴视图中必须严格限定于 1949 基准坐标、1927—1937 转折序列与历史失败总结等关键锚点，不可用作常规按钮或普通阶段高亮，从而保证其在长轴扫描时的绝对稀缺性与坐标引导力。",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Pole Axis Rule",
+        "body": "建国前（1840—1949）与建国后（1949—2022）分别锁定深海军蓝（#173253）与学术钴蓝（#1D5BD6）两极主色，标尺刻度、阶段胶囊、时间脊线及年差角标须严格遵循时代归属，不得跨时代混用。",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Chronology Rule",
+        "body": "凡涉及四位年份（如 `1949`）、年代区间（如 `1927—1937`）、距 1949 年差（`-30年` / `+29年`）与题数进度比，必须启用等宽字体栈与 `font-variant-numeric: tabular-nums`，确保纵列扫描与状态更新时数字绝不左右抖动。",
+        "section": "typography"
+      },
+      {
+        "name": "The Touch-Floor 44px Rule",
+        "body": "在 `≤1179px` 平板与 `≤767px` 手机断点下，所有可点击控件（模式页签、标尺刻度、推演按钮、挖空开关、熟练度三态按钮、内联会议展开按钮与抽认卡操作区）必须强制执行 `min-height: 44px`（抽认卡揭示与评分按钮达 `46px–48px`），确保单手拇指误触率为零。",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat-By-Default Hairline Rule",
+        "body": "工作区内的卡片、时间轴条目、旁注面板与抽认卡在静止态与悬停态下严禁使用 `box-shadow`，必须以 `1px solid #D4DFEC`（或加强边 `#B6C8DF`）与 `2px` 激活描边界定边界。",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do 严格维持时间轴的绝对静止扁平感，通过 `1px` 细线（`#D4DFEC` / `#B6C8DF`）与冷灰纸面色阶区分主轴与旁注区，仅在激活选中时升级为 `2px` 钴蓝或朱红边框。",
+      "Do 对所有四位年份、年代区间、年差坐标（`-30年` / `+29年`）及统计数字应用等宽字体与 `tabular-nums`（`.tabular`），确保纵轴排列齐整。",
+      "Do 将朱红（`#B93829`）保留给 1949 中心枢轴、1927—1937 土地革命转折轴、历史失败主因与重置/重刷等关键警示，严格区分于建国前深海军蓝与建国后钴蓝坐标色。",
+      "Do 在 `< 1180px` 平板及手机端确保所有交互按钮、标尺刻度、挖空开关与熟练度三态按钮的最小高度不低于 `44px`，并在移动端搜索框采用 `16px` 字号防止页面自动放大。",
+      "Do 在激活态加粗边框（如 `.mtg-card.is-active`、`.turning-node.is-active` 由 `1px` 变为 `2px`）时同步将内边距缩减 `1px`，防止卡片切换选中状态时产生布局抖动。",
+      "Do 遵循 `@media (prefers-reduced-motion: reduce)` 规范，保留瞬时降级能力，并将界面图标保持为 `16×16px`、`stroke-width: 1.75` 的单色线框内联 SVG。"
+    ],
+    "donts": [
+      "Don't 为静止态卡片、时间轴事件行、旁注卡片或左右侧栏添加 `box-shadow` 阴影，避免堆砌感破坏学术校勘本的呼吸节奏；投影只允许出现在搜索浮层、模态弹窗与底部 Toast。",
+      "Don't 在未满足 1949 基准坐标或重大转折语义的普通按钮、次级标签或常规阶段条目上滥用朱红（`#B93829`），以免稀释 1949 枢轴的视觉权威。",
+      "Don't 将建国前（`1840—1949`）与建国后（`1949—2022`）的时代坐标颜色对调或混杂，避免削弱「以 1949 为中点双向推演」的空间记忆锚点。",
+      "Don't 引入外部 CDN 字体、外部图标字体包或重型渐变装饰背景，破坏单文件离线双环境即开即用的可靠性与高对比度阅读体验。",
+      "Don't 在手机端默认展开冗长的多维挖空控制面板或并排硬挤双栏旁注，必须保持紧凑折叠或行内抽屉展开，让时间轴主脊线首屏即见且零横向溢出。"
+    ]
+  }
+}

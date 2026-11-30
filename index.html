@@ -1,0 +1,4961 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#173253" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="史纲时间轴" />
+  <title>中国近现代史纲要 · 1949中心时间轴背诵工作台</title>
+  <style>
+    :root {
+      --bg-app: #FAFBFD;
+      --bg-surface: #FFFFFF;
+      --bg-rail: #F3F6FA;
+      --bg-marginalia: #EFF4F9;
+      --bg-hover: #E9F0F8;
+      --bg-focus: #EDF3FF;
+      --chrome-navy: #173253;
+      --chrome-navy-deep: #10243D;
+      --chrome-navy-border: #274A74;
+      --chrome-navy-text: #CBD9EA;
+      --ink-primary: #152238;
+      --ink-secondary: #3E5471;
+      --ink-muted: #526B8A;
+      --border-hairline: #D4DFEC;
+      --border-strong: #B6C8DF;
+      --accent-cobalt: #1D5BD6;
+      --accent-cobalt-hover: #1749B0;
+      --accent-cobalt-soft: #E5EEFC;
+      --pivot-crimson: #B93829;
+      --pivot-crimson-soft: #FDECEB;
+      --pivot-crimson-border: #EAB8B2;
+      --state-mastered: #15803D;
+      --state-mastered-bg: #DCFCE7;
+      --state-mastered-border: #9ED8B3;
+      --state-vague: #B45309;
+      --state-vague-bg: #FEF3C7;
+      --state-vague-border: #E8C97E;
+      --state-unseen-bg: #F1F5FA;
+      --state-unseen-border: #C7D4E5;
+      --stage-pre: #173253;
+      --stage-post: #1D5BD6;
+      --stage-early: #9A4D16;
+      --stage-land: #B93829;
+      --stage-war: #B45309;
+      --stage-lib: #15803D;
+      --stage-soc: #0F766E;
+      --stage-exp: #6D28D9;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+      --header-h: 56px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
+      line-height: 1.6;
+      caret-color: var(--accent-cobalt);
+      overflow-x: clip;
+    }
+
+    ::selection {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cobalt);
+      outline-offset: 2px;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-rail);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ink-muted);
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      color: inherit;
+    }
+
+    .tabular {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      border: 0;
+    }
+
+    /* Icons */
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    /* Top Chrome */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: var(--chrome-navy);
+      color: #F8FAFC;
+      border-bottom: 1px solid var(--chrome-navy-deep);
+    }
+
+    .header-main {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 0 20px;
+      min-height: var(--header-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+      color: #FFFFFF;
+    }
+
+    .brand-mainline {
+      font-size: 12px;
+      color: var(--chrome-navy-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--chrome-navy-deep);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--chrome-navy-border);
+      flex-shrink: 0;
+    }
+
+    .mode-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--chrome-navy-text);
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      min-height: 34px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-tab:hover {
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .mode-tab[aria-selected="true"] {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-wrap .ico-search {
+      position: absolute;
+      left: 10px;
+      color: var(--chrome-navy-text);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 210px;
+      height: 34px;
+      padding: 0 28px 0 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--chrome-navy-border);
+      background-color: var(--chrome-navy-deep);
+      color: #FFFFFF;
+      font-size: 13px;
+      transition: width 0.2s ease, border-color 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: #9FB5D1;
+    }
+
+    .search-input:focus {
+      outline: none;
+      width: 260px;
+      border-color: #6096FA;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 4px;
+      width: 24px;
+      height: 24px;
+      border: 0;
+      background: transparent;
+      color: var(--chrome-navy-text);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+    }
+    .search-clear.visible {
+      display: inline-flex;
+    }
+
+    .hdr-btn {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--chrome-navy-border);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #F1F5FA;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .hdr-btn:hover {
+      background-color: rgba(255, 255, 255, 0.14);
+      border-color: #5179AA;
+    }
+
+    .hdr-progress-pill {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      background-color: #15803D;
+      color: #FFFFFF;
+      padding: 1px 6px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .mobile-search-toggle {
+      display: none;
+    }
+
+    /* Global 1949 Epoch Ruler + Cloze Bar */
+    .sub-controls {
+      position: sticky;
+      top: var(--header-h);
+      z-index: 35;
+      background-color: var(--bg-marginalia);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .sub-controls-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Visual 1840 <-> 1949 <-> 2022 Ruler */
+    .epoch-ruler {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+    }
+
+    .ruler-track {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .ruler-track::-webkit-scrollbar { display: none; }
+
+    .ruler-half {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
+    }
+
+    .ruler-half-label {
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+    .ruler-half-label.pre {
+      color: var(--stage-pre);
+      background-color: #E7EEF6;
+    }
+    .ruler-half-label.post {
+      color: var(--stage-post);
+      background-color: var(--accent-cobalt-soft);
+    }
+
+    .ruler-ticks {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+    }
+
+    .ruler-tick {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-app);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .ruler-tick:hover {
+      border-color: var(--accent-cobalt);
+      color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .ruler-tick.active {
+      background-color: var(--chrome-navy);
+      border-color: var(--chrome-navy);
+      color: #FFFFFF;
+    }
+    .ruler-tick.post.active {
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+    }
+
+    .ruler-pivot-btn {
+      border: 1px solid var(--pivot-crimson);
+      background-color: var(--pivot-crimson);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .ruler-pivot-btn:hover {
+      background-color: #9A2B1E;
+    }
+
+    .deduce-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .seg-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 4px 9px;
+      font-size: 12px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .seg-btn:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .seg-btn.active {
+      background-color: var(--chrome-navy);
+      border-color: var(--chrome-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    .seg-btn.cobalt.active {
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+    }
+    .seg-btn.crimson.active {
+      background-color: var(--pivot-crimson);
+      border-color: var(--pivot-crimson);
+    }
+
+    /* Cloze Bar */
+    .cloze-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .cloze-bar-compact-head {
+      display: none;
+    }
+
+    .cloze-groups {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .ctrl-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      margin-right: 2px;
+      white-space: nowrap;
+    }
+
+    .cloze-toggle {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 4px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      min-height: 30px;
+    }
+    .cloze-toggle:hover {
+      background-color: var(--bg-hover);
+    }
+    .cloze-toggle[aria-pressed="true"] {
+      background-color: var(--chrome-navy);
+      border-color: var(--chrome-navy);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    .preset-divider {
+      width: 1px;
+      height: 18px;
+      background-color: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    .filter-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Cloze Masked Token */
+    .cloze-mask {
+      display: inline;
+      border: 1px solid var(--border-strong);
+      background-color: var(--chrome-navy);
+      color: transparent;
+      border-radius: 3px;
+      padding: 1px 6px;
+      margin: 0 2px;
+      font: inherit;
+      line-height: inherit;
+      position: relative;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      user-select: none;
+      vertical-align: baseline;
+      text-align: left;
+    }
+    .cloze-mask::after {
+      content: "点击回忆";
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: #D7E3F3;
+      letter-spacing: 0.04em;
+      pointer-events: none;
+    }
+    .cloze-mask.short::after {
+      content: "••••";
+    }
+    .cloze-mask:hover {
+      background-color: #214572;
+      border-color: var(--accent-cobalt);
+    }
+    .cloze-mask.revealed {
+      background-color: var(--accent-cobalt-soft);
+      color: var(--ink-primary);
+      border-color: var(--accent-cobalt);
+      user-select: text;
+    }
+    .cloze-mask.revealed::after {
+      display: none;
+    }
+
+    /* Main Workspace Layout */
+    .main-shell {
+      max-width: 1600px;
+      margin: 0 auto;
+      min-height: calc(100vh - 150px);
+    }
+
+    .view-panel {
+      display: none;
+    }
+    .view-panel.active {
+      display: block;
+    }
+
+    /* View 1: Three-Column Apparatus */
+    .apparatus-grid {
+      display: grid;
+      grid-template-columns: 268px minmax(500px, 1fr) 400px;
+      align-items: start;
+    }
+
+    /* Left Rail */
+    .stage-rail {
+      position: sticky;
+      top: var(--sticky-top, 152px);
+      max-height: calc(100vh - var(--sticky-top, 152px));
+      overflow-y: auto;
+      background-color: var(--bg-rail);
+      border-right: 1px solid var(--border-hairline);
+      padding: 10px 10px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .rail-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      padding: 3px 6px 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rail-pivot-tag {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 5px 8px;
+      margin: 2px 0;
+      background-color: var(--pivot-crimson-soft);
+      border: 1px solid var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .stage-nav-btn {
+      width: 100%;
+      text-align: left;
+      background-color: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      padding: 5px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .stage-nav-btn:hover {
+      background-color: var(--bg-surface);
+      border-color: var(--border-hairline);
+    }
+    .stage-nav-btn.active {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-cobalt);
+    }
+
+    .stage-nav-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      width: 100%;
+    }
+    .stage-nav-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stage-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .stage-nav-span {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 10px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .stage-nav-bar {
+      width: 100%;
+      height: 2px;
+      background-color: #DCE5F1;
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .stage-nav-bar > span {
+      display: block;
+      height: 100%;
+      background-color: var(--state-mastered);
+      transition: width 0.25s ease;
+    }
+
+    .rail-key-card {
+      margin-top: 4px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 10px;
+      font-size: 11.5px;
+    }
+    .rail-key-card h3 {
+      margin: 0 0 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .rail-key-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* Mobile / Tablet Horizontal Stage Bar */
+    .mobile-stage-strip {
+      display: none;
+      background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 8px 14px;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .mobile-stage-strip::-webkit-scrollbar { display: none; }
+
+    .m-stage-chip {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-rail);
+      color: var(--ink-secondary);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      min-height: 36px;
+    }
+    .m-stage-chip.active {
+      background-color: var(--chrome-navy);
+      border-color: var(--chrome-navy);
+      color: #FFFFFF;
+    }
+    .m-stage-chip.pivot {
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+      background-color: var(--pivot-crimson-soft);
+    }
+
+    /* Center Column: Continuous Chronological Spine */
+    .timeline-column {
+      background-color: var(--bg-app);
+      border-right: 1px solid var(--border-hairline);
+      padding: 16px 24px 72px;
+      min-width: 0;
+    }
+
+    /* Mantra + Master Keys Compact Banner */
+    .overview-strip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+    .overview-head {
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .mantra-line {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--pivot-crimson);
+      letter-spacing: 0.01em;
+    }
+    .overview-meta {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .overview-body {
+      border-top: 1px solid var(--border-hairline);
+      padding: 12px 14px;
+      background-color: var(--bg-rail);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 14px;
+    }
+    .overview-body[hidden] {
+      display: none;
+    }
+    .mk-item {
+      font-size: 13px;
+      color: var(--ink-primary);
+      line-height: 1.5;
+    }
+
+    .deduce-notice {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      background-color: var(--accent-cobalt-soft);
+      border: 1px solid #BDD2F5;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--chrome-navy);
+      font-weight: 500;
+    }
+
+    /* 1949 Central Pivot Landmark Band */
+    .pivot-1949-band {
+      margin: 22px 0;
+      background-color: var(--pivot-crimson-soft);
+      border: 2px solid var(--pivot-crimson);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+    .pivot-band-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pivot-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--pivot-crimson);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pivot-zero-badge {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background-color: var(--pivot-crimson);
+      color: #FFFFFF;
+      padding: 2px 8px;
+      border-radius: 3px;
+    }
+    .pivot-split {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--pivot-crimson-border);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pivot-arm {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--pivot-crimson-border);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .pivot-arm-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-primary);
+    }
+    .pivot-arm-text strong {
+      display: block;
+      font-size: 13px;
+      color: var(--chrome-navy);
+    }
+
+    /* Stage Block */
+    .stage-block {
+      margin-bottom: 28px;
+      scroll-margin-top: calc(var(--sticky-top, 165px) + 12px);
+    }
+
+    .stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md) var(--radius-md) 0 0;
+      border-bottom: 2px solid var(--stage-color, var(--chrome-navy));
+    }
+
+    .stage-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stage-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .stage-span {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--stage-color, var(--chrome-navy));
+    }
+    .stage-subtag {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--stage-early);
+      background-color: #FDF1E6;
+      border: 1px solid #EAC7A7;
+      padding: 1px 7px;
+      border-radius: 3px;
+    }
+    .stage-era-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+    }
+    .stage-era-pill.pre {
+      background-color: #E7EEF6;
+      color: var(--chrome-navy);
+    }
+    .stage-era-pill.post {
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+    }
+
+    .stage-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-rail);
+      color: var(--ink-secondary);
+      padding: 4px 8px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+      white-space: nowrap;
+      min-height: 28px;
+    }
+    .mini-btn:hover {
+      background-color: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+
+    /* Continuous Chronological Spine Container */
+    .spine-list {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 0;
+      padding-left: 34px;
+    }
+
+    .spine-list::before {
+      content: "";
+      position: absolute;
+      left: 20px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background-color: var(--spine-color, var(--chrome-navy));
+    }
+
+    .timeline-row {
+      position: relative;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 98px 1fr auto;
+      gap: 12px;
+      align-items: start;
+      transition: background-color 0.15s ease;
+    }
+    .timeline-row:last-child {
+      border-bottom: 0;
+    }
+    .timeline-row:hover {
+      background-color: #F7FAFE;
+    }
+    .timeline-row.is-active {
+      background-color: var(--bg-focus);
+      outline: 2px solid var(--accent-cobalt);
+      outline-offset: -2px;
+      z-index: 2;
+    }
+    .timeline-row.is-pivot-row {
+      background-color: #FFF9F8;
+    }
+
+    /* Spine Node Marker + Horizontal Tick */
+    .timeline-row::before {
+      content: "";
+      position: absolute;
+      left: -19px;
+      top: 19px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--bg-surface);
+      border: 2px solid var(--spine-color, var(--chrome-navy));
+      z-index: 1;
+    }
+    .timeline-row::after {
+      content: "";
+      position: absolute;
+      left: -9px;
+      top: 23px;
+      width: 9px;
+      height: 2px;
+      background-color: var(--border-strong);
+    }
+    .timeline-row.has-meeting::before,
+    .timeline-row.is-active::before {
+      background-color: var(--spine-color, var(--chrome-navy));
+    }
+    .timeline-row.is-pivot-row::before {
+      background-color: var(--pivot-crimson);
+      border-color: var(--pivot-crimson);
+      width: 12px;
+      height: 12px;
+      left: -20px;
+      top: 18px;
+    }
+
+    .year-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .year-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--year-color, var(--chrome-navy));
+    }
+
+    .offset-tag {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background-color: var(--bg-rail);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-hairline);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .offset-tag.zero {
+      background-color: var(--pivot-crimson);
+      color: #FFFFFF;
+      border-color: var(--pivot-crimson);
+    }
+    .offset-tag.post {
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+      border-color: #C0D4F7;
+    }
+
+    .event-cell {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .event-title {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .event-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mtg-anchor-btn {
+      border: 1px solid #BDD2F5;
+      background-color: var(--accent-cobalt-soft);
+      color: var(--chrome-navy);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mtg-anchor-btn:hover {
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+
+    .inline-mtg-toggle {
+      display: none;
+    }
+
+    .inline-mtg-drawer {
+      display: none;
+      margin-top: 8px;
+      padding: 10px 12px;
+      background-color: var(--bg-marginalia);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+    @media (max-width: 767px) {
+      .inline-mtg-drawer.open {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+    }
+
+    /* Mastery Toggle Group */
+    .mastery-cell {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .mastery-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: transparent;
+      color: var(--ink-muted);
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 500;
+      border-radius: var(--radius-sm);
+      min-height: 28px;
+      transition: all 0.12s ease;
+    }
+    .mastery-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+      background-color: var(--bg-hover);
+    }
+    .mastery-btn[data-level="mastered"].active {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+      font-weight: 700;
+    }
+    .mastery-btn[data-level="vague"].active {
+      background-color: var(--state-vague-bg);
+      border-color: var(--state-vague-border);
+      color: var(--state-vague);
+      font-weight: 700;
+    }
+    .mastery-btn[data-level="unseen"].active {
+      background-color: var(--bg-rail);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+      font-weight: 600;
+    }
+
+    @keyframes pulseFocus {
+      0% { background-color: var(--accent-cobalt-soft); border-color: var(--accent-cobalt); }
+      100% { background-color: var(--bg-focus); }
+    }
+    .pulse-focus {
+      animation: pulseFocus 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Early Exploration List (1840-1911) */
+    .exploration-list {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 0;
+    }
+    .exploration-row {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+    }
+    .exploration-row:last-child {
+      border-bottom: 0;
+    }
+    .exploration-text {
+      font-size: 14.5px;
+      line-height: 1.6;
+      white-space: pre-line;
+    }
+    .failure-row {
+      padding: 11px 14px;
+      background-color: var(--pivot-crimson-soft);
+      border-top: 1px solid var(--pivot-crimson-border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--pivot-crimson);
+    }
+
+    /* Land Revolution Horizontal Turning Band (1927-1937) */
+    .turning-band-wrap {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-top: 0;
+      padding: 14px;
+    }
+    .turning-caption {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--pivot-crimson);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .turning-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .turning-node {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-app);
+      border-radius: var(--radius-sm);
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      justify-content: space-between;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .turning-node:hover {
+      background-color: var(--bg-focus);
+      border-color: var(--border-strong);
+    }
+    .turning-node.is-active {
+      background-color: var(--bg-focus);
+      border: 2px solid var(--accent-cobalt);
+      padding: 9px;
+    }
+    .turning-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .turning-step-arrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .turning-event {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.4;
+    }
+
+    /* Stage Logic Conclusion Box */
+    .logic-panel {
+      background-color: var(--bg-marginalia);
+      border: 1px solid var(--border-hairline);
+      border-top: 0;
+      border-radius: 0 0 var(--radius-md) var(--radius-md);
+      padding: 12px 14px;
+    }
+    .logic-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .logic-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .logic-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .logic-item {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+
+    /* Right Column: Marginalia Conferences */
+    .marginalia-rail {
+      position: sticky;
+      top: var(--sticky-top, 165px);
+      max-height: calc(100vh - var(--sticky-top, 165px));
+      overflow-y: auto;
+      background-color: var(--bg-marginalia);
+      padding: 14px 16px 36px;
+    }
+
+    .marginalia-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-strong);
+      flex-wrap: wrap;
+    }
+    .marginalia-head h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+    }
+
+    .mtg-group {
+      margin-bottom: 18px;
+    }
+    .mtg-group-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+      padding: 4px 8px;
+      background-color: #DCE6F3;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mtg-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .mtg-card:hover {
+      border-color: var(--border-strong);
+    }
+    .mtg-card.is-active {
+      border: 2px solid var(--accent-cobalt);
+      background-color: var(--bg-focus);
+      padding: 10px 11px;
+    }
+
+    .mtg-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .mtg-name-btn {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-cobalt);
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+    .mtg-name-btn:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .mtg-field {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-primary);
+      margin-top: 5px;
+    }
+    .mtg-field-label {
+      font-weight: 700;
+      color: var(--chrome-navy);
+    }
+
+    /* View 2: Policy Chains & Thematic Synthesis */
+    .synthesis-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .section-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+    .section-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+    .section-box-head h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+    }
+
+    .keys-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .key-tile {
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 14px;
+      line-height: 1.6;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .chain-card {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-app);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .chain-card:last-child {
+      margin-bottom: 0;
+    }
+    .chain-raw {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .chain-steps {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chain-step-btn {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: all 0.15s ease;
+    }
+    .chain-step-btn:hover {
+      border-color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .chain-step-btn.active {
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .chain-step-btn.active .chain-step-era {
+      color: #DBEAFE;
+    }
+    .chain-step-era {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .chain-step-detail {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* View 3: Flashcards */
+    .flash-wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 20px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .flash-setup {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .flash-selects {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .ui-select {
+      height: 34px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 13px;
+    }
+
+    .flash-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .flash-progress-track {
+      flex: 1;
+      height: 6px;
+      background-color: #DCE5F1;
+      border-radius: 3px;
+      overflow: hidden;
+    }
+    .flash-progress-fill {
+      height: 100%;
+      background-color: var(--accent-cobalt);
+      transition: width 0.2s ease;
+    }
+
+    .flash-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      min-height: 310px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      touch-action: pan-y;
+    }
+    .flash-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .flash-tag {
+      padding: 2px 8px;
+      border-radius: 3px;
+      background-color: var(--bg-marginalia);
+      border: 1px solid var(--border-hairline);
+      font-weight: 600;
+      color: var(--chrome-navy);
+    }
+    .flash-prompt {
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink-primary);
+      text-align: center;
+      padding: 12px 0;
+    }
+    .flash-prompt .year-big {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      color: var(--chrome-navy);
+      display: block;
+      margin-bottom: 6px;
+    }
+    .flash-answer {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 16px;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--ink-primary);
+    }
+    .flash-answer[hidden] {
+      display: none;
+    }
+    .flash-subnote {
+      margin-top: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+      background-color: var(--bg-marginalia);
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+    }
+
+    .flash-actions {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .flash-act-btn {
+      min-height: 46px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .flash-act-btn.again {
+      border-color: var(--pivot-crimson-border);
+      background-color: var(--pivot-crimson-soft);
+      color: var(--pivot-crimson);
+    }
+    .flash-act-btn.vague {
+      border-color: var(--state-vague-border);
+      background-color: var(--state-vague-bg);
+      color: var(--state-vague);
+    }
+    .flash-act-btn.good {
+      border-color: var(--state-mastered-border);
+      background-color: var(--state-mastered-bg);
+      color: var(--state-mastered);
+    }
+    .flash-reveal-btn {
+      width: 100%;
+      min-height: 48px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .flash-reveal-btn:hover {
+      background-color: var(--accent-cobalt-hover);
+    }
+
+    .flash-nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      gap: 10px;
+    }
+
+    .kbd-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 5px;
+      border: 1px solid var(--border-strong);
+      border-radius: 3px;
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+    }
+
+    /* Search Dropdown Overlay */
+    .search-overlay {
+      position: fixed;
+      top: 62px;
+      right: 20px;
+      width: min(560px, calc(100vw - 24px));
+      max-height: 70vh;
+      overflow-y: auto;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+      z-index: 60;
+      padding: 12px;
+    }
+    .search-overlay[hidden] {
+      display: none;
+    }
+    .search-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--chrome-navy);
+      padding: 6px 8px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-top: 6px;
+    }
+    .search-hit {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 9px 8px;
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 13.5px;
+    }
+    .search-hit:hover {
+      background-color: var(--bg-focus);
+    }
+    .search-hit mark {
+      background-color: #FEF08A;
+      color: var(--ink-primary);
+      padding: 0 2px;
+      border-radius: 2px;
+    }
+
+    /* Mobile All-Meetings Drawer & Floating Button */
+    .mobile-mtg-fab {
+      display: none;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(16, 36, 61, 0.45);
+      z-index: 70;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-backdrop[hidden] {
+      display: none;
+    }
+    .drawer-sheet {
+      width: min(500px, 100vw);
+      height: 100%;
+      background-color: var(--bg-marginalia);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--border-strong);
+    }
+    .drawer-head {
+      padding: 14px 16px;
+      background-color: var(--chrome-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    /* Modal Dialog */
+    dialog.sync-dialog {
+      border: 0;
+      border-radius: var(--radius-lg);
+      padding: 0;
+      width: min(560px, calc(100vw - 24px));
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+    }
+    dialog.sync-dialog::backdrop {
+      background-color: rgba(16, 36, 61, 0.5);
+    }
+    .dialog-head {
+      padding: 16px 20px;
+      background-color: var(--chrome-navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .dialog-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+    .dialog-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 13.5px;
+    }
+    .sync-textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      resize: vertical;
+    }
+    .dialog-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .primary-btn {
+      border: 1px solid var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+    }
+    .primary-btn:hover {
+      background-color: var(--accent-cobalt-hover);
+    }
+    .secondary-btn {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 500;
+      min-height: 36px;
+    }
+    .secondary-btn:hover {
+      background-color: var(--bg-hover);
+    }
+    .danger-btn {
+      border: 1px solid var(--pivot-crimson-border);
+      background-color: var(--pivot-crimson-soft);
+      color: var(--pivot-crimson);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 36px;
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      color: var(--ink-secondary);
+    }
+
+    /* Toast feedback */
+    .toast {
+      position: fixed;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--chrome-navy);
+      color: #FFFFFF;
+      padding: 9px 16px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      font-weight: 500;
+      z-index: 90;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .toast[hidden] {
+      display: none;
+    }
+
+    /* Breakpoint 1: iPad & Medium Tablets (768px - 1179px) */
+    @media (max-width: 1179px) {
+      .sub-controls {
+        position: static;
+      }
+      .header-main {
+        flex-wrap: wrap;
+        padding: 8px 16px;
+        gap: 8px 12px;
+      }
+      .brand-group {
+        flex: 1 1 auto;
+      }
+      .brand-mainline {
+        display: none;
+      }
+      .mode-tabs {
+        order: 3;
+        width: 100%;
+        justify-content: stretch;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mode-tab {
+        justify-content: center;
+        min-height: 44px;
+      }
+      .hdr-btn {
+        min-height: 44px;
+      }
+      .search-input {
+        width: 224px;
+        height: 44px;
+        font-size: 14px;
+      }
+      .search-input:focus {
+        width: 248px;
+      }
+      .search-clear {
+        width: 40px;
+        height: 40px;
+      }
+      .epoch-ruler {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+      }
+      .ruler-track {
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .ruler-half-label {
+        display: none;
+      }
+      .ruler-tick,
+      .ruler-pivot-btn,
+      .seg-btn,
+      .cloze-toggle,
+      .mini-btn,
+      .mtg-anchor-btn,
+      .inline-mtg-toggle,
+      .m-stage-chip,
+      .chain-step-btn,
+      .primary-btn,
+      .secondary-btn,
+      .danger-btn,
+      .ui-select {
+        min-height: 44px;
+      }
+      .ruler-tick {
+        min-width: 44px;
+        padding: 0 9px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .mastery-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 4px 8px;
+        font-size: 12px;
+      }
+      .deduce-controls {
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .apparatus-grid {
+        grid-template-columns: minmax(400px, 1fr) 336px;
+      }
+      .stage-rail {
+        display: none;
+      }
+      .mobile-stage-strip {
+        display: flex;
+      }
+      .turning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .topics-grid {
+        grid-template-columns: 1fr;
+      }
+      .overview-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Breakpoint 2: Phones (< 768px) */
+    @media (max-width: 767px) {
+      .header-main {
+        padding: 6px 10px;
+        min-height: 46px;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .brand-group {
+        flex: 1 1 0;
+        min-width: 0;
+      }
+      .brand-title {
+        font-size: 14.5px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .mode-tabs {
+        order: 3;
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .mode-tab {
+        justify-content: center;
+        padding: 6px 4px;
+        font-size: 12px;
+        min-height: 44px;
+      }
+      .search-wrap {
+        display: none;
+      }
+      .search-wrap.mobile-open {
+        display: flex;
+        order: 4;
+        width: 100%;
+        padding-bottom: 4px;
+      }
+      .search-wrap.mobile-open .search-input {
+        width: 100%;
+        height: 44px;
+        font-size: 16px;
+      }
+      .mobile-search-toggle {
+        display: inline-flex;
+        min-width: 44px;
+        justify-content: center;
+      }
+      .hdr-btn {
+        min-height: 44px;
+        padding: 0 9px;
+      }
+      .hdr-btn-label {
+        display: none;
+      }
+
+      .sub-controls-inner {
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .epoch-ruler {
+        padding: 6px 8px;
+        gap: 6px;
+      }
+      .ruler-track {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        overflow: visible;
+      }
+      .ruler-half {
+        min-width: 0;
+        overflow-x: auto;
+        scrollbar-width: none;
+        padding-bottom: 1px;
+      }
+      .ruler-half::-webkit-scrollbar { display: none; }
+      .ruler-half-label {
+        display: none;
+      }
+      .ruler-pivot-btn {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        justify-content: center;
+        padding: 4px 12px;
+        font-size: 12.5px;
+        min-height: 44px;
+      }
+      .deduce-controls {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .deduce-controls::-webkit-scrollbar { display: none; }
+      .seg-btn {
+        min-height: 44px;
+        font-size: 12px;
+      }
+
+      /* Mobile collapsible cloze bar so timeline stays above the fold */
+      .cloze-bar-compact-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+      .cloze-groups,
+      .filter-group {
+        display: none;
+      }
+      .cloze-bar.expanded .cloze-groups,
+      .cloze-bar.expanded .filter-group {
+        display: flex;
+        width: 100%;
+      }
+      .cloze-toggle {
+        min-height: 44px;
+        font-size: 12.5px;
+      }
+
+      .apparatus-grid {
+        grid-template-columns: 1fr;
+      }
+      .marginalia-rail {
+        display: none;
+      }
+      .timeline-column {
+        border-right: 0;
+        padding: 12px 10px calc(24px + env(safe-area-inset-bottom));
+      }
+      .spine-list {
+        padding-left: 24px;
+      }
+      .spine-list::before {
+        left: 12px;
+      }
+      .timeline-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 12px;
+      }
+      .timeline-row::before {
+        left: -17px;
+      }
+      .timeline-row::after {
+        left: -7px;
+        width: 7px;
+      }
+      .year-cell {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+      }
+      .mastery-cell {
+        justify-content: flex-start;
+      }
+      .mastery-btn {
+        min-height: 44px;
+        min-width: 52px;
+        font-size: 12px;
+      }
+      .turning-band-wrap {
+        padding: 10px 8px;
+      }
+      .turning-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .turning-node {
+        padding: 8px;
+      }
+      .turning-node .mastery-cell {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+      }
+      .turning-node .mastery-btn {
+        min-width: 0;
+        width: 100%;
+        padding: 4px 2px;
+        min-height: 44px;
+        font-size: 11px;
+      }
+      .mtg-anchor-btn {
+        display: none;
+      }
+      .inline-mtg-toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        min-height: 44px;
+        padding: 6px 12px;
+        border: 1px solid #BDD2F5;
+        background-color: var(--accent-cobalt-soft);
+        color: var(--chrome-navy);
+        border-radius: var(--radius-sm);
+        font-size: 12.5px;
+        font-weight: 600;
+      }
+      .pivot-split {
+        grid-template-columns: 1fr;
+      }
+      .keys-grid {
+        grid-template-columns: 1fr;
+      }
+      .exploration-row,
+      .failure-row,
+      .logic-item {
+        grid-template-columns: 1fr;
+      }
+
+      .flash-wrap {
+        padding: 12px 12px 96px;
+      }
+      .flash-card {
+        padding: 18px 16px;
+        min-height: 250px;
+      }
+      .flash-prompt {
+        font-size: 19px;
+      }
+      .flash-prompt .year-big {
+        font-size: 32px;
+      }
+      .flash-actions {
+        gap: 6px;
+      }
+      .flash-act-btn {
+        font-size: 13px;
+        min-height: 48px;
+      }
+      .kbd-hint-text {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-main">
+      <div class="brand-group">
+        <h1 class="brand-title">中国近现代史纲要 · 详细图推</h1>
+        <span class="brand-mainline">主线：民族独立、人民解放 → 国家富强、人民幸福</span>
+      </div>
+
+      <nav class="mode-tabs" role="tablist" aria-label="学习模式切换">
+        <button type="button" class="mode-tab" role="tab" id="tab-timeline" aria-selected="true" data-view="timeline">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="6" y1="4" x2="6" y2="20"/><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><line x1="11" y1="7" x2="20" y2="7"/><line x1="11" y1="12" x2="20" y2="12"/><line x1="11" y1="17" x2="20" y2="17"/></svg>
+          <span>时间轴精背</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" id="tab-synthesis" aria-selected="false" data-view="synthesis">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h12"/><path d="M13 4l3 3-3 3"/><path d="M4 17h16"/><path d="M17 14l3 3-3 3"/></svg>
+          <span>政策链防混</span>
+        </button>
+        <button type="button" class="mode-tab" role="tab" id="tab-flashcard" aria-selected="false" data-view="flashcard">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"/></svg>
+          <span>抽认卡突击</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="hdr-btn mobile-search-toggle" id="btn-mobile-search" aria-label="展开搜索">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <div class="search-wrap" id="search-wrap">
+          <svg class="ico ico-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="global-search" class="search-input" placeholder="搜年份/会议/考点 (/)" aria-label="全局搜索史纲考点" />
+          <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <button type="button" class="hdr-btn" id="btn-open-sync" title="查看进度、生成同步码与导出备份">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          <span class="hdr-btn-label">同步/备份</span>
+          <span class="hdr-progress-pill" id="hdr-progress-pill">0%</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="sub-controls" aria-label="时间轴标尺与挖空控制">
+    <div class="sub-controls-inner">
+      <!-- 1840 <- 1949 -> 2022 Interactive Chronological Ruler -->
+      <div class="epoch-ruler" id="epoch-ruler">
+        <div class="ruler-track" aria-label="1840至2022年代坐标标尺">
+          <div class="ruler-half">
+            <span class="ruler-half-label pre">◀ 1840—1949 民族独立</span>
+            <div class="ruler-ticks" id="ruler-ticks-pre"></div>
+          </div>
+          <button type="button" class="ruler-pivot-btn" id="btn-jump-1949" title="定位于1949新中国成立中心枢轴 (快捷键 0)">
+            <span>◆ 1949 新中国成立</span>
+          </button>
+          <div class="ruler-half">
+            <div class="ruler-ticks" id="ruler-ticks-post"></div>
+            <span class="ruler-half-label post">1949—2022 国家富强 ▶</span>
+          </div>
+        </div>
+        <div class="deduce-controls" aria-label="以1949为中心推演方向">
+          <button type="button" class="seg-btn active" data-era="all">全轴 1840→2022</button>
+          <button type="button" class="seg-btn" data-era="pre-reverse" title="只看建国前，并从1949倒推回1840">◀ 从1949向前倒推</button>
+          <button type="button" class="seg-btn" data-era="pre-forward" title="只看建国前，从1840推至1949">1840→1949</button>
+          <button type="button" class="seg-btn cobalt" data-era="post" title="只看建国后，从1949向后推至2022">1949向后推 ▶</button>
+          <button type="button" class="seg-btn crimson active" id="btn-toggle-offset" aria-pressed="true" title="显示每个年份距离1949年的年差坐标">距1949年差</button>
+        </div>
+      </div>
+
+      <!-- Global Cloze & Mastery Filter Bar -->
+      <div class="cloze-bar" id="cloze-bar">
+        <div class="cloze-bar-compact-head">
+          <button type="button" class="cloze-toggle" id="btn-mobile-cloze-expand" aria-expanded="false">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <span id="mobile-cloze-summary">挖空设置</span>
+          </button>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;">
+            <button type="button" class="seg-btn" data-preset="all-mask">全遮</button>
+            <button type="button" class="seg-btn" data-preset="all-show">全显</button>
+            <button type="button" class="seg-btn" id="btn-mobile-weak-toggle">仅待背</button>
+            <button type="button" class="seg-btn" id="btn-open-mtg-drawer">32场会议</button>
+          </div>
+        </div>
+
+        <div class="cloze-groups">
+          <span class="ctrl-label">挖空遮挡：</span>
+          <button type="button" class="cloze-toggle" data-cloze="years" aria-pressed="false">遮年份</button>
+          <button type="button" class="cloze-toggle" data-cloze="events" aria-pressed="false">遮事件</button>
+          <button type="button" class="cloze-toggle" data-cloze="decisions" aria-pressed="false">遮会议提出/决定</button>
+          <button type="button" class="cloze-toggle" data-cloze="meanings" aria-pressed="false">遮会议定位/意义</button>
+          <button type="button" class="cloze-toggle" data-cloze="logic" aria-pressed="false">遮逻辑与政策链</button>
+          <span class="preset-divider" aria-hidden="true"></span>
+          <button type="button" class="mini-btn" data-preset="all-show">全显</button>
+          <button type="button" class="mini-btn" data-preset="all-mask">全遮自测</button>
+          <button type="button" class="mini-btn" data-preset="year-to-event">看年背事</button>
+          <button type="button" class="mini-btn" data-preset="meaning-only">只背意义</button>
+        </div>
+
+        <div class="filter-group">
+          <span class="ctrl-label">筛选：</span>
+          <button type="button" class="seg-btn active" data-filter="all">全部</button>
+          <button type="button" class="seg-btn" data-filter="weak">仅未背/模糊</button>
+          <button type="button" class="seg-btn" data-filter="mastered">已掌握</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Search Results Dropdown -->
+  <div class="search-overlay" id="search-overlay" hidden role="region" aria-label="搜索结果"></div>
+
+  <main class="main-shell">
+    <!-- VIEW 1: TIMELINE + SYNCHRONIZED MARGINALIA -->
+    <section class="view-panel active" id="view-timeline" role="tabpanel" aria-labelledby="tab-timeline">
+      <!-- Mobile/iPad Stage Horizontal Strip -->
+      <div class="mobile-stage-strip" id="mobile-stage-strip" aria-label="阶段快速定位"></div>
+
+      <div class="apparatus-grid">
+        <!-- Left Rail: 10 Stages & Master Keys -->
+        <aside class="stage-rail" id="stage-rail" aria-label="历史阶段导航轨"></aside>
+
+        <!-- Center: Continuous Timeline Spine -->
+        <div class="timeline-column" id="timeline-column"></div>
+
+        <!-- Right: 32 Key Conferences Marginalia -->
+        <aside class="marginalia-rail" id="marginalia-rail" aria-label="重要会议同步旁注"></aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: POLICY CHAINS & SYNTHESIS -->
+    <section class="view-panel" id="view-synthesis" role="tabpanel" aria-labelledby="tab-synthesis">
+      <div class="synthesis-wrap" id="synthesis-wrap"></div>
+    </section>
+
+    <!-- VIEW 3: FLASHCARDS -->
+    <section class="view-panel" id="view-flashcard" role="tabpanel" aria-labelledby="tab-flashcard">
+      <div class="flash-wrap" id="flash-wrap"></div>
+    </section>
+  </main>
+
+  <!-- Mobile All-Meetings Drawer -->
+  <div class="drawer-backdrop" id="mtg-drawer-backdrop" hidden>
+    <div class="drawer-sheet" role="dialog" aria-modal="true" aria-label="32场重要会议速查">
+      <div class="drawer-head">
+        <strong>重要会议详注速查（共32场）</strong>
+        <button type="button" class="hdr-btn" id="btn-close-mtg-drawer">关闭</button>
+      </div>
+      <div class="drawer-body" id="mtg-drawer-body"></div>
+    </div>
+  </div>
+
+  <!-- Progress & Cross-Device Sync Dialog -->
+  <dialog class="sync-dialog" id="sync-dialog" aria-label="背诵进度统计与跨端同步">
+    <div class="dialog-head">
+      <h2>背诵进度统计与跨设备同步</h2>
+      <button type="button" class="hdr-btn" id="btn-close-sync">关闭</button>
+    </div>
+    <div class="dialog-body" id="sync-dialog-body"></div>
+  </dialog>
+
+  <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    // =========================================================================
+    // 1. COMPLETE AUTHORITATIVE DATA (100% VERBATIM FROM SOURCE PDF)
+    // =========================================================================
+    const DATA = {
+      meta: {
+        title: "中国近现代史纲要 · 详细图推",
+        subtitle: "考研政治 · 史纲单页图推 · 楷体清晰版",
+        mainline: "主线：民族独立、人民解放 → 国家富强、人民幸福",
+        mantra: ["沿年份找事件，", "沿事件找阶段，", "沿阶段推历史结论。"]
+      },
+      masterKeys: [
+        { id: "mk-1", text: "○ 基本国情：半殖民地半封建社会。" },
+        { id: "mk-2", text: "○ 主要矛盾：帝国主义和中华民族、封建主义和人民大众。" },
+        { id: "mk-3", text: "○ 两大任务：先完成民族独立、人民解放，再推进国家富强、人民幸福。" },
+        { id: "mk-4", text: "○ 四个选择：马克思主义、中国共产党、社会主义道路、改革开放。" }
+      ],
+      stages: [
+        {
+          id: "stage-0",
+          name: "近代前夜与早期探索",
+          span: "1840—1911",
+          era: "pre",
+          shortYear: 1840,
+          color: "#9A4D16",
+          subBadge: "近代救亡方案的历史检验",
+          kind: "exploration",
+          explorations: [
+            { id: "exp-1", yearRef: 1840, text: "① 1840鸦片战争：中国近代史起点，社会性质开始改变。" },
+            { id: "exp-2", yearRef: 1842, text: "② 条约链：《南京条约》→《马关条约》→《辛丑条约》。\n　侵略由商品输出扩展到资本输出，清政府沦为统治工具。" },
+            { id: "exp-3", yearRef: 1851, text: "③ 太平天国：《天朝田亩制度》平均主义；《资政新篇》发展资本主义。" },
+            { id: "exp-4", yearRef: 1861, text: "④ 洋务运动：“中体西用”，办工业、海军、学堂；甲午战败标志破产。" },
+            { id: "exp-5", yearRef: 1898, text: "⑤ 戊戌维新：爱国救亡、政治改良、思想启蒙；依赖皇帝、脱离群众。" },
+            { id: "exp-6", yearRef: 1911, text: "⑥ 辛亥革命：结束君主专制、建立共和；未改变社会性质和人民境遇。" }
+          ],
+          failureReason: { id: "exp-fail", text: "失败主因：资产阶级软弱妥协，缺彻底纲领、群众基础和坚强政党。" }
+        },
+        {
+          id: "stage-1",
+          name: "觉醒与建党时期",
+          span: "1915—1923",
+          era: "pre",
+          shortYear: 1915,
+          color: "#173253",
+          kind: "events",
+          events: [
+            { id: "ev-1915", year: 1915, text: "新文化运动：民主与科学，冲击封建礼教", meetings: [] },
+            { id: "ev-1919", year: 1919, text: "五四运动：新民主主义革命开端", meetings: [] },
+            { id: "ev-1921", year: 1921, text: "中共一大：建立中国共产党", meetings: ["mtg-1921-1da"] },
+            { id: "ev-1922", year: 1922, text: "中共二大：首次明确反帝反封建民主革命纲领", meetings: ["mtg-1922-2da"] },
+            { id: "ev-1923", year: 1923, text: "中共三大：决定建立国共合作统一战线", meetings: ["mtg-1923-3da"] }
+          ]
+        },
+        {
+          id: "stage-2",
+          name: "大革命时期",
+          span: "1924—1927",
+          era: "pre",
+          shortYear: 1924,
+          color: "#173253",
+          kind: "events",
+          events: [
+            { id: "ev-1924", year: 1924, text: "国民党一大：第一次国共合作形成", meetings: ["mtg-1924-gmd1"] },
+            { id: "ev-1925", year: 1925, text: "五卅运动、省港大罢工推动群众运动", meetings: [] },
+            { id: "ev-1926", year: 1926, text: "北伐开始，基本摧毁北洋军阀主力", meetings: [] },
+            { id: "ev-1927-fail", year: 1927, text: "四一二、七一五反革命政变，大革命失败", meetings: [] }
+          ]
+        },
+        {
+          id: "stage-3",
+          name: "土地革命时期",
+          span: "1927—1937",
+          era: "pre",
+          shortYear: 1927,
+          color: "#B93829",
+          kind: "events",
+          horizontalTurn: true,
+          events: [
+            { id: "ev-1927-nc", year: 1927, text: "南昌／八七", meetings: ["mtg-1927-87"] },
+            { id: "ev-1928", year: 1928, text: "井冈山", meetings: [] },
+            { id: "ev-1929", year: 1929, text: "古田会议", meetings: ["mtg-1929-gt"] },
+            { id: "ev-1931", year: 1931, text: "中华苏维埃", meetings: [] },
+            { id: "ev-1934", year: 1934, text: "长征开始", meetings: [] },
+            { id: "ev-1935", year: 1935, text: "遵义会议", meetings: ["mtg-1935-zy", "mtg-1935-wyb"] },
+            { id: "ev-1936", year: 1936, text: "长征胜利", meetings: [] },
+            { id: "ev-1937-qq", year: 1937, text: "七七事变", meetings: [] }
+          ],
+          logicId: "logic-land"
+        },
+        {
+          id: "stage-4",
+          name: "全面抗战时期",
+          span: "1937—1945",
+          era: "pre",
+          shortYear: 1937,
+          color: "#B45309",
+          kind: "events",
+          events: [
+            { id: "ev-1937-qm", year: 1937, text: "全民族抗战开始", meetings: ["mtg-1937-lc"] },
+            { id: "ev-1938", year: 1938, text: "《论持久战》", meetings: ["mtg-1938-66"] },
+            { id: "ev-1940", year: 1940, text: "百团大战", meetings: [] },
+            { id: "ev-1941", year: 1941, text: "皖南事变／延安整风", meetings: [] },
+            { id: "ev-1945", year: 1945, text: "中共七大／抗战胜利", meetings: ["mtg-1945-7da"] }
+          ],
+          logicId: "logic-war"
+        },
+        {
+          id: "stage-5",
+          name: "解放战争时期",
+          span: "1946—1949",
+          era: "pre",
+          shortYear: 1946,
+          color: "#15803D",
+          kind: "events",
+          events: [
+            { id: "ev-1946", year: 1946, text: "全面内战爆发", meetings: [] },
+            { id: "ev-1947", year: 1947, text: "战略进攻／土地法大纲", meetings: [] },
+            { id: "ev-1948", year: 1948, text: "三大战役开始", meetings: [] },
+            { id: "ev-1949", year: 1949, text: "七届二中／政协／新中国", isPivot: true, meetings: ["mtg-1949-72", "mtg-1949-zx"] }
+          ],
+          logicId: "logic-transition"
+        },
+        {
+          id: "stage-6",
+          name: "社会主义革命时期",
+          span: "1950—1956",
+          era: "post",
+          shortYear: 1950,
+          color: "#0F766E",
+          kind: "events",
+          events: [
+            { id: "ev-1950", year: 1950, text: "土地改革／抗美援朝", meetings: [] },
+            { id: "ev-1953", year: 1953, text: "一化三改／一五计划", meetings: [] },
+            { id: "ev-1954", year: 1954, text: "首部社会主义类型宪法", meetings: ["mtg-1954-npc1"] },
+            { id: "ev-1956", year: 1956, text: "三大改造完成／中共八大", meetings: ["mtg-1956-8da"] }
+          ],
+          logicId: "logic-transition"
+        },
+        {
+          id: "stage-7",
+          name: "社会主义建设探索时期",
+          span: "1958—1976",
+          era: "post",
+          shortYear: 1958,
+          color: "#6D28D9",
+          kind: "events",
+          events: [
+            { id: "ev-1958", year: 1958, text: "大跃进／人民公社化", meetings: [] },
+            { id: "ev-1961", year: 1961, text: "调整、巩固、充实、提高", meetings: [] },
+            { id: "ev-1962", year: 1962, text: "七千人大会", meetings: ["mtg-1962-7k"] },
+            { id: "ev-1966", year: 1966, text: "“文化大革命”开始", meetings: [] },
+            { id: "ev-1971", year: 1971, text: "恢复联合国合法席位", meetings: [] },
+            { id: "ev-1976", year: 1976, text: "粉碎“四人帮”", meetings: [] }
+          ],
+          logicId: "logic-explore"
+        },
+        {
+          id: "stage-8",
+          name: "改革开放新时期",
+          span: "1978—2007",
+          era: "post",
+          shortYear: 1978,
+          color: "#1D5BD6",
+          kind: "events",
+          events: [
+            { id: "ev-1978", year: 1978, text: "十一届三中全会", meetings: ["mtg-1978-work", "mtg-1978-113"] },
+            { id: "ev-1981", year: 1981, text: "十一届六中全会", meetings: ["mtg-1981-116"] },
+            { id: "ev-1982", year: 1982, text: "十二大：中国特色社会主义", meetings: ["mtg-1982-12da"] },
+            { id: "ev-1987", year: 1987, text: "十三大：初级阶段基本路线", meetings: ["mtg-1987-13da"] },
+            { id: "ev-1992", year: 1992, text: "南方谈话／十四大", meetings: ["mtg-1992-14da"] },
+            { id: "ev-1993", year: 1993, text: "十四届三中全会", meetings: ["mtg-1993-143"] },
+            { id: "ev-1997", year: 1997, text: "十五大／香港回归", meetings: ["mtg-1997-15da"] },
+            { id: "ev-2001", year: 2001, text: "加入世界贸易组织", meetings: [] },
+            { id: "ev-2002", year: 2002, text: "十六大：“三个代表”", meetings: ["mtg-2002-16da"] },
+            { id: "ev-2007", year: 2007, text: "十七大：科学发展观", meetings: ["mtg-2007-17da"] }
+          ],
+          logicId: "logic-reform"
+        },
+        {
+          id: "stage-9",
+          name: "中国特色社会主义新时代",
+          span: "2012—2022",
+          era: "post",
+          shortYear: 2012,
+          color: "#1D5BD6",
+          kind: "events",
+          events: [
+            { id: "ev-2012", year: 2012, text: "十八大", meetings: ["mtg-2012-18da"] },
+            { id: "ev-2013", year: 2013, text: "十八届三中全会", meetings: ["mtg-2013-183"] },
+            { id: "ev-2014", year: 2014, text: "十八届四中全会", meetings: ["mtg-2014-184"] },
+            { id: "ev-2017", year: 2017, text: "十九大／主要矛盾变化", meetings: ["mtg-2017-19da"] },
+            { id: "ev-2021", year: 2021, text: "十九届六中／全面小康", meetings: ["mtg-2021-196"] },
+            { id: "ev-2022", year: 2022, text: "二十大／中国式现代化", meetings: ["mtg-2022-20da"] }
+          ]
+        }
+      ],
+      topicLogics: {
+        "logic-land": {
+          id: "logic-land",
+          title: "革命新道路：从城市转向农村",
+          stageIds: ["stage-3"],
+          items: [
+            { id: "lg-land-1", text: "○ 南昌起义打响武装反抗国民党反动派第一枪；八七会议确定土地革命和武装反抗方针。" },
+            { id: "lg-land-2", text: "○ 秋收起义后进军井冈山；三湾改编支部建在连上；古田会议确立思想建党、政治建军。" },
+            { id: "lg-land-3", text: "○ 道路：农村包围城市、武装夺取政权；土地革命是基本内容，武装斗争是主要形式，根据地是战略依托。" },
+            { id: "lg-land-4", text: "○ 遵义会议：生死攸关转折，党开始独立自主解决中国革命问题并走向成熟。" },
+            { id: "lg-land-5", text: "○ 瓦窑堡会议提出抗日民族统一战线；西安事变和平解决成为时局转换枢纽。" }
+          ]
+        },
+        "logic-war": {
+          id: "logic-war",
+          title: "抗战制胜逻辑",
+          stageIds: ["stage-4"],
+          items: [
+            { id: "lg-war-1", text: "○ 全民族抗战：国民党正面战场在战略防御阶段发挥重要作用；相持阶段敌后战场逐步成为主战场。" },
+            { id: "lg-war-2", text: "○ 《论持久战》批驳亡国论、速胜论：战略防御—战略相持—战略反攻。" },
+            { id: "lg-war-3", text: "○ 根据地实行三三制、减租减息和大生产；整风最主要任务是反对主观主义。" },
+            { id: "lg-war-4", text: "○ 中国共产党发挥中流砥柱作用；抗战是近代反外敌入侵第一次完全胜利。" }
+          ]
+        },
+        "logic-transition": {
+          id: "logic-transition",
+          title: "从新民主主义到社会主义",
+          stageIds: ["stage-5", "stage-6"],
+          items: [
+            { id: "lg-tr-1", text: "○ 重庆谈判与政协争和平民主；1947战略进攻；三大战役基本摧毁国民党主力。" },
+            { id: "lg-tr-2", text: "○ 新民主主义革命总路线：无产阶级领导、人民大众的、反帝反封建反官僚资本主义。" },
+            { id: "lg-tr-3", text: "○ 新中国成立：新民主主义革命基本胜利；1956三大改造完成：社会主义基本制度确立。" },
+            { id: "lg-tr-4", text: "○ 过渡时期总路线“一化三改”；资本主义工商业实行国家资本主义与和平赎买。" }
+          ]
+        },
+        "logic-explore": {
+          id: "logic-explore",
+          title: "建设探索：成就、曲折与经验",
+          stageIds: ["stage-7"],
+          items: [
+            { id: "lg-ex-1", text: "○ 《论十大关系》和中共八大是良好开端；正确处理敌我矛盾和人民内部矛盾。" },
+            { id: "lg-ex-2", text: "○ 大跃进、人民公社化和“文化大革命”造成严重曲折；1961年八字方针调整。" },
+            { id: "lg-ex-3", text: "○ 建成独立、较完整工业体系，取得“两弹一星”等成果，国际地位提升。" },
+            { id: "lg-ex-4", text: "○ 评价：不能因曲折否定成就，也不能因成就淡化错误；为改革开放提供制度、物质、经验条件。" }
+          ]
+        },
+        "logic-reform": {
+          id: "logic-reform",
+          title: "改革开放理论与实践线",
+          stageIds: ["stage-8", "stage-9"],
+          items: [
+            { id: "lg-rf-1", text: "○ 十一届三中全会：思想路线拨乱反正，工作中心转向经济建设，实行改革开放。" },
+            { id: "lg-rf-2", text: "○ 农村家庭联产承包责任制 → 城市经济体制改革 → 经济特区和多层次开放格局。" },
+            { id: "lg-rf-3", text: "○ 十二大“中国特色社会主义” → 十三大初级阶段 → 南方谈话 → 十四大市场经济目标。" },
+            { id: "lg-rf-4", text: "○ 理论接力：邓小平理论 → “三个代表”重要思想 → 科学发展观。" },
+            { id: "lg-rf-5", text: "○ 改革是社会主义制度的自我完善和发展，是决定当代中国命运的关键一招。" }
+          ]
+        }
+      },
+      policyChains: [
+        {
+          id: "chain-land",
+          name: "土地政策链",
+          text: "○ 土地：没收地主土地 → 抗战减租减息 → 解放战争耕者有其田 → 1950土地改革 → 农业合作化。",
+          steps: [
+            { label: "没收地主土地", era: "土地革命 (1927-1937)", stageId: "stage-3", eventId: "ev-1927-nc", note: "八七会议确定土地革命和武装反抗国民党反动派总方针。" },
+            { label: "抗战减租减息", era: "全面抗战 (1937-1945)", stageId: "stage-4", eventId: "ev-1937-qm", note: "为团结地主阶层共同抗日，根据地实行减租减息政策。" },
+            { label: "解放战争耕者有其田", era: "解放战争 (1946-1949)", stageId: "stage-5", eventId: "ev-1947", note: "1947年《中国土地法大纲》明确废除封建剥削、实行耕者有其田。" },
+            { label: "1950土地改革", era: "新中国初立 (1950)", stageId: "stage-6", eventId: "ev-1950", note: "1950年颁布《中华人民共和国土地改革法》，彻底废除封建土地所有制。" },
+            { label: "农业合作化", era: "三大改造 (1953-1956)", stageId: "stage-6", eventId: "ev-1956", note: "通过互助组、初级社到高级社，实现农业社会主义公有制改造。" }
+          ]
+        },
+        {
+          id: "chain-front",
+          name: "统一战线演进链",
+          text: "○ 统一战线：国民革命 → 工农民主 → 抗日民族 → 人民民主 → 爱国统一战线。",
+          steps: [
+            { label: "国民革命", era: "大革命 (1924-1927)", stageId: "stage-2", eventId: "ev-1924", note: "国民党一大标志第一次国共合作和国民革命联合战线正式形成。" },
+            { label: "工农民主", era: "土地革命 (1927-1935)", stageId: "stage-3", eventId: "ev-1931", note: "中华苏维埃共和国建立工农民主专政与工农民主统一战线。" },
+            { label: "抗日民族", era: "瓦窑堡至抗战 (1935-1945)", stageId: "stage-3", eventId: "ev-1935", note: "1935年瓦窑堡会议确定建立抗日民族统一战线，实现全民族抗战。" },
+            { label: "人民民主", era: "解放战争至建国", stageId: "stage-5", eventId: "ev-1949", note: "1949年政协一届全体会议确立中国共产党领导的多党合作和政治协商制度。" },
+            { label: "爱国统一战线", era: "改革开放至新时代", stageId: "stage-8", eventId: "ev-1978", note: "改革开放以来发展为最广泛的爱国统一战线，汇聚强国建设力量。" }
+          ]
+        },
+        {
+          id: "chain-marks",
+          name: "三大历史标志链",
+          text: "○ 三个标志：1919新民主主义开端；1949新民主主义革命基本胜利；1956社会主义基本制度确立。",
+          steps: [
+            { label: "1919新民主主义开端", era: "1919 · 建国前 -30年", stageId: "stage-1", eventId: "ev-1919", note: "五四运动中工人阶级登上历史舞台，成为新民主主义革命的开端。" },
+            { label: "1949新民主主义革命基本胜利", era: "1949 · 历史总枢轴 0年", stageId: "stage-5", eventId: "ev-1949", note: "中华人民共和国成立，完成反帝反封建任务，实现民族独立和人民解放。" },
+            { label: "1956社会主义基本制度确立", era: "1956 · 建国后 +7年", stageId: "stage-6", eventId: "ev-1956", note: "三大改造基本完成，中国进入社会主义初级阶段。" }
+          ]
+        }
+      ],
+      meetingGroups: [
+        { id: "grp-early", title: "建党与大革命会议旁注", stageIds: ["stage-1", "stage-2"] },
+        { id: "grp-rev", title: "革命时期重要会议：提出什么、解决什么", stageIds: ["stage-3", "stage-4", "stage-5"] },
+        { id: "grp-soc", title: "社会主义革命、建设与转折会议", stageIds: ["stage-6", "stage-7", "stage-8"] },
+        { id: "grp-reform", title: "改革开放与新时代重要会议", stageIds: ["stage-8", "stage-9"] }
+      ],
+      meetings: [
+        {
+          id: "mtg-1921-1da", groupId: "grp-early", stageId: "stage-1", eventId: "ev-1921",
+          year: 1921, name: "中共一大",
+          decision: "确定党的名称、纲领、中心任务，选举中央局。",
+          significance: "中国共产党正式成立，中国革命面貌焕然一新。"
+        },
+        {
+          id: "mtg-1922-2da", groupId: "grp-early", stageId: "stage-1", eventId: "ev-1922",
+          year: 1922, name: "中共二大",
+          decision: "制定最高纲领和最低纲领，首次明确反帝反封建民主革命纲领。",
+          significance: "正确分析中国社会性质、革命性质和对象。"
+        },
+        {
+          id: "mtg-1923-3da", groupId: "grp-early", stageId: "stage-1", eventId: "ev-1923",
+          year: 1923, name: "中共三大",
+          decision: "决定共产党员以个人身份加入国民党，建立革命统一战线。",
+          significance: "为第一次国共合作作组织准备，同时坚持党的独立性。"
+        },
+        {
+          id: "mtg-1924-gmd1", groupId: "grp-early", stageId: "stage-2", eventId: "ev-1924",
+          year: 1924, name: "国民党一大",
+          decision: "重新解释三民主义，确立联俄、联共、扶助农工三大政策。",
+          significance: "标志第一次国共合作和国民革命联合战线正式形成。"
+        },
+        {
+          id: "mtg-1927-87", groupId: "grp-rev", stageId: "stage-3", eventId: "ev-1927-nc",
+          year: 1927, name: "八七会议",
+          decision: "清算右倾错误；确定土地革命和武装反抗总方针；决定秋收起义。",
+          significance: "由大革命失败转入土地革命战争的历史转折。"
+        },
+        {
+          id: "mtg-1929-gt", groupId: "grp-rev", stageId: "stage-3", eventId: "ev-1929",
+          year: 1929, name: "古田会议",
+          decision: "确立思想建党、政治建军和党对军队绝对领导。",
+          significance: "解决农村战争环境中建党、建军的根本问题。"
+        },
+        {
+          id: "mtg-1935-zy", groupId: "grp-rev", stageId: "stage-3", eventId: "ev-1935",
+          year: 1935, name: "遵义会议",
+          decision: "集中解决军事和组织问题；纠正错误指挥，开始确立毛泽东领导地位。",
+          significance: "生死攸关转折；党开始独立自主解决中国革命问题。"
+        },
+        {
+          id: "mtg-1935-wyb", groupId: "grp-rev", stageId: "stage-3", eventId: "ev-1935",
+          year: 1935, name: "瓦窑堡会议",
+          decision: "确定建立抗日民族统一战线，批判关门主义，坚持领导权和独立自主。",
+          significance: "解决政治策略问题，推动由土地革命向抗日民族战争转变。"
+        },
+        {
+          id: "mtg-1937-lc", groupId: "grp-rev", stageId: "stage-4", eventId: "ev-1937-qm",
+          year: 1937, name: "洛川会议",
+          decision: "制定全面抗战路线，通过《抗日救国十大纲领》，部署敌后游击战争。",
+          significance: "规定党在抗战时期的纲领、任务和政策。"
+        },
+        {
+          id: "mtg-1938-66", groupId: "grp-rev", stageId: "stage-4", eventId: "ev-1938",
+          year: 1938, name: "六届六中全会",
+          decision: "纠正王明右倾错误，重申独立自主，提出“马克思主义中国化”。",
+          significance: "统一全党思想，推进马克思主义中国化。"
+        },
+        {
+          id: "mtg-1945-7da", groupId: "grp-rev", stageId: "stage-4", eventId: "ev-1945",
+          year: 1945, name: "中共七大",
+          decision: "毛泽东思想写入党章；制定建立新民主主义中国的政治路线；概括三大作风。",
+          significance: "为抗战和新民主主义革命胜利作政治、思想、组织准备。"
+        },
+        {
+          id: "mtg-1949-72", groupId: "grp-rev", stageId: "stage-5", eventId: "ev-1949",
+          year: 1949, name: "七届二中全会",
+          decision: "工作重心由乡村转城市；提出工业化、社会主义方向和“两个务必”。",
+          significance: "为全国胜利和新中国建设作全面准备。"
+        },
+        {
+          id: "mtg-1949-zx", groupId: "grp-rev", stageId: "stage-5", eventId: "ev-1949",
+          year: 1949, name: "政协一届全体会议",
+          decision: "通过《共同纲领》，选举中央政府，确定国都、国旗、国歌、纪年。",
+          significance: "完成创建新中国准备，确立多党合作和政治协商制度。"
+        },
+        {
+          id: "mtg-1954-npc1", groupId: "grp-soc", stageId: "stage-6", eventId: "ev-1954",
+          year: 1954, name: "第一届全国人大",
+          decision: "通过新中国第一部社会主义类型宪法，确立人民代表大会制度。",
+          significance: "为社会主义制度建设提供根本法和根本政治制度保障。"
+        },
+        {
+          id: "mtg-1956-8da", groupId: "grp-soc", stageId: "stage-6", eventId: "ev-1956",
+          year: 1956, name: "中共八大",
+          decision: "判断主要矛盾，提出集中力量发展生产力和综合平衡、稳步前进。",
+          significance: "探索适合中国国情社会主义建设道路的良好开端。"
+        },
+        {
+          id: "mtg-1962-7k", groupId: "grp-soc", stageId: "stage-7", eventId: "ev-1962",
+          year: 1962, name: "七千人大会",
+          decision: "初步总结“大跃进”经验教训，开展批评和自我批评，强调民主集中制。",
+          significance: "有利于统一认识、恢复党内民主并推进国民经济调整。"
+        },
+        {
+          id: "mtg-1978-work", groupId: "grp-soc", stageId: "stage-8", eventId: "ev-1978",
+          year: 1978, name: "中央工作会议",
+          decision: "讨论工作重点转移；邓小平作《解放思想，实事求是，团结一致向前看》讲话。",
+          significance: "为十一届三中全会实现历史转折作思想准备。"
+        },
+        {
+          id: "mtg-1978-113", groupId: "grp-soc", stageId: "stage-8", eventId: "ev-1978",
+          year: 1978, name: "十一届三中全会",
+          decision: "重新确立思想路线；工作中心转向现代化建设；作出改革开放决策。",
+          significance: "新中国成立以来具有深远意义的伟大转折。"
+        },
+        {
+          id: "mtg-1981-116", groupId: "grp-soc", stageId: "stage-8", eventId: "ev-1981",
+          year: 1981, name: "十一届六中全会",
+          decision: "通过第二个历史决议，科学评价毛泽东和毛泽东思想，否定“文化大革命”。",
+          significance: "标志党在指导思想上的拨乱反正胜利完成。"
+        },
+        {
+          id: "mtg-1982-12da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-1982",
+          year: 1982, name: "中共十二大",
+          decision: "提出“走自己的道路，建设有中国特色的社会主义”。",
+          significance: "明确改革开放和现代化建设的主题。"
+        },
+        {
+          id: "mtg-1987-13da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-1987",
+          year: 1987, name: "中共十三大",
+          decision: "系统阐述初级阶段理论；概括基本路线；制定“三步走”战略。",
+          significance: "提供阶段判断、基本路线和发展战略。"
+        },
+        {
+          id: "mtg-1992-14da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-1992",
+          year: 1992, name: "中共十四大",
+          decision: "确立建立社会主义市场经济体制目标，系统概括中国特色社会主义理论。",
+          significance: "改革开放和现代化建设进入新阶段。"
+        },
+        {
+          id: "mtg-1993-143", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-1993",
+          year: 1993, name: "十四届三中全会",
+          decision: "通过建立社会主义市场经济体制的决定，勾画体制基本框架。",
+          significance: "把十四大改革目标转化为总体规划。"
+        },
+        {
+          id: "mtg-1997-15da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-1997",
+          year: 1997, name: "中共十五大",
+          decision: "邓小平理论写入党章；提出初级阶段基本纲领和基本经济制度。",
+          significance: "全面部署中国特色社会主义跨世纪发展。"
+        },
+        {
+          id: "mtg-2002-16da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-2002",
+          year: 2002, name: "中共十六大",
+          decision: "“三个代表”写入党章；提出全面建设小康社会。",
+          significance: "开启全面建设小康社会、加快现代化的新阶段。"
+        },
+        {
+          id: "mtg-2007-17da", groupId: "grp-reform", stageId: "stage-8", eventId: "ev-2007",
+          year: 2007, name: "中共十七大",
+          decision: "深入阐述科学发展观；提出全面建设小康社会新要求和生态文明建设。",
+          significance: "丰富中国特色社会主义理论体系。"
+        },
+        {
+          id: "mtg-2012-18da", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2012",
+          year: 2012, name: "中共十八大",
+          decision: "科学发展观成为指导思想；形成“五位一体”布局；提出全面建成小康社会。",
+          significance: "为新时代党和国家事业发展奠定基础。"
+        },
+        {
+          id: "mtg-2013-183", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2013",
+          year: 2013, name: "十八届三中全会",
+          decision: "部署全面深化改革；提出改革总目标和市场决定性作用。",
+          significance: "开启全面深化改革新阶段。"
+        },
+        {
+          id: "mtg-2014-184", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2014",
+          year: 2014, name: "十八届四中全会",
+          decision: "提出全面依法治国总目标，部署科学立法、严格执法、公正司法、全民守法。",
+          significance: "首次由中央全会专题研究法治建设。"
+        },
+        {
+          id: "mtg-2017-19da", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2017",
+          year: 2017, name: "中共十九大",
+          decision: "判断进入新时代和主要矛盾变化；新时代思想写入党章；提出“两步走”。",
+          significance: "确立新时代历史方位、行动指南和战略安排。"
+        },
+        {
+          id: "mtg-2021-196", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2021",
+          year: 2021, name: "十九届六中全会",
+          decision: "通过第三个历史决议，总结百年成就和“十个坚持”，强调“两个确立”。",
+          significance: "统一思想、开启现代化建设新征程的重要里程碑。"
+        },
+        {
+          id: "mtg-2022-20da", groupId: "grp-reform", stageId: "stage-9", eventId: "ev-2022",
+          year: 2022, name: "中共二十大",
+          decision: "明确中心任务，系统阐述中国式现代化，部署未来党和国家事业。",
+          significance: "为强国建设、民族复兴擘画宏伟蓝图。"
+        }
+      ]
+    };
+
+    // Fast lookup indexes
+    const meetingMap = new Map(DATA.meetings.map((m) => [m.id, m]));
+    const stageMap = new Map(DATA.stages.map((s) => [s.id, s]));
+    const eventMetaMap = new Map();
+    DATA.stages.forEach((st) => {
+      if (st.kind === "events") {
+        st.events.forEach((ev) => eventMetaMap.set(ev.id, { stage: st, event: ev }));
+      }
+    });
+
+    // =========================================================================
+    // 2. PERSISTENT STATE
+    // =========================================================================
+    const STORAGE_KEY = "shigang_timeline_study_v1";
+
+    const defaultState = () => ({
+      view: "timeline",
+      eraMode: "all", // all | pre-reverse | pre-forward | post
+      showOffset: true,
+      activeStageId: "stage-0",
+      focusStageOnly: false,
+      activeEventId: null,
+      activeMeetingId: "mtg-1921-1da",
+      mtgScope: "all", // all | stage
+      masteryFilter: "all", // all | weak | mastered
+      overviewOpen: false,
+      cloze: {
+        years: false,
+        events: false,
+        decisions: false,
+        meanings: false,
+        logic: false
+      },
+      mastery: {}, // itemId -> "unseen" | "vague" | "mastered"
+      flash: {
+        scope: "all", // all | pre | post | weak | stage-0..stage-9
+        type: "year-to-event", // year-to-event | event-to-year | meeting | logic | mixed
+        order: "pivot-reverse-pre" // chrono | pivot-reverse-pre | pivot-forward-post | shuffle
+      }
+    });
+
+    let state = loadState();
+    const tempRevealed = new Set();
+    const mobileExpandedEvents = new Set(["ev-1949"]);
+    const activeChainSteps = {};
+
+    // Flashcard session state
+    let flashDeck = [];
+    let flashIdx = 0;
+    let flashRevealed = false;
+    let flashStats = { good: 0, vague: 0, again: 0 };
+
+    function loadState() {
+      const base = defaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          cloze: { ...base.cloze, ...(parsed.cloze || {}) },
+          mastery: { ...(parsed.mastery || {}) },
+          flash: { ...base.flash, ...(parsed.flash || {}) }
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / private mode issues cleanly
+      }
+    }
+
+    function getMastery(id) {
+      return state.mastery[id] || "unseen";
+    }
+
+    function setMastery(id, level) {
+      if (level === "unseen") {
+        delete state.mastery[id];
+      } else {
+        state.mastery[id] = level;
+      }
+      saveState();
+    }
+
+    function allTrackableIds() {
+      const ids = [];
+      DATA.stages.forEach((st) => {
+        if (st.kind === "exploration") {
+          st.explorations.forEach((x) => ids.push(x.id));
+          ids.push(st.failureReason.id);
+        } else {
+          st.events.forEach((ev) => ids.push(ev.id));
+        }
+      });
+      DATA.meetings.forEach((m) => ids.push(m.id));
+      Object.values(DATA.topicLogics).forEach((g) => g.items.forEach((it) => ids.push(it.id)));
+      DATA.policyChains.forEach((c) => ids.push(c.id));
+      DATA.masterKeys.forEach((k) => ids.push(k.id));
+      return ids;
+    }
+
+    const TRACKABLE_IDS = allTrackableIds();
+
+    function getStageTrackIds(stage) {
+      const ids = [];
+      if (stage.kind === "exploration") {
+        stage.explorations.forEach((x) => ids.push(x.id));
+        ids.push(stage.failureReason.id);
+      } else {
+        stage.events.forEach((ev) => ids.push(ev.id));
+      }
+      return ids;
+    }
+
+    // =========================================================================
+    // 3. UTILITIES: HTML ESCAPE, CLOZE MASKING, 1949 OFFSET, TOAST
+    // =========================================================================
+    function esc(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function formatYearOffset(year) {
+      const diff = year - 1949;
+      if (diff === 0) return "基准 0年";
+      return diff < 0 ? `${diff}年` : `+${diff}年`;
+    }
+
+    function cloze(key, dim, text, short = false) {
+      if (!state.cloze[dim]) {
+        return esc(text);
+      }
+      const isRev = tempRevealed.has(key);
+      const cls = ["cloze-mask", short ? "short" : "", isRev ? "revealed" : ""].filter(Boolean).join(" ");
+      return `<button type="button" class="${cls}" data-cloze-key="${esc(key)}" aria-label="${isRev ? "隐藏" : "揭示"}遮挡内容">${esc(text)}</button>`;
+    }
+
+    function clozeTextWithYearGuard(key, dim, text) {
+      let result = esc(text);
+      if (state.cloze.years) {
+        // Mask explicit 4-digit years when year cloze is active even if text itself is visible
+        const yKey = `${key}:yr`;
+        const isRev = tempRevealed.has(yKey);
+        const cls = ["cloze-mask", "short", isRev ? "revealed" : ""].filter(Boolean).join(" ");
+        if (!state.cloze[dim]) {
+          result = result.replace(/(18\d{2}|19\d{2}|20\d{2})/g, (m) => `<button type="button" class="${cls}" data-cloze-key="${esc(yKey)}" aria-label="揭示年份">${m}</button>`);
+          return result;
+        }
+      }
+      if (state.cloze[dim]) {
+        return cloze(key, dim, text, false);
+      }
+      return result;
+    }
+
+    function matchesMasteryFilter(id) {
+      const lvl = getMastery(id);
+      if (state.masteryFilter === "weak") return lvl !== "mastered";
+      if (state.masteryFilter === "mastered") return lvl === "mastered";
+      return true;
+    }
+
+    function renderMasteryControls(id) {
+      const lvl = getMastery(id);
+      return `
+        <div class="mastery-cell" role="group" aria-label="掌握程度标记">
+          <button type="button" class="mastery-btn ${lvl === "unseen" ? "active" : ""}" data-set-mastery="${esc(id)}" data-level="unseen">未背</button>
+          <button type="button" class="mastery-btn ${lvl === "vague" ? "active" : ""}" data-set-mastery="${esc(id)}" data-level="vague">模糊</button>
+          <button type="button" class="mastery-btn ${lvl === "mastered" ? "active" : ""}" data-set-mastery="${esc(id)}" data-level="mastered">掌握</button>
+        </div>
+      `;
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.hidden = true;
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 4. TOP RULER, HEADER PROGRESS & STICKY OFFSET SYNC
+    // =========================================================================
+    function syncStickyTop() {
+      const hdr = document.querySelector(".app-header");
+      const sub = document.querySelector(".sub-controls");
+      const hdrH = hdr ? hdr.offsetHeight : 56;
+      const isDesktop = window.innerWidth >= 1180;
+      const subVisible = sub && sub.style.display !== "none";
+      const total = isDesktop && subVisible ? hdrH + sub.offsetHeight : hdrH;
+      document.documentElement.style.setProperty("--header-h", `${hdrH}px`);
+      document.documentElement.style.setProperty("--sticky-top", `${total}px`);
+
+      const overlay = document.getElementById("search-overlay");
+      if (overlay && hdr) {
+        const hdrBottom = Math.max(hdrH, Math.round(hdr.getBoundingClientRect().bottom));
+        overlay.style.top = `${hdrBottom + 4}px`;
+      }
+    }
+
+    function renderProgressHeader() {
+      const total = TRACKABLE_IDS.length;
+      const mastered = TRACKABLE_IDS.filter((id) => getMastery(id) === "mastered").length;
+      const pct = total ? Math.round((mastered / total) * 100) : 0;
+      document.getElementById("hdr-progress-pill").textContent = `${mastered}/${total} · ${pct}%`;
+    }
+
+    function renderRulerTicks() {
+      const preWrap = document.getElementById("ruler-ticks-pre");
+      const postWrap = document.getElementById("ruler-ticks-post");
+      const preStages = DATA.stages.filter((s) => s.era === "pre");
+      const postStages = DATA.stages.filter((s) => s.era === "post");
+
+      preWrap.innerHTML = preStages.map((s) => `
+        <button type="button" class="ruler-tick ${state.activeStageId === s.id ? "active" : ""}" data-jump-stage="${s.id}" title="${esc(s.name)} ${esc(s.span)}">${s.shortYear}</button>
+      `).join("");
+
+      postWrap.innerHTML = postStages.map((s) => `
+        <button type="button" class="ruler-tick post ${state.activeStageId === s.id ? "active" : ""}" data-jump-stage="${s.id}" title="${esc(s.name)} ${esc(s.span)}">${s.shortYear}</button>
+      `).join("");
+
+      document.querySelectorAll("[data-era]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.era === state.eraMode);
+      });
+
+      const offsetBtn = document.getElementById("btn-toggle-offset");
+      offsetBtn.classList.toggle("active", state.showOffset);
+      offsetBtn.setAttribute("aria-pressed", String(state.showOffset));
+    }
+
+    function syncControlStates() {
+      document.querySelectorAll(".mode-tab").forEach((t) => {
+        t.setAttribute("aria-selected", String(t.dataset.view === state.view));
+      });
+      document.querySelectorAll(".view-panel").forEach((p) => {
+        p.classList.toggle("active", p.id === `view-${state.view}`);
+      });
+
+      document.querySelectorAll("[data-cloze]").forEach((btn) => {
+        const dim = btn.dataset.cloze;
+        btn.setAttribute("aria-pressed", String(!!state.cloze[dim]));
+      });
+
+      const activeClozeCount = Object.values(state.cloze).filter(Boolean).length;
+      const summaryEl = document.getElementById("mobile-cloze-summary");
+      if (summaryEl) {
+        summaryEl.textContent = activeClozeCount > 0 ? `已开启 ${activeClozeCount} 项挖空` : "挖空设置";
+      }
+
+      document.querySelectorAll("[data-filter]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.filter === state.masteryFilter);
+      });
+      const mobileWeak = document.getElementById("btn-mobile-weak-toggle");
+      if (mobileWeak) {
+        mobileWeak.classList.toggle("active", state.masteryFilter === "weak");
+      }
+
+      const subControls = document.querySelector(".sub-controls");
+      const epochRuler = document.getElementById("epoch-ruler");
+      const clozeBar = document.getElementById("cloze-bar");
+      if (subControls && epochRuler && clozeBar) {
+        epochRuler.style.display = state.view === "timeline" ? "flex" : "none";
+        clozeBar.style.display = state.view === "flashcard" ? "none" : "flex";
+        subControls.style.display = state.view === "flashcard" ? "none" : "block";
+      }
+    }
+
+    // =========================================================================
+    // 5. VIEW 1: TIMELINE + MARGINALIA RENDERER
+    // =========================================================================
+    function getVisibleStages() {
+      let list = [...DATA.stages];
+      if (state.focusStageOnly) {
+        list = list.filter((s) => s.id === state.activeStageId);
+      } else if (state.eraMode === "pre-forward") {
+        list = list.filter((s) => s.era === "pre");
+      } else if (state.eraMode === "pre-reverse") {
+        list = list.filter((s) => s.era === "pre").reverse();
+      } else if (state.eraMode === "post") {
+        list = list.filter((s) => s.era === "post");
+      }
+      return list;
+    }
+
+    function renderStageRail() {
+      const rail = document.getElementById("stage-rail");
+      const mobileStrip = document.getElementById("mobile-stage-strip");
+      const pre = DATA.stages.filter((s) => s.era === "pre");
+      const post = DATA.stages.filter((s) => s.era === "post");
+
+      const makeStageItem = (st) => {
+        const ids = getStageTrackIds(st);
+        const done = ids.filter((id) => getMastery(id) === "mastered").length;
+        const pct = ids.length ? Math.round((done / ids.length) * 100) : 0;
+        return `
+          <button type="button" class="stage-nav-btn ${state.activeStageId === st.id ? "active" : ""}" data-jump-stage="${st.id}">
+            <div class="stage-nav-top">
+              <span class="stage-nav-name">
+                <span class="stage-dot" style="background-color:${st.color}"></span>
+                <span>${esc(st.name)}</span>
+              </span>
+              <span class="stage-nav-span">${cloze(`rail-span:${st.id}`, "years", `${st.shortYear}`, true)} · ${done}/${ids.length}</span>
+            </div>
+            <div class="stage-nav-bar"><span style="width:${pct}%"></span></div>
+          </button>
+        `;
+      };
+
+      rail.innerHTML = `
+        <div class="rail-section-label">
+          <span>建国前 · 向前推 (1840—1949)</span>
+          ${state.focusStageOnly ? `<button type="button" class="mini-btn" id="btn-unfocus-stage">显示全轴</button>` : ""}
+        </div>
+        ${pre.map(makeStageItem).join("")}
+        <button type="button" class="rail-pivot-tag" data-jump-1949="true">◆ 1949 新中国成立 · 总枢轴</button>
+        <div class="rail-section-label"><span>建国后 · 向后推 (1949—2022)</span></div>
+        ${post.map(makeStageItem).join("")}
+        <div class="rail-key-card">
+          <h3>
+            <span>全图总钥匙</span>
+            <button type="button" class="mini-btn" data-go-view="synthesis">政策链</button>
+          </h3>
+          <ul class="rail-key-list">
+            ${DATA.masterKeys.map((k) => `<li>${cloze(`rail-mk:${k.id}`, "logic", k.text)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+
+      mobileStrip.innerHTML = `
+        <button type="button" class="m-stage-chip pivot" data-jump-1949="true">◆ 1949枢轴</button>
+        ${DATA.stages.map((st) => `
+          <button type="button" class="m-stage-chip ${state.activeStageId === st.id ? "active" : ""}" data-jump-stage="${st.id}">
+            <span>${esc(st.name)}</span>
+            <span class="tabular">${st.shortYear}</span>
+          </button>
+        `).join("")}
+      `;
+    }
+
+    function renderPivotBand() {
+      return `
+        <div class="pivot-1949-band" id="pivot-1949-landmark">
+          <div class="pivot-band-head">
+            <div class="pivot-title">
+              <span class="pivot-zero-badge">坐标 0 年</span>
+              <span>1949 中华人民共和国成立 · 全轴中心枢轴</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="mini-btn" data-set-era="pre-reverse">◀ 从1949倒推至1840</button>
+              <button type="button" class="mini-btn" data-set-era="post">从1949向后推至2022 ▶</button>
+              <button type="button" class="mini-btn" data-set-era="all">全轴贯通</button>
+            </div>
+          </div>
+          <div class="pivot-split">
+            <div class="pivot-arm">
+              <div class="pivot-arm-text">
+                <strong>◀ 向前推（1840—1949 · 共109年）</strong>
+                完成第一大任务：民族独立、人民解放（新民主主义革命基本胜利）
+              </div>
+            </div>
+            <div class="pivot-arm">
+              <div class="pivot-arm-text">
+                <strong>向后推（1949—2022 · 共73年） ▶</strong>
+                推进第二大任务：国家富强、人民幸福（建立社会主义制度并走向现代化）
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEventRow(st, ev) {
+      const yearStr = String(ev.year);
+      const offsetStr = formatYearOffset(ev.year);
+      const isActive = state.activeEventId === ev.id;
+      const hasMtg = ev.meetings && ev.meetings.length > 0;
+      const isExpandedMobile = mobileExpandedEvents.has(ev.id);
+
+      const mtgButtons = hasMtg
+        ? ev.meetings.map((mid) => {
+            const m = meetingMap.get(mid);
+            if (!m) return "";
+            return `<button type="button" class="mtg-anchor-btn" data-focus-meeting="${m.id}" data-focus-event="${ev.id}">旁注：${esc(m.name)} →</button>`;
+          }).join("")
+        : "";
+
+      const inlineMtgToggle = hasMtg
+        ? `<button type="button" class="inline-mtg-toggle" data-toggle-inline-mtg="${ev.id}" aria-expanded="${isExpandedMobile}">
+             <span>关联会议 (${ev.meetings.length}场) ${isExpandedMobile ? "▴" : "▾"}</span>
+           </button>`
+        : "";
+
+      const inlineMtgCards = hasMtg && isExpandedMobile
+        ? `<div class="inline-mtg-drawer open">
+             ${ev.meetings.map((mid) => renderMeetingCard(meetingMap.get(mid), true)).join("")}
+           </div>`
+        : "";
+
+      const offsetHtml = state.showOffset
+        ? `<span class="offset-tag ${ev.year === 1949 ? "zero" : ev.year > 1949 ? "post" : ""}">${state.cloze.years ? cloze(`off:${ev.id}`, "years", offsetStr, true) : esc(offsetStr)}</span>`
+        : "";
+
+      return `
+        <div class="timeline-row ${hasMtg ? "has-meeting" : ""} ${isActive ? "is-active" : ""} ${ev.isPivot ? "is-pivot-row" : ""}" id="${ev.id}" data-event-row="${ev.id}" data-stage-id="${st.id}">
+          <div class="year-cell">
+            <span class="year-num" style="--year-color:${ev.isPivot ? "var(--pivot-crimson)" : st.era === "post" ? "var(--stage-post)" : "var(--stage-pre)"}">
+              ${cloze(`yr:${ev.id}`, "years", yearStr, true)}
+            </span>
+            ${offsetHtml}
+          </div>
+          <div class="event-cell">
+            <div class="event-title">${cloze(`ev:${ev.id}`, "events", ev.text)}</div>
+            ${(mtgButtons || inlineMtgToggle) ? `<div class="event-links">${mtgButtons}${inlineMtgToggle}</div>` : ""}
+            ${inlineMtgCards}
+          </div>
+          ${renderMasteryControls(ev.id)}
+        </div>
+      `;
+    }
+
+    function renderStageLogicBox(st, visibleStageIds) {
+      if (!st.logicId) return "";
+      if (st.id === "stage-5" && visibleStageIds && visibleStageIds.includes("stage-6")) {
+        return "";
+      }
+      const logic = DATA.topicLogics[st.logicId];
+      if (!logic) return "";
+      const items = logic.items.filter((it) => matchesMasteryFilter(it.id));
+      if (!items.length && state.masteryFilter !== "all") return "";
+
+      return `
+        <div class="logic-panel">
+          <div class="logic-head">
+            <h3 class="logic-title">阶段结论推演：${esc(logic.title)}</h3>
+            <button type="button" class="mini-btn" data-reveal-group="${logic.id}">本组显隐</button>
+          </div>
+          <ul class="logic-list">
+            ${items.map((it) => `
+              <li class="logic-item" id="${it.id}">
+                <div>${clozeTextWithYearGuard(`lg:${it.id}`, "logic", it.text)}</div>
+                ${renderMasteryControls(it.id)}
+              </li>
+            `).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderTimelineColumn() {
+      const col = document.getElementById("timeline-column");
+      const stages = getVisibleStages();
+
+      const deduceNotice = state.eraMode === "pre-reverse"
+        ? `<div class="deduce-notice"><span>当前模式：◀ 从 1949 新中国成立出发，沿时间轴向前倒推记忆至 1840 年</span><button type="button" class="mini-btn" data-set-era="all">恢复全轴 1840→2022</button></div>`
+        : state.eraMode === "pre-forward"
+        ? `<div class="deduce-notice"><span>当前模式：建国前（1840—1949）民族独立与人民解放专题线</span><button type="button" class="mini-btn" data-set-era="all">恢复全轴 1840→2022</button></div>`
+        : state.eraMode === "post"
+        ? `<div class="deduce-notice"><span>当前模式：▶ 从 1949 新中国成立出发，向后推演至 2022 年</span><button type="button" class="mini-btn" data-set-era="all">恢复全轴 1840→2022</button></div>`
+        : state.focusStageOnly
+        ? `<div class="deduce-notice"><span>当前仅聚焦显示单阶段（点击“显示全轴”恢复全部时期）</span><button type="button" class="mini-btn" id="btn-unfocus-banner">显示全轴</button></div>`
+        : "";
+
+      let html = `
+        <div class="overview-strip">
+          <div class="overview-head">
+            <span class="mantra-line">${DATA.meta.mantra.join("")}</span>
+            <div class="overview-meta">
+              <span>${esc(DATA.meta.subtitle)}</span>
+              <button type="button" class="mini-btn" id="btn-toggle-overview" aria-expanded="${state.overviewOpen}">
+                ${state.overviewOpen ? "收起全图总钥匙 ▴" : "展开全图总钥匙 (4条) ▾"}
+              </button>
+            </div>
+          </div>
+          <div class="overview-body" id="overview-body" ${state.overviewOpen ? "" : "hidden"}>
+            ${DATA.masterKeys.map((k) => `<div class="mk-item">${clozeTextWithYearGuard(`ov-mk:${k.id}`, "logic", k.text)}</div>`).join("")}
+          </div>
+        </div>
+        ${deduceNotice}
+      `;
+
+      if (state.eraMode === "post" || (state.eraMode === "pre-reverse" && !state.focusStageOnly)) {
+        html += renderPivotBand();
+      }
+
+      let renderedCount = 0;
+      const visibleStageIds = stages.map((s) => s.id);
+
+      stages.forEach((st) => {
+        if (st.kind === "exploration") {
+          const exps = st.explorations.filter((x) => matchesMasteryFilter(x.id));
+          const showFail = matchesMasteryFilter(st.failureReason.id);
+          if (!exps.length && !showFail) return;
+          renderedCount++;
+
+          html += `
+            <article class="stage-block" id="${st.id}" data-stage-block="${st.id}" style="--stage-color:${st.color};--spine-color:${st.color}">
+              <div class="stage-header">
+                <div class="stage-title-group">
+                  <span class="stage-era-pill pre">建国前</span>
+                  <h2 class="stage-title">${esc(st.name)}</h2>
+                  <span class="stage-span">${cloze(`stspan:${st.id}`, "years", st.span, true)}</span>
+                  <span class="stage-subtag">${esc(st.subBadge)}</span>
+                </div>
+                <div class="stage-actions">
+                  <button type="button" class="mini-btn" data-focus-only-stage="${st.id}">${state.focusStageOnly ? "显示全轴" : "仅看本段"}</button>
+                </div>
+              </div>
+              <div class="exploration-list">
+                ${exps.map((x) => `
+                  <div class="exploration-row" id="${x.id}">
+                    <div class="exploration-text">${clozeTextWithYearGuard(`exp:${x.id}`, "logic", x.text)}</div>
+                    ${renderMasteryControls(x.id)}
+                  </div>
+                `).join("")}
+                ${showFail ? `
+                  <div class="failure-row" id="${st.failureReason.id}">
+                    <div>${cloze(`expf:${st.failureReason.id}`, "logic", st.failureReason.text)}</div>
+                    ${renderMasteryControls(st.failureReason.id)}
+                  </div>
+                ` : ""}
+              </div>
+            </article>
+          `;
+          return;
+        }
+
+        let evList = [...st.events];
+        if (state.eraMode === "pre-reverse") {
+          evList.reverse();
+        }
+        evList = evList.filter((ev) => matchesMasteryFilter(ev.id));
+        const hasLogic = Boolean(st.logicId && DATA.topicLogics[st.logicId].items.some((it) => matchesMasteryFilter(it.id)));
+
+        if (!evList.length && !hasLogic) return;
+        renderedCount++;
+
+        const isLandTurn = Boolean(st.horizontalTurn);
+        const turnHtml = isLandTurn && evList.length ? `
+          <div class="turning-band-wrap">
+            <div class="turning-caption">
+              <span>${state.eraMode === "pre-reverse" ? "◀ 1937→1927 土地革命倒推节点" : "革命转折横向推进轴：从城市转向农村（1927—1937）"}</span>
+              <span class="tabular" style="color:var(--ink-secondary)">共 8 个关键节点</span>
+            </div>
+            <div class="turning-grid">
+              ${evList.map((ev, i) => {
+                const isAct = state.activeEventId === ev.id;
+                const hasMtg = ev.meetings && ev.meetings.length > 0;
+                const offsetStr = formatYearOffset(ev.year);
+                const inlineOpen = mobileExpandedEvents.has(ev.id);
+                return `
+                  <div class="turning-node ${isAct ? "is-active" : ""}" id="${ev.id}" data-event-row="${ev.id}" data-stage-id="${st.id}">
+                    <div>
+                      <div class="turning-node-head">
+                        <span class="year-num" style="font-size:17px;--year-color:var(--pivot-crimson)">${cloze(`yr:${ev.id}`, "years", String(ev.year), true)}</span>
+                        <span class="turning-step-arrow">${i < evList.length - 1 ? (state.eraMode === "pre-reverse" ? "◀" : "→") : "◆"}</span>
+                      </div>
+                      ${state.showOffset ? `<div style="margin:3px 0;"><span class="offset-tag">${state.cloze.years ? cloze(`off:${ev.id}`, "years", offsetStr, true) : esc(offsetStr)}</span></div>` : ""}
+                      <div class="turning-event">${cloze(`ev:${ev.id}`, "events", ev.text)}</div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+                      ${hasMtg ? `<button type="button" class="mtg-anchor-btn" data-focus-meeting="${ev.meetings[0]}" data-focus-event="${ev.id}">旁注 (${ev.meetings.length}) →</button>` : ""}
+                      ${hasMtg ? `<button type="button" class="inline-mtg-toggle" data-toggle-inline-mtg="${ev.id}" aria-expanded="${inlineOpen}">会议 ${inlineOpen ? "▴" : "▾"}</button>` : ""}
+                      ${renderMasteryControls(ev.id)}
+                      ${hasMtg && inlineOpen ? `<div class="inline-mtg-drawer open">${ev.meetings.map((mid) => renderMeetingCard(meetingMap.get(mid), true)).join("")}</div>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        const spineHtml = !isLandTurn && evList.length ? `
+          <div class="spine-list">
+            ${evList.map((ev) => renderEventRow(st, ev)).join("")}
+          </div>
+        ` : "";
+
+        html += `
+          <article class="stage-block" id="${st.id}" data-stage-block="${st.id}" style="--stage-color:${st.color};--spine-color:${st.era === "post" ? "var(--stage-post)" : "var(--stage-pre)"}">
+            <div class="stage-header">
+              <div class="stage-title-group">
+                <span class="stage-era-pill ${st.era}">${st.era === "pre" ? "建国前" : "建国后"}</span>
+                <h2 class="stage-title">${esc(st.name)}</h2>
+                <span class="stage-span">${cloze(`stspan:${st.id}`, "years", st.span, true)}</span>
+              </div>
+              <div class="stage-actions">
+                <button type="button" class="mini-btn" data-focus-only-stage="${st.id}">${state.focusStageOnly ? "显示全轴" : "仅看本段"}</button>
+              </div>
+            </div>
+            ${turnHtml}
+            ${spineHtml}
+            ${renderStageLogicBox(st, visibleStageIds)}
+          </article>
+        `;
+
+        if (st.id === "stage-5" && (state.eraMode === "all" || state.eraMode === "pre-forward")) {
+          html += renderPivotBand();
+        }
+      });
+
+      if (renderedCount === 0) {
+        html += `
+          <div class="empty-state">
+            <p>当前筛选条件下没有匹配的时间轴条目。</p>
+            <button type="button" class="primary-btn" data-filter="all">显示全部条目</button>
+          </div>
+        `;
+      }
+
+      col.innerHTML = html;
+    }
+
+    function renderMeetingCard(m, isCompact = false) {
+      if (!m) return "";
+      const isAct = state.activeMeetingId === m.id;
+      const offsetStr = formatYearOffset(m.year);
+      return `
+        <article class="mtg-card ${isAct ? "is-active" : ""}" id="${isCompact ? `inline-${m.id}` : m.id}" data-meeting-card="${m.id}">
+          <div class="mtg-card-head">
+            <button type="button" class="mtg-name-btn" data-jump-event="${m.eventId}" data-focus-meeting="${m.id}">
+              <span class="tabular">${cloze(`m-yr:${m.id}`, "years", String(m.year), true)}</span>
+              <span>${esc(m.name)}</span>
+              ${state.showOffset ? `<span class="offset-tag ${m.year === 1949 ? "zero" : m.year > 1949 ? "post" : ""}">${state.cloze.years ? cloze(`m-off:${m.id}`, "years", offsetStr, true) : esc(offsetStr)}</span>` : ""}
+            </button>
+            ${renderMasteryControls(m.id)}
+          </div>
+          <div class="mtg-field">
+            <span class="mtg-field-label">提出/决定：</span>
+            <span>${cloze(`m-dec:${m.id}`, "decisions", m.decision)}</span>
+          </div>
+          <div class="mtg-field">
+            <span class="mtg-field-label">定位/意义：</span>
+            <span>${cloze(`m-sig:${m.id}`, "meanings", m.significance)}</span>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderMarginaliaRail() {
+      const rail = document.getElementById("marginalia-rail");
+      const drawerBody = document.getElementById("mtg-drawer-body");
+
+      const buildContent = (allowScopeFilter) => {
+        const groupsHtml = DATA.meetingGroups.map((grp) => {
+          let list = DATA.meetings.filter((m) => m.groupId === grp.id && matchesMasteryFilter(m.id));
+          if (allowScopeFilter && state.mtgScope === "stage") {
+            list = list.filter((m) => m.stageId === state.activeStageId);
+          }
+          if (!list.length) return "";
+          return `
+            <section class="mtg-group">
+              <h3 class="mtg-group-title">
+                <span>${esc(grp.title)}</span>
+                <span class="tabular" style="font-size:11px">${list.length}场</span>
+              </h3>
+              ${list.map((m) => renderMeetingCard(m, false)).join("")}
+            </section>
+          `;
+        }).join("");
+
+        return groupsHtml || `<div class="empty-state"><p>当前阶段或筛选条件下暂无重要会议条目。</p></div>`;
+      };
+
+      rail.innerHTML = `
+        <div class="marginalia-head">
+          <h2>重要会议同步旁注（32场）</h2>
+          <div style="display:flex;gap:4px;">
+            <button type="button" class="seg-btn ${state.mtgScope === "all" ? "active" : ""}" data-mtg-scope="all">全部32场</button>
+            <button type="button" class="seg-btn ${state.mtgScope === "stage" ? "active" : ""}" data-mtg-scope="stage">仅当前阶段</button>
+          </div>
+        </div>
+        ${buildContent(true)}
+      `;
+
+      drawerBody.innerHTML = buildContent(false);
+    }
+
+    // =========================================================================
+    // 6. VIEW 2: POLICY CHAINS & THEMATIC SYNTHESIS
+    // =========================================================================
+    function renderSynthesisView() {
+      const wrap = document.getElementById("synthesis-wrap");
+      const earlyStage = stageMap.get("stage-0");
+
+      const visibleKeys = DATA.masterKeys.filter((k) => matchesMasteryFilter(k.id));
+      const visibleChains = DATA.policyChains.filter((ch) => matchesMasteryFilter(ch.id));
+      const visibleExps = earlyStage.explorations.filter((x) => matchesMasteryFilter(x.id));
+      const showEarlyFail = matchesMasteryFilter(earlyStage.failureReason.id);
+
+      const chainsHtml = visibleChains.map((ch) => {
+        const selectedStepIdx = activeChainSteps[ch.id] ?? 0;
+        const activeStep = ch.steps[selectedStepIdx] || ch.steps[0];
+        return `
+          <div class="chain-card" id="${ch.id}">
+            <div class="chain-raw">
+              <div>${clozeTextWithYearGuard(`ch:${ch.id}`, "logic", ch.text)}</div>
+              ${renderMasteryControls(ch.id)}
+            </div>
+            <div class="chain-steps">
+              ${ch.steps.map((st, idx) => `
+                <button type="button" class="chain-step-btn ${idx === selectedStepIdx ? "active" : ""}" data-chain-step="${ch.id}" data-step-idx="${idx}">
+                  <span style="font-size:13px;font-weight:700;">${clozeTextWithYearGuard(`chs:${ch.id}:${idx}`, "logic", st.label)}</span>
+                  <span class="chain-step-era">${esc(st.era)}</span>
+                </button>
+              `).join("")}
+            </div>
+            <div class="chain-step-detail">
+              <div>
+                <strong>阶段对照：</strong>${clozeTextWithYearGuard(`chs-note:${ch.id}:${selectedStepIdx}`, "logic", activeStep.note)}
+              </div>
+              <button type="button" class="mini-btn" data-jump-timeline-event="${activeStep.eventId}" data-jump-stage-id="${activeStep.stageId}">跳到主时间轴位置 →</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const logicGroupsHtml = Object.values(DATA.topicLogics).map((lg) => {
+        const items = lg.items.filter((it) => matchesMasteryFilter(it.id));
+        if (!items.length && state.masteryFilter !== "all") return "";
+        return `
+          <article class="section-box">
+            <div class="section-box-head">
+              <h2>${esc(lg.title)}</h2>
+              <button type="button" class="mini-btn" data-jump-timeline-stage="${lg.stageIds[0]}">回到对应时间轴 →</button>
+            </div>
+            <ul class="logic-list">
+              ${items.map((it) => `
+                <li class="logic-item">
+                  <div>${clozeTextWithYearGuard(`syn-lg:${it.id}`, "logic", it.text)}</div>
+                  ${renderMasteryControls(it.id)}
+                </li>
+              `).join("")}
+            </ul>
+          </article>
+        `;
+      }).join("");
+
+      const hasAnySection = visibleKeys.length || visibleChains.length || visibleExps.length || showEarlyFail || logicGroupsHtml.trim();
+
+      if (!hasAnySection) {
+        wrap.innerHTML = `
+          <div class="empty-state">
+            <p>当前熟练度筛选条件下没有匹配的专题或政策链条目。</p>
+            <button type="button" class="primary-btn" data-filter="all">显示全部条目</button>
+          </div>
+        `;
+        return;
+      }
+
+      wrap.innerHTML = `
+        ${visibleKeys.length ? `
+          <section class="section-box">
+            <div class="section-box-head">
+              <h2>全图总钥匙 · 纲要四维总纲</h2>
+              <span style="font-size:13px;font-weight:600;color:var(--pivot-crimson)">${esc(DATA.meta.mainline)}</span>
+            </div>
+            <div class="keys-grid">
+              ${visibleKeys.map((k) => `
+                <div class="key-tile">
+                  <div>${cloze(`syn-mk:${k.id}`, "logic", k.text)}</div>
+                  ${renderMasteryControls(k.id)}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        ` : ""}
+
+        ${visibleChains.length ? `
+          <section class="section-box">
+            <div class="section-box-head">
+              <h2>横向防混：三条政策链（点击节点查看时期与跳转时间轴）</h2>
+            </div>
+            ${chainsHtml}
+          </section>
+        ` : ""}
+
+        ${(visibleExps.length || showEarlyFail) ? `
+          <section class="section-box">
+            <div class="section-box-head">
+              <h2>${esc(earlyStage.name)}（${esc(earlyStage.span)}）· ${esc(earlyStage.subBadge)}</h2>
+              <button type="button" class="mini-btn" data-jump-timeline-stage="stage-0">回到时间轴位置 →</button>
+            </div>
+            <div class="exploration-list" style="border-top:1px solid var(--border-hairline)">
+              ${visibleExps.map((x) => `
+                <div class="exploration-row">
+                  <div class="exploration-text">${clozeTextWithYearGuard(`syn-exp:${x.id}`, "logic", x.text)}</div>
+                  ${renderMasteryControls(x.id)}
+                </div>
+              `).join("")}
+              ${showEarlyFail ? `
+                <div class="failure-row">
+                  <div>${cloze(`syn-expf:${earlyStage.failureReason.id}`, "logic", earlyStage.failureReason.text)}</div>
+                  ${renderMasteryControls(earlyStage.failureReason.id)}
+                </div>
+              ` : ""}
+            </div>
+          </section>
+        ` : ""}
+
+        <div class="topics-grid">
+          ${logicGroupsHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 7. VIEW 3: FLASHCARDS
+    // =========================================================================
+    function buildFlashDeck() {
+      const { scope, type, order } = state.flash;
+      const cards = [];
+
+      const matchScope = (stageIds, id) => {
+        const sids = Array.isArray(stageIds) ? stageIds : [stageIds];
+        if (scope === "pre" && !sids.some((sid) => stageMap.get(sid)?.era === "pre")) return false;
+        if (scope === "post" && !sids.some((sid) => stageMap.get(sid)?.era === "post")) return false;
+        if (scope === "weak" && getMastery(id) === "mastered") return false;
+        if (scope.startsWith("stage-") && !sids.includes(scope)) return false;
+        return true;
+      };
+
+      const addEventCards = () => {
+        DATA.stages.forEach((st) => {
+          if (st.kind === "exploration") {
+            if (matchScope(st.id, st.failureReason.id)) {
+              const failParts = st.failureReason.text.split("：");
+              cards.push({
+                id: st.failureReason.id,
+                yearSort: 1911,
+                stageName: `${st.name} (${st.span})`,
+                era: st.era,
+                kindLabel: "早期探索失败主因",
+                prompt: type === "event-to-year"
+                  ? `${failParts.slice(1).join("：")} —— 这对应哪个时期/核心结论？`
+                  : "近代前夜与早期探索（1840—1911）屡遭失败的根本原因是什么？",
+                answer: type === "event-to-year" ? `${st.name}（${st.span}）· ${st.failureReason.text}` : st.failureReason.text,
+                subnote: "所属时期：近代救亡方案的历史检验"
+              });
+            }
+            st.explorations.forEach((x) => {
+              if (!matchScope(st.id, x.id)) return;
+              const parts = x.text.split("：");
+              const titlePart = parts[0];
+              const bodyPart = parts.slice(1).join("：");
+              cards.push({
+                id: x.id,
+                yearSort: x.yearRef,
+                stageName: `${st.name} (${st.span})`,
+                era: st.era,
+                kindLabel: "近代探索史实",
+                prompt: type === "event-to-year" ? bodyPart : titlePart,
+                answer: type === "event-to-year" ? titlePart : bodyPart,
+                subnote: `${st.subBadge} · 距1949年 ${formatYearOffset(x.yearRef)}`
+              });
+            });
+            return;
+          }
+
+          st.events.forEach((ev) => {
+            if (!matchScope(st.id, ev.id)) return;
+            const mtgNames = ev.meetings.map((mid) => meetingMap.get(mid)?.name).filter(Boolean).join("、");
+            const offset = formatYearOffset(ev.year);
+            if (type === "event-to-year") {
+              cards.push({
+                id: ev.id,
+                yearSort: ev.year,
+                stageName: `${st.name} (${st.span})`,
+                era: st.era,
+                kindLabel: "看事件背年份与阶段",
+                prompt: ev.text,
+                answer: `${ev.year} 年（${offset}）`,
+                subnote: `所属阶段：${st.name} ${st.span}${mtgNames ? ` · 关联会议：${mtgNames}` : ""}`
+              });
+            } else {
+              cards.push({
+                id: ev.id,
+                yearSort: ev.year,
+                stageName: `${st.name} (${st.span})`,
+                era: st.era,
+                kindLabel: "看年份背事件",
+                yearBig: String(ev.year),
+                prompt: `${st.name}（${offset}）发生了什么核心事件？`,
+                answer: ev.text,
+                subnote: mtgNames ? `关联重要会议：${mtgNames}` : `阶段区间：${st.span}`
+              });
+            }
+          });
+        });
+      };
+
+      const addMeetingCards = () => {
+        DATA.meetings.forEach((m) => {
+          const st = stageMap.get(m.stageId);
+          if (!matchScope(st.id, m.id)) return;
+          cards.push({
+            id: m.id,
+            yearSort: m.year,
+            stageName: `${st.name} (${st.span})`,
+            era: st.era,
+            kindLabel: "重要会议提出与意义",
+            yearBig: String(m.year),
+            prompt: `${m.name}`,
+            answer: `【提出/决定】${m.decision}\n【定位/意义】${m.significance}`,
+            subnote: `坐标：${formatYearOffset(m.year)} · 所属分组：${DATA.meetingGroups.find((g) => g.id === m.groupId)?.title || ""}`
+          });
+        });
+      };
+
+      const addLogicCards = () => {
+        if (scope === "all" || scope === "weak") {
+          DATA.masterKeys.forEach((k) => {
+            if (scope === "weak" && getMastery(k.id) === "mastered") return;
+            const parts = k.text.split("：");
+            cards.push({
+              id: k.id,
+              yearSort: 1949,
+              stageName: "全图总钥匙",
+              era: "pre",
+              kindLabel: "全图总钥匙",
+              prompt: parts[0].replace("○ ", ""),
+              answer: parts[1],
+              subnote: DATA.meta.mainline
+            });
+          });
+          DATA.policyChains.forEach((c) => {
+            if (scope === "weak" && getMastery(c.id) === "mastered") return;
+            cards.push({
+              id: c.id,
+              yearSort: 1949,
+              stageName: "横向防混政策链",
+              era: "pre",
+              kindLabel: "防混政策链",
+              prompt: `完整复述【${c.name}】演进脉络`,
+              answer: c.text,
+              subnote: "沿时间轴对比防混记忆"
+            });
+          });
+        }
+        Object.values(DATA.topicLogics).forEach((lg) => {
+          const matchedStageId = scope.startsWith("stage-") && lg.stageIds.includes(scope)
+            ? scope
+            : scope === "post" && lg.stageIds.some((sid) => stageMap.get(sid)?.era === "post")
+            ? lg.stageIds.find((sid) => stageMap.get(sid)?.era === "post")
+            : lg.stageIds[0];
+          const st = stageMap.get(matchedStageId);
+          lg.items.forEach((it) => {
+            if (!matchScope(lg.stageIds, it.id)) return;
+            cards.push({
+              id: it.id,
+              yearSort: st.shortYear,
+              stageName: `${st.name} (${st.span})`,
+              era: st.era,
+              kindLabel: `专题逻辑 · ${lg.title}`,
+              prompt: `${lg.title}：${it.text.slice(0, 14)}……`,
+              answer: it.text,
+              subnote: `所属阶段：${st.name}`
+            });
+          });
+        });
+      };
+
+      if (type === "year-to-event" || type === "event-to-year") {
+        addEventCards();
+      } else if (type === "meeting") {
+        addMeetingCards();
+      } else if (type === "logic") {
+        addLogicCards();
+      } else {
+        addEventCards();
+        addMeetingCards();
+        addLogicCards();
+      }
+
+      if (order === "chrono") {
+        cards.sort((a, b) => a.yearSort - b.yearSort);
+      } else if (order === "pivot-reverse-pre") {
+        // From 1949 backwards to 1840, then 1950->2022
+        const pre = cards.filter((c) => c.yearSort <= 1949).sort((a, b) => b.yearSort - a.yearSort);
+        const post = cards.filter((c) => c.yearSort > 1949).sort((a, b) => a.yearSort - b.yearSort);
+        cards.splice(0, cards.length, ...pre, ...post);
+      } else if (order === "pivot-forward-post") {
+        // From 1949 forwards to 2022, then 1949->1840
+        const post = cards.filter((c) => c.yearSort >= 1949).sort((a, b) => a.yearSort - b.yearSort);
+        const pre = cards.filter((c) => c.yearSort < 1949).sort((a, b) => b.yearSort - a.yearSort);
+        cards.splice(0, cards.length, ...post, ...pre);
+      } else if (order === "shuffle") {
+        for (let i = cards.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [cards[i], cards[j]] = [cards[j], cards[i]];
+        }
+      }
+
+      flashDeck = cards;
+      flashIdx = 0;
+      flashRevealed = false;
+      flashStats = { good: 0, vague: 0, again: 0 };
+    }
+
+    function renderFlashView() {
+      const wrap = document.getElementById("flash-wrap");
+      const current = flashDeck[flashIdx];
+      const total = flashDeck.length;
+
+      const controlsHtml = `
+        <div class="flash-setup">
+          <div class="flash-selects">
+            <select class="ui-select" id="flash-scope" aria-label="抽卡范围">
+              <option value="all" ${state.flash.scope === "all" ? "selected" : ""}>全部时期 (1840—2022)</option>
+              <option value="pre" ${state.flash.scope === "pre" ? "selected" : ""}>建国前 (1840—1949)</option>
+              <option value="post" ${state.flash.scope === "post" ? "selected" : ""}>建国后 (1949—2022)</option>
+              <option value="weak" ${state.flash.scope === "weak" ? "selected" : ""}>仅未背与模糊</option>
+              ${DATA.stages.map((s) => `<option value="${s.id}" ${state.flash.scope === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
+            </select>
+            <select class="ui-select" id="flash-type" aria-label="题型模式">
+              <option value="year-to-event" ${state.flash.type === "year-to-event" ? "selected" : ""}>看年份 → 背事件</option>
+              <option value="event-to-year" ${state.flash.type === "event-to-year" ? "selected" : ""}>看事件 → 背年份与阶段</option>
+              <option value="meeting" ${state.flash.type === "meeting" ? "selected" : ""}>看会议 → 背提出与意义</option>
+              <option value="logic" ${state.flash.type === "logic" ? "selected" : ""}>专题逻辑与政策链</option>
+              <option value="mixed" ${state.flash.type === "mixed" ? "selected" : ""}>全量混合大通关</option>
+            </select>
+            <select class="ui-select" id="flash-order" aria-label="出题顺序">
+              <option value="pivot-reverse-pre" ${state.flash.order === "pivot-reverse-pre" ? "selected" : ""}>从1949向前倒推 (1949→1840)</option>
+              <option value="pivot-forward-post" ${state.flash.order === "pivot-forward-post" ? "selected" : ""}>从1949向后顺推 (1949→2022)</option>
+              <option value="chrono" ${state.flash.order === "chrono" ? "selected" : ""}>按时间顺序 (1840→2022)</option>
+              <option value="shuffle" ${state.flash.order === "shuffle" ? "selected" : ""}>随机打乱突击</option>
+            </select>
+          </div>
+          <button type="button" class="secondary-btn" id="btn-flash-rebuild">重新洗牌/组题</button>
+        </div>
+      `;
+
+      if (!total || !current) {
+        wrap.innerHTML = `
+          ${controlsHtml}
+          <div class="empty-state">
+            <p>该条件下暂无题目（如果你选了“仅未背与模糊”，说明这部分考点已全部掌握）。</p>
+            <button type="button" class="primary-btn" id="btn-flash-reset-all">切换为全部时期题库</button>
+          </div>
+        `;
+        return;
+      }
+
+      const pct = Math.round(((flashIdx + 1) / total) * 100);
+      const lvl = getMastery(current.id);
+      const lvlName = lvl === "mastered" ? "当前：已掌握" : lvl === "vague" ? "当前：模糊" : "当前：未背";
+
+      wrap.innerHTML = `
+        ${controlsHtml}
+        <div class="flash-progress-row">
+          <span class="tabular">第 ${flashIdx + 1} / ${total} 题</span>
+          <div class="flash-progress-track"><div class="flash-progress-fill" style="width:${pct}%"></div></div>
+          <span class="tabular">掌握 ${flashStats.good} · 模糊 ${flashStats.vague} · 重刷 ${flashStats.again}</span>
+        </div>
+
+        <article class="flash-card" id="flash-card-surface">
+          <div class="flash-meta">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <span class="flash-tag">${esc(current.kindLabel)}</span>
+              <span class="flash-tag">${esc(current.stageName)}</span>
+            </div>
+            <span class="flash-tag">${lvlName}</span>
+          </div>
+
+          <div class="flash-prompt">
+            ${current.yearBig ? `<span class="year-big">${esc(current.yearBig)}</span>` : ""}
+            <span>${esc(current.prompt)}</span>
+          </div>
+
+          <div class="flash-answer" ${flashRevealed ? "" : "hidden"}>
+            <div style="white-space:pre-line;font-weight:600;">${esc(current.answer)}</div>
+            <div class="flash-subnote">${esc(current.subnote)}</div>
+          </div>
+
+          ${!flashRevealed ? `
+            <button type="button" class="flash-reveal-btn" id="btn-flash-reveal">揭示答案 <span class="kbd-hint-text">(Space)</span></button>
+          ` : `
+            <div class="flash-actions">
+              <button type="button" class="flash-act-btn again" data-flash-rate="again">没记住 · 本轮重排 <span class="kbd-chip kbd-hint-text">1</span></button>
+              <button type="button" class="flash-act-btn vague" data-flash-rate="vague">有点模糊 <span class="kbd-chip kbd-hint-text">2</span></button>
+              <button type="button" class="flash-act-btn good" data-flash-rate="good">已掌握 <span class="kbd-chip kbd-hint-text">3</span></button>
+            </div>
+          `}
+        </article>
+
+        <div class="flash-nav-row">
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="secondary-btn" id="btn-flash-prev" ${flashIdx === 0 ? "disabled" : ""}>← 上一题</button>
+            <button type="button" class="secondary-btn" id="btn-flash-next">${flashIdx === total - 1 ? "完成本轮" : "跳过下一题 →"}</button>
+          </div>
+          <span class="kbd-hint-text">快捷键：<span class="kbd-chip">Space</span> 翻面 · <span class="kbd-chip">1</span><span class="kbd-chip">2</span><span class="kbd-chip">3</span> 评分 · <span class="kbd-chip">←</span><span class="kbd-chip">→</span> 切题（手机可左右滑动）</span>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. GLOBAL SEARCH
+    // =========================================================================
+    function renderSearchOverlay(query) {
+      const overlay = document.getElementById("search-overlay");
+      syncStickyTop();
+      const q = query.trim();
+      if (!q) {
+        overlay.hidden = true;
+        return;
+      }
+
+      const lower = q.toLowerCase();
+      const highlight = (str) => {
+        const s = esc(str);
+        const idx = str.toLowerCase().indexOf(lower);
+        if (idx === -1) return s;
+        return esc(str.slice(0, idx)) + `<mark>${esc(str.slice(idx, idx + q.length))}</mark>` + esc(str.slice(idx + q.length));
+      };
+
+      const eventHits = [];
+      DATA.stages.forEach((st) => {
+        if (st.kind === "exploration") {
+          st.explorations.forEach((x) => {
+            if (x.text.toLowerCase().includes(lower) || String(x.yearRef).includes(lower)) {
+              eventHits.push({ stageId: st.id, targetId: x.id, label: String(x.yearRef), text: x.text });
+            }
+          });
+          if (st.failureReason.text.toLowerCase().includes(lower)) {
+            eventHits.push({ stageId: st.id, targetId: st.failureReason.id, label: "1840-1911", text: st.failureReason.text });
+          }
+        } else {
+          st.events.forEach((ev) => {
+            if (String(ev.year).includes(lower) || ev.text.toLowerCase().includes(lower) || st.name.includes(q)) {
+              eventHits.push({ stageId: st.id, targetId: ev.id, label: String(ev.year), text: `${st.name} · ${ev.text}` });
+            }
+          });
+        }
+      });
+
+      const mtgHits = DATA.meetings.filter((m) =>
+        String(m.year).includes(lower) ||
+        m.name.toLowerCase().includes(lower) ||
+        m.decision.toLowerCase().includes(lower) ||
+        m.significance.toLowerCase().includes(lower)
+      );
+
+      const logicHits = [];
+      DATA.masterKeys.forEach((k) => {
+        if (k.text.toLowerCase().includes(lower)) logicHits.push({ view: "synthesis", targetId: "view-synthesis", label: "总钥匙", text: k.text });
+      });
+      DATA.policyChains.forEach((c) => {
+        if (c.text.toLowerCase().includes(lower) || c.name.includes(q)) logicHits.push({ view: "synthesis", targetId: c.id, label: c.name, text: c.text });
+      });
+      Object.values(DATA.topicLogics).forEach((lg) => {
+        lg.items.forEach((it) => {
+          if (it.text.toLowerCase().includes(lower)) {
+            logicHits.push({ view: "timeline", stageId: lg.stageIds[0], targetId: it.id, label: lg.title, text: it.text });
+          }
+        });
+      });
+
+      const totalHits = eventHits.length + mtgHits.length + logicHits.length;
+      if (totalHits === 0) {
+        overlay.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-secondary)">未找到与“${esc(q)}”相关的史实、会议或政策链</div>`;
+        overlay.hidden = false;
+        return;
+      }
+
+      let html = `<div style="font-size:12px;color:var(--ink-secondary);padding:2px 8px 6px;">共命中 ${totalHits} 条结果</div>`;
+      if (eventHits.length) {
+        html += `<div class="search-group-title">时间轴节点 (${eventHits.length})</div>`;
+        html += eventHits.slice(0, 12).map((h) => `
+          <button type="button" class="search-hit" data-hit-type="event" data-stage-id="${h.stageId}" data-target-id="${h.targetId}">
+            <span class="tabular" style="font-weight:700;color:var(--chrome-navy);flex-shrink:0">${esc(h.label)}</span>
+            <span>${highlight(h.text)}</span>
+          </button>
+        `).join("");
+      }
+      if (mtgHits.length) {
+        html += `<div class="search-group-title">重要会议详注 (${mtgHits.length})</div>`;
+        html += mtgHits.slice(0, 12).map((m) => `
+          <button type="button" class="search-hit" data-hit-type="meeting" data-stage-id="${m.stageId}" data-meeting-id="${m.id}" data-event-id="${m.eventId}">
+            <span class="tabular" style="font-weight:700;color:var(--accent-cobalt);flex-shrink:0">${m.year}</span>
+            <span><strong>${highlight(m.name)}</strong> — ${highlight(m.decision)} ${highlight(m.significance)}</span>
+          </button>
+        `).join("");
+      }
+      if (logicHits.length) {
+        html += `<div class="search-group-title">总钥匙、逻辑与政策链 (${logicHits.length})</div>`;
+        html += logicHits.slice(0, 10).map((h) => `
+          <button type="button" class="search-hit" data-hit-type="logic" data-view="${h.view}" data-stage-id="${h.stageId || ""}" data-target-id="${h.targetId}">
+            <span style="font-weight:700;color:var(--stage-early);flex-shrink:0">${esc(h.label)}</span>
+            <span>${highlight(h.text)}</span>
+          </button>
+        `).join("");
+      }
+
+      overlay.innerHTML = html;
+      overlay.hidden = false;
+    }
+
+    // =========================================================================
+    // 9. SYNC DIALOG (LOCAL + CROSS-DEVICE SYNC CODE + JSON)
+    // =========================================================================
+    function encodeSyncCode() {
+      const payload = { v: 1, m: state.mastery };
+      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+      let bin = "";
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return "sg26:" + btoa(bin);
+    }
+
+    function decodeSyncCode(str) {
+      const s = str.trim();
+      if (s.startsWith("sg26:")) {
+        const bin = atob(s.slice(5));
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const obj = JSON.parse(new TextDecoder().decode(bytes));
+        return obj.m || {};
+      }
+      const parsed = JSON.parse(s);
+      return parsed.mastery || parsed.m || {};
+    }
+
+    function renderSyncDialog() {
+      const total = TRACKABLE_IDS.length;
+      const mastered = TRACKABLE_IDS.filter((id) => getMastery(id) === "mastered").length;
+      const vague = TRACKABLE_IDS.filter((id) => getMastery(id) === "vague").length;
+      const unseen = total - mastered - vague;
+      const syncCode = encodeSyncCode();
+
+      const body = document.getElementById("sync-dialog-body");
+      body.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <div style="background:var(--state-mastered-bg);border:1px solid var(--state-mastered-border);padding:10px;border-radius:6px;text-align:center;">
+            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--state-mastered)">${mastered}</div>
+            <div style="font-size:12px;color:var(--state-mastered)">已掌握</div>
+          </div>
+          <div style="background:var(--state-vague-bg);border:1px solid var(--state-vague-border);padding:10px;border-radius:6px;text-align:center;">
+            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--state-vague)">${vague}</div>
+            <div style="font-size:12px;color:var(--state-vague)">模糊待刷</div>
+          </div>
+          <div style="background:var(--state-unseen-bg);border:1px solid var(--state-unseen-border);padding:10px;border-radius:6px;text-align:center;">
+            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--chrome-navy)">${unseen}</div>
+            <div style="font-size:12px;color:var(--ink-secondary)">未背</div>
+          </div>
+        </div>
+
+        <div>
+          <label for="sync-code-box" style="display:block;font-weight:700;margin-bottom:6px;">跨设备同步口令（电脑 ↔ iPad ↔ 手机互传）</label>
+          <textarea id="sync-code-box" class="sync-textarea" aria-label="进度同步口令">${esc(syncCode)}</textarea>
+          <div class="dialog-row" style="margin-top:8px;">
+            <button type="button" class="primary-btn" id="btn-copy-sync-code">复制当前同步口令</button>
+            <button type="button" class="secondary-btn" id="btn-apply-sync-code">从输入框恢复进度</button>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--border-hairline);padding-top:12px;">
+          <div style="font-weight:700;margin-bottom:8px;">JSON 文件备份与重置</div>
+          <div class="dialog-row">
+            <button type="button" class="secondary-btn" id="btn-export-json">导出进度 JSON 文件</button>
+            <label class="secondary-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+              <span>导入 JSON 文件</span>
+              <input type="file" id="input-import-json" accept="application/json" style="display:none" />
+            </label>
+            <button type="button" class="danger-btn" id="btn-reset-progress">清空全部进度</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. FULL RENDER & SCROLLSPY
+    // =========================================================================
+    let stageObserver = null;
+
+    function setupScrollSpy() {
+      if (stageObserver) stageObserver.disconnect();
+      if (state.view !== "timeline") return;
+      const blocks = document.querySelectorAll("[data-stage-block]");
+      if (!blocks.length || !("IntersectionObserver" in window)) return;
+
+      stageObserver = new IntersectionObserver((entries) => {
+        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) {
+          const sid = visible[0].target.dataset.stageBlock;
+          if (sid && sid !== state.activeStageId) {
+            state.activeStageId = sid;
+            document.querySelectorAll(".stage-nav-btn, .m-stage-chip").forEach((el) => {
+              el.classList.toggle("active", el.dataset.jumpStage === sid);
+            });
+            document.querySelectorAll(".ruler-tick").forEach((el) => {
+              el.classList.toggle("active", el.dataset.jumpStage === sid);
+            });
+          }
+        }
+      }, { rootMargin: "-180px 0px -65% 0px", threshold: 0.01 });
+
+      blocks.forEach((b) => stageObserver.observe(b));
+    }
+
+    function renderAll() {
+      syncControlStates();
+      renderProgressHeader();
+      renderRulerTicks();
+
+      if (state.view === "timeline") {
+        renderStageRail();
+        renderTimelineColumn();
+        renderMarginaliaRail();
+        setupScrollSpy();
+      } else if (state.view === "synthesis") {
+        renderSynthesisView();
+      } else if (state.view === "flashcard") {
+        if (!flashDeck.length) buildFlashDeck();
+        renderFlashView();
+      }
+      requestAnimationFrame(syncStickyTop);
+    }
+
+    function focusTimelineAndMeeting({ stageId, eventId, meetingId, scrollTimeline = true, scrollMeeting = true }) {
+      if (stageId) state.activeStageId = stageId;
+      if (eventId) {
+        state.activeEventId = eventId;
+        mobileExpandedEvents.add(eventId);
+      }
+      if (meetingId) {
+        state.activeMeetingId = meetingId;
+      } else if (eventId && eventMetaMap.has(eventId)) {
+        const mtgs = eventMetaMap.get(eventId).event.meetings;
+        if (mtgs && mtgs.length) state.activeMeetingId = mtgs[0];
+      }
+      saveState();
+      renderAll();
+
+      requestAnimationFrame(() => {
+        if (scrollTimeline && (eventId || stageId)) {
+          const targetEl = document.getElementById(eventId || stageId);
+          if (targetEl) {
+            targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
+            targetEl.classList.remove("pulse-focus");
+            void targetEl.offsetWidth;
+            targetEl.classList.add("pulse-focus");
+          }
+        }
+        if (scrollMeeting && state.activeMeetingId) {
+          const mtgEl = document.getElementById(state.activeMeetingId);
+          if (mtgEl) {
+            mtgEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+            mtgEl.classList.remove("pulse-focus");
+            void mtgEl.offsetWidth;
+            mtgEl.classList.add("pulse-focus");
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 11. EVENT DELEGATION & KEYBOARD SHORTCUTS
+    // =========================================================================
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+
+      // Cloze single-item reveal/hide
+      const clozeBtn = target.closest("[data-cloze-key]");
+      if (clozeBtn) {
+        const k = clozeBtn.dataset.clozeKey;
+        if (tempRevealed.has(k)) {
+          tempRevealed.delete(k);
+          clozeBtn.classList.remove("revealed");
+        } else {
+          tempRevealed.add(k);
+          clozeBtn.classList.add("revealed");
+        }
+        return;
+      }
+
+      // View Tabs
+      const tabBtn = target.closest("[data-view]");
+      if (tabBtn && tabBtn.classList.contains("mode-tab")) {
+        state.view = tabBtn.dataset.view;
+        saveState();
+        if (state.view === "flashcard") buildFlashDeck();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+
+      const goViewBtn = target.closest("[data-go-view]");
+      if (goViewBtn) {
+        state.view = goViewBtn.dataset.goView;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Era deduction buttons
+      const eraBtn = target.closest("[data-era], [data-set-era]");
+      if (eraBtn) {
+        const era = eraBtn.dataset.era || eraBtn.dataset.setEra;
+        state.eraMode = era;
+        state.focusStageOnly = false;
+        saveState();
+        renderAll();
+        if (era === "pre-reverse" || era === "post") {
+          const piv = document.getElementById("pivot-1949-landmark");
+          if (piv) piv.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+        return;
+      }
+
+      // Jump 1949 pivot
+      if (target.closest("#btn-jump-1949, [data-jump-1949]")) {
+        state.view = "timeline";
+        state.eraMode = "all";
+        state.focusStageOnly = false;
+        focusTimelineAndMeeting({ stageId: "stage-5", eventId: "ev-1949", meetingId: "mtg-1949-72" });
+        return;
+      }
+
+      // Toggle 1949 offset
+      if (target.closest("#btn-toggle-offset")) {
+        state.showOffset = !state.showOffset;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Cloze dimension switches
+      const clozeToggle = target.closest("[data-cloze]");
+      if (clozeToggle) {
+        const dim = clozeToggle.dataset.cloze;
+        state.cloze[dim] = !state.cloze[dim];
+        tempRevealed.clear();
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Cloze presets
+      const presetBtn = target.closest("[data-preset]");
+      if (presetBtn) {
+        const p = presetBtn.dataset.preset;
+        tempRevealed.clear();
+        if (p === "all-show") {
+          Object.keys(state.cloze).forEach((k) => { state.cloze[k] = false; });
+        } else if (p === "all-mask") {
+          Object.keys(state.cloze).forEach((k) => { state.cloze[k] = true; });
+        } else if (p === "year-to-event") {
+          state.cloze = { years: false, events: true, decisions: true, meanings: true, logic: false };
+        } else if (p === "meaning-only") {
+          state.cloze = { years: false, events: false, decisions: false, meanings: true, logic: false };
+        }
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Mobile cloze bar expand
+      if (target.closest("#btn-mobile-cloze-expand")) {
+        const bar = document.getElementById("cloze-bar");
+        const exp = bar.classList.toggle("expanded");
+        target.closest("#btn-mobile-cloze-expand").setAttribute("aria-expanded", String(exp));
+        requestAnimationFrame(syncStickyTop);
+        return;
+      }
+
+      // Mastery filter
+      const filterBtn = target.closest("[data-filter]");
+      if (filterBtn) {
+        state.masteryFilter = filterBtn.dataset.filter;
+        saveState();
+        renderAll();
+        return;
+      }
+      if (target.closest("#btn-mobile-weak-toggle")) {
+        state.masteryFilter = state.masteryFilter === "weak" ? "all" : "weak";
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Set mastery state
+      const mBtn = target.closest("[data-set-mastery]");
+      if (mBtn) {
+        setMastery(mBtn.dataset.setMastery, mBtn.dataset.level);
+        renderAll();
+        return;
+      }
+
+      // Jump stage
+      const jumpStageBtn = target.closest("[data-jump-stage]");
+      if (jumpStageBtn) {
+        const sid = jumpStageBtn.dataset.jumpStage;
+        const st = stageMap.get(sid);
+        if (state.eraMode !== "all") {
+          if (state.eraMode.startsWith("pre") && st.era !== "pre") state.eraMode = "all";
+          if (state.eraMode === "post" && st.era !== "post") state.eraMode = "all";
+        }
+        state.activeStageId = sid;
+        state.focusStageOnly = false;
+        saveState();
+        renderAll();
+        requestAnimationFrame(() => {
+          const el = document.getElementById(sid);
+          if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        return;
+      }
+
+      // Focus single stage toggle
+      const focusStageBtn = target.closest("[data-focus-only-stage]");
+      if (focusStageBtn) {
+        const sid = focusStageBtn.dataset.focusOnlyStage;
+        state.focusStageOnly = !state.focusStageOnly;
+        if (state.focusStageOnly) state.activeStageId = sid;
+        saveState();
+        renderAll();
+        return;
+      }
+      if (target.closest("#btn-unfocus-stage, #btn-unfocus-banner")) {
+        state.focusStageOnly = false;
+        saveState();
+        renderAll();
+        return;
+      }
+
+      // Overview masterKeys toggle
+      if (target.closest("#btn-toggle-overview")) {
+        state.overviewOpen = !state.overviewOpen;
+        saveState();
+        renderTimelineColumn();
+        return;
+      }
+
+      // Marginalia scope toggle
+      const scopeBtn = target.closest("[data-mtg-scope]");
+      if (scopeBtn) {
+        state.mtgScope = scopeBtn.dataset.mtgScope;
+        saveState();
+        renderMarginaliaRail();
+        return;
+      }
+
+      // Event -> Meeting focus
+      const focusMtgBtn = target.closest("[data-focus-meeting]");
+      if (focusMtgBtn) {
+        const mid = focusMtgBtn.dataset.focusMeeting;
+        const eid = focusMtgBtn.dataset.focusEvent || focusMtgBtn.dataset.jumpEvent;
+        const stId = eid && eventMetaMap.has(eid) ? eventMetaMap.get(eid).stage.id : meetingMap.get(mid)?.stageId;
+        focusTimelineAndMeeting({
+          stageId: stId,
+          eventId: eid,
+          meetingId: mid,
+          scrollTimeline: !!focusMtgBtn.dataset.jumpEvent,
+          scrollMeeting: !!focusMtgBtn.dataset.focusEvent
+        });
+        return;
+      }
+
+      // Mobile inline meeting drawer toggle
+      const inlineToggle = target.closest("[data-toggle-inline-mtg]");
+      if (inlineToggle) {
+        const eid = inlineToggle.dataset.toggleInlineMtg;
+        if (mobileExpandedEvents.has(eid)) mobileExpandedEvents.delete(eid);
+        else mobileExpandedEvents.add(eid);
+        renderTimelineColumn();
+        return;
+      }
+
+      // Clicking a timeline row itself selects it and syncs its first meeting
+      const evRow = target.closest("[data-event-row]");
+      if (evRow && !target.closest("button")) {
+        const eid = evRow.dataset.eventRow;
+        const sid = evRow.dataset.stageId;
+        focusTimelineAndMeeting({ stageId: sid, eventId: eid, scrollTimeline: false, scrollMeeting: true });
+        return;
+      }
+
+      // Group local reveal/mask for logic box
+      const revGrp = target.closest("[data-reveal-group]");
+      if (revGrp) {
+        const lg = DATA.topicLogics[revGrp.dataset.revealGroup];
+        if (lg) {
+          const keys = lg.items.map((it) => `lg:${it.id}`);
+          const anyUnrevealed = keys.some((k) => !tempRevealed.has(k));
+          if (!state.cloze.logic) {
+            state.cloze.logic = true;
+            tempRevealed.clear();
+          } else {
+            keys.forEach((k) => (anyUnrevealed ? tempRevealed.add(k) : tempRevealed.delete(k)));
+          }
+          saveState();
+          renderAll();
+        }
+        return;
+      }
+
+      // Policy chain step select
+      const stepBtn = target.closest("[data-chain-step]");
+      if (stepBtn) {
+        activeChainSteps[stepBtn.dataset.chainStep] = Number(stepBtn.dataset.stepIdx);
+        renderSynthesisView();
+        return;
+      }
+
+      // Jump from Synthesis back to Timeline
+      const jumpTlEv = target.closest("[data-jump-timeline-event]");
+      if (jumpTlEv) {
+        state.view = "timeline";
+        state.eraMode = "all";
+        state.focusStageOnly = false;
+        focusTimelineAndMeeting({
+          stageId: jumpTlEv.dataset.jumpStageId,
+          eventId: jumpTlEv.dataset.jumpTimelineEvent
+        });
+        return;
+      }
+      const jumpTlSt = target.closest("[data-jump-timeline-stage]");
+      if (jumpTlSt) {
+        state.view = "timeline";
+        state.eraMode = "all";
+        state.focusStageOnly = false;
+        focusTimelineAndMeeting({ stageId: jumpTlSt.dataset.jumpTimelineStage, scrollMeeting: false });
+        return;
+      }
+
+      // Flashcards
+      if (target.closest("#btn-flash-reveal")) {
+        flashRevealed = true;
+        renderFlashView();
+        return;
+      }
+      if (target.closest("#btn-flash-rebuild")) {
+        buildFlashDeck();
+        renderFlashView();
+        return;
+      }
+      if (target.closest("#btn-flash-reset-all")) {
+        state.flash.scope = "all";
+        saveState();
+        buildFlashDeck();
+        renderFlashView();
+        return;
+      }
+      if (target.closest("#btn-flash-prev")) {
+        if (flashIdx > 0) {
+          flashIdx--;
+          flashRevealed = false;
+          renderFlashView();
+        }
+        return;
+      }
+      if (target.closest("#btn-flash-next")) {
+        if (flashIdx < flashDeck.length - 1) {
+          flashIdx++;
+          flashRevealed = false;
+        } else {
+          showToast("已完成本轮抽认卡，重新开始下一轮");
+          buildFlashDeck();
+        }
+        renderFlashView();
+        return;
+      }
+      const rateBtn = target.closest("[data-flash-rate]");
+      if (rateBtn) {
+        const rate = rateBtn.dataset.flashRate;
+        const card = flashDeck[flashIdx];
+        if (card) {
+          if (rate === "good") {
+            setMastery(card.id, "mastered");
+            flashStats.good++;
+          } else if (rate === "vague") {
+            setMastery(card.id, "vague");
+            flashStats.vague++;
+          } else {
+            setMastery(card.id, "unseen");
+            flashStats.again++;
+            // Re-queue failed card a few slots later for active recall
+            const insertAt = Math.min(flashDeck.length, flashIdx + 4);
+            flashDeck.splice(insertAt, 0, card);
+          }
+          renderProgressHeader();
+          if (flashIdx < flashDeck.length - 1) {
+            flashIdx++;
+            flashRevealed = false;
+          } else {
+            showToast(`本轮完成！已掌握 ${flashStats.good}，模糊 ${flashStats.vague}`);
+            buildFlashDeck();
+          }
+          renderFlashView();
+        }
+        return;
+      }
+
+      // Search overlay hit
+      const hitBtn = target.closest("[data-hit-type]");
+      if (hitBtn) {
+        const hitType = hitBtn.dataset.hitType;
+        document.getElementById("search-overlay").hidden = true;
+        if (hitType === "event") {
+          state.view = "timeline";
+          state.eraMode = "all";
+          state.focusStageOnly = false;
+          focusTimelineAndMeeting({ stageId: hitBtn.dataset.stageId, eventId: hitBtn.dataset.targetId });
+        } else if (hitType === "meeting") {
+          state.view = "timeline";
+          state.eraMode = "all";
+          state.focusStageOnly = false;
+          state.mtgScope = "all";
+          focusTimelineAndMeeting({ stageId: hitBtn.dataset.stageId, eventId: hitBtn.dataset.eventId, meetingId: hitBtn.dataset.meetingId });
+        } else {
+          state.view = hitBtn.dataset.view || "synthesis";
+          if (hitBtn.dataset.stageId) state.activeStageId = hitBtn.dataset.stageId;
+          saveState();
+          renderAll();
+          requestAnimationFrame(() => {
+            const el = document.getElementById(hitBtn.dataset.targetId);
+            if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+          });
+        }
+        return;
+      }
+
+      // Mobile search toggle
+      if (target.closest("#btn-mobile-search")) {
+        const wrap = document.getElementById("search-wrap");
+        const opened = wrap.classList.toggle("mobile-open");
+        if (opened) document.getElementById("global-search").focus();
+        requestAnimationFrame(syncStickyTop);
+        return;
+      }
+
+      // Search clear
+      if (target.closest("#search-clear")) {
+        const inp = document.getElementById("global-search");
+        inp.value = "";
+        document.getElementById("search-clear").classList.remove("visible");
+        document.getElementById("search-overlay").hidden = true;
+        return;
+      }
+
+      // Mobile Meetings Drawer
+      if (target.closest("#btn-open-mtg-drawer")) {
+        document.getElementById("mtg-drawer-backdrop").hidden = false;
+        return;
+      }
+      if (target.closest("#btn-close-mtg-drawer") || target.id === "mtg-drawer-backdrop") {
+        document.getElementById("mtg-drawer-backdrop").hidden = true;
+        return;
+      }
+
+      // Sync Dialog
+      if (target.closest("#btn-open-sync")) {
+        renderSyncDialog();
+        document.getElementById("sync-dialog").showModal();
+        return;
+      }
+      if (target.closest("#btn-close-sync")) {
+        document.getElementById("sync-dialog").close();
+        return;
+      }
+      if (target.closest("#btn-copy-sync-code")) {
+        const box = document.getElementById("sync-code-box");
+        box.select();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(box.value).then(() => showToast("同步口令已复制，可粘贴到手机/iPad恢复")).catch(() => showToast("请手动全选复制口令"));
+        } else {
+          document.execCommand("copy");
+          showToast("同步口令已复制");
+        }
+        return;
+      }
+      if (target.closest("#btn-apply-sync-code")) {
+        try {
+          const val = document.getElementById("sync-code-box").value;
+          const m = decodeSyncCode(val);
+          state.mastery = m;
+          saveState();
+          renderSyncDialog();
+          renderAll();
+          showToast("进度已从同步口令成功恢复");
+        } catch (err) {
+          showToast("同步口令格式无效，请检查是否完整复制");
+        }
+        return;
+      }
+      if (target.closest("#btn-export-json")) {
+        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), mastery: state.mastery }, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "史纲时间轴背诵进度.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已导出 JSON 备份文件");
+        return;
+      }
+      if (target.closest("#btn-reset-progress")) {
+        if (window.confirm("确定要清空全部“模糊/已掌握”背诵标记吗？此操作不可撤销。")) {
+          state.mastery = {};
+          saveState();
+          renderSyncDialog();
+          renderAll();
+          showToast("背诵进度已清空");
+        }
+        return;
+      }
+
+      // Dismiss search overlay if clicking outside
+      const overlay = document.getElementById("search-overlay");
+      if (!overlay.hidden && !target.closest("#search-overlay") && !target.closest("#search-wrap")) {
+        overlay.hidden = true;
+      }
+    });
+
+    // Change events (flashcard selects + JSON file import)
+    document.addEventListener("change", (e) => {
+      const id = e.target.id;
+      if (id === "flash-scope" || id === "flash-type" || id === "flash-order") {
+        state.flash[id.replace("flash-", "")] = e.target.value;
+        saveState();
+        buildFlashDeck();
+        renderFlashView();
+      } else if (id === "input-import-json") {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const m = decodeSyncCode(String(reader.result));
+            state.mastery = m;
+            saveState();
+            renderSyncDialog();
+            renderAll();
+            showToast("JSON 进度文件导入成功");
+          } catch (err) {
+            showToast("JSON 文件格式无效");
+          }
+        };
+        reader.readAsText(file);
+      }
+    });
+
+    // Search Input
+    const searchInput = document.getElementById("global-search");
+    searchInput.addEventListener("input", () => {
+      const val = searchInput.value;
+      document.getElementById("search-clear").classList.toggle("visible", val.length > 0);
+      renderSearchOverlay(val);
+    });
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) renderSearchOverlay(searchInput.value);
+    });
+
+    // Flashcard touch swipe support on phone/iPad
+    let touchStartX = 0;
+    document.addEventListener("touchstart", (e) => {
+      if (state.view === "flashcard" && e.target.closest("#flash-card-surface")) {
+        touchStartX = e.changedTouches[0].clientX;
+      }
+    }, { passive: true });
+    document.addEventListener("touchend", (e) => {
+      if (state.view === "flashcard" && touchStartX && e.target.closest("#flash-card-surface")) {
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = 0;
+        if (Math.abs(dx) > 56) {
+          if (dx < 0 && flashIdx < flashDeck.length - 1) {
+            flashIdx++;
+            flashRevealed = false;
+            renderFlashView();
+          } else if (dx > 0 && flashIdx > 0) {
+            flashIdx--;
+            flashRevealed = false;
+            renderFlashView();
+          }
+        }
+      }
+    }, { passive: true });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      const tag = document.activeElement?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") {
+        if (e.key === "Escape") {
+          document.activeElement.blur();
+          document.getElementById("search-overlay").hidden = true;
+        }
+        return;
+      }
+
+      if (e.key === "/") {
+        e.preventDefault();
+        const wrap = document.getElementById("search-wrap");
+        wrap.classList.add("mobile-open");
+        searchInput.focus();
+        return;
+      }
+
+      if (e.key === "0") {
+        e.preventDefault();
+        state.view = "timeline";
+        state.eraMode = "all";
+        state.focusStageOnly = false;
+        focusTimelineAndMeeting({ stageId: "stage-5", eventId: "ev-1949", meetingId: "mtg-1949-72" });
+        return;
+      }
+
+      if (state.view === "flashcard" && flashDeck.length) {
+        if (e.key === " ") {
+          e.preventDefault();
+          flashRevealed = !flashRevealed;
+          renderFlashView();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          document.getElementById("btn-flash-prev")?.click();
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          document.getElementById("btn-flash-next")?.click();
+        } else if (flashRevealed && (e.key === "1" || e.key === "2" || e.key === "3")) {
+          const map = { "1": "again", "2": "vague", "3": "good" };
+          document.querySelector(`[data-flash-rate="${map[e.key]}"]`)?.click();
+        }
+        return;
+      }
+
+      if (state.view === "timeline") {
+        const rows = Array.from(document.querySelectorAll("[data-event-row]"));
+        if (!rows.length) return;
+        if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+          e.preventDefault();
+          const curIdx = rows.findIndex((r) => r.dataset.eventRow === state.activeEventId);
+          const nextIdx = e.key === "ArrowDown"
+            ? Math.min(rows.length - 1, curIdx + 1)
+            : Math.max(0, curIdx <= 0 ? 0 : curIdx - 1);
+          const target = rows[nextIdx];
+          if (target) {
+            focusTimelineAndMeeting({ stageId: target.dataset.stageId, eventId: target.dataset.eventRow, scrollTimeline: true, scrollMeeting: true });
+          }
+        } else if (e.key === "1" || e.key === "2" || e.key === "3") {
+          if (state.activeEventId) {
+            const map = { "1": "unseen", "2": "vague", "3": "mastered" };
+            setMastery(state.activeEventId, map[e.key]);
+            renderAll();
+          }
+        } else if (e.key === " ") {
+          if (state.activeEventId) {
+            e.preventDefault();
+            const row = document.getElementById(state.activeEventId);
+            const masks = row ? row.querySelectorAll("[data-cloze-key]") : [];
+            if (masks.length) {
+              const anyUn = Array.from(masks).some((m) => !tempRevealed.has(m.dataset.clozeKey));
+              masks.forEach((m) => (anyUn ? tempRevealed.add(m.dataset.clozeKey) : tempRevealed.delete(m.dataset.clozeKey)));
+              renderAll();
+            }
+          }
+        }
+      }
+    });
+
+    window.addEventListener("resize", () => requestAnimationFrame(syncStickyTop));
+
+    // Initial Boot
+    renderAll();
+  })();
+  </script>
+</body>
+</html>
