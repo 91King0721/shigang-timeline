@@ -266,8 +266,9 @@ components:
 
 ### Shadow Vocabulary
 - **Search Overlay** (`box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16)`): 仅用于顶部全局搜索下拉浮层（`.search-overlay`，`z-index: 60`），将其从粘性控制条下方清晰剥离。
-- **Sync Modal Dialog** (`box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22)`): 仅用于进度统计与跨端同步原生 `<dialog>` 模态框（`dialog.sync-dialog`），并配以 `rgba(16, 36, 61, 0.5)` 半透明深海军蓝遮罩。
-- **Feedback Toast** (`box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22)`): 仅用于底部居中的操作反馈提示胶囊（`.toast`，`z-index: 90`）。
+- **Node Quiz Slide-over Drawer** (`box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22)`): 仅用于右侧滑出的节点与会议真题测验抽屉（`.quiz-drawer-sheet`，`z-index: 75`）。
+- **Sync Modal Dialog** (`box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28)`): 仅用于进度统计、导入导出与 GitHub 私密同步原生 `<dialog>` 模态框（`dialog.sync-dialog`），并配以 `rgba(10, 22, 38, 0.56)` 半透明遮罩。
+- **Feedback Toast** (`box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26)`): 仅用于底部居中的操作反馈提示胶囊（`.toast`，`z-index: 95`）。
 
 **The Flat-By-Default Hairline Rule.** 工作区内的卡片、时间轴条目、旁注面板与抽认卡在静止态与悬停态下严禁使用 `box-shadow`，必须以 `1px solid #D4DFEC`（或加强边 `#B6C8DF`）与 `2px` 激活描边界定边界。
 
@@ -305,8 +306,12 @@ components:
 - **Focus:** 搜索框聚焦时宽度平滑扩展至 `260px`（`0.2s ease`），边框亮化为 `#6096FA`；手机端展开时占满全宽并将字号提升至 `16px` 防止 iOS 自动缩放。
 
 ### Navigation
-- **Style & States:** 顶栏模式切换器（`.mode-tabs`）以 `#10243D` 凹槽容纳「时间轴精背 / 政策链防混 / 抽认卡突击」三个带 `16×16px` SVG 图标的页签（`34px` 高，`6px` 圆角），选中态切换为实心钴蓝 `#1D5BD6`；平板与手机端自动转为三等分全宽网格并将最小高度抬升至 `44px`。
+- **Style & States:** 顶栏模式切换器（`.mode-tabs`）以 `--header-deep` 凹槽容纳「时间轴精背 / 政策链防混 / 抽认卡突击 / 真题与错题」四个带 `16×16px` SVG 图标的页签（`34px` 高，`6px` 圆角），其中「真题与错题」页签带当前轮次角标（`一刷`/`二刷`）与活跃错题红点；选中态切换为实心钴蓝；平板端转为 4 列全宽网格、手机端转为 2×2 网格，且最小高度均抬升至 `44px`。顶栏右侧支持三套阅读主题循环切换（`academic` 清爽校勘 / `warm` 护眼宣纸 / `dark` 深夜刷题）及 GitHub 同步状态彩点。
 - **Left Stage Rail & Epoch Ruler:** 桌面端左侧 `268px` 阶段导航轨通过 IntersectionObserver 滚动侦测实时联动高亮当前历史阶段，并同步更新上方 `1840 ◀ 1949 ▶ 2022` 标尺刻度激活状态。
+
+### Study Cockpit, Quiz Drawer & Multi-Round Mistake Center
+- **备考实战仪表盘与十阶段考频热力带（`.cockpit-card` / `.freq-strip`）：** 时间轴首屏顶部展示当前刷题轮次与正确率、待消灭错题数、轴线背诵掌握度与 GitHub 云同步状态四项关键指标，以及 10 个阶段按 1949 红线分界的真题考频柱状条（绿=本轮对、红=本轮错）。
+- **节点/会议真题抽屉与主视图 4（`.quiz-drawer-sheet` / `.quiz-wrap`）：** 所有阶段头栏、探索行、时间轴事件行与 32 场会议卡均挂接真题按钮/年份胶囊，点击弹出右侧滑入抽屉即刻自测、展示高途解析、记录错因笔记或斩杀错题；主视图 4 提供统一筛选器、答题卡矩阵与「一刷/二刷/三刷」多轮对比复盘及阶段/会议错题诊断。
 
 ### Timeline Spine, 1949 Pivot & Marginalia Apparatus (Signature)
 - **连续脊线与 1949 枢轴带：** 中央 `.spine-list` 通过 `::before` 绘制贯穿整段的 `2px` 垂直脊线，每个 `.timeline-row` 通过伪元素渲染 `10px` 圆形节点与 `9px` 水平刻度线，关联重要会议的行实心填充节点色，1949 年枢轴行放大至 `12px` 朱红实心节点并嵌入「坐标 0 年 · 1949 中华人民共和国成立」双臂推演分隔带（左侧向前 109 年民族独立，右侧向后 73 年国家富强）。

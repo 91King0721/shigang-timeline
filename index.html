@@ -16,6 +16,10 @@
       --bg-marginalia: #EFF4F9;
       --bg-hover: #E9F0F8;
       --bg-focus: #EDF3FF;
+      --header-bg: #173253;
+      --header-deep: #10243D;
+      --header-border: #274A74;
+      --header-text: #CBD9EA;
       --chrome-navy: #173253;
       --chrome-navy-deep: #10243D;
       --chrome-navy-border: #274A74;
@@ -28,7 +32,9 @@
       --accent-cobalt: #1D5BD6;
       --accent-cobalt-hover: #1749B0;
       --accent-cobalt-soft: #E5EEFC;
+      --accent-cobalt-border: #BDD2F5;
       --pivot-crimson: #B93829;
+      --pivot-crimson-hover: #9A2B1E;
       --pivot-crimson-soft: #FDECEB;
       --pivot-crimson-border: #EAB8B2;
       --state-mastered: #15803D;
@@ -47,12 +53,121 @@
       --stage-lib: #15803D;
       --stage-soc: #0F766E;
       --stage-exp: #6D28D9;
+      --pre-pill-bg: #E7EEF6;
+      --subtag-bg: #FDF1E6;
+      --subtag-border: #EAC7A7;
+      --group-title-bg: #DCE6F3;
+      --track-bg: #DCE5F1;
+      --row-hover-bg: #F7FAFE;
+      --pivot-row-bg: #FFF9F8;
+      --mask-bg: #173253;
+      --mask-hover-bg: #214572;
+      --mask-text: #D7E3F3;
+      --mark-bg: #FEF08A;
       --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
       --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
       --radius-sm: 4px;
       --radius-md: 8px;
       --radius-lg: 12px;
       --header-h: 56px;
+    }
+
+    :root[data-theme="warm"] {
+      --bg-app: #F6F1E6;
+      --bg-surface: #FFFDF7;
+      --bg-rail: #EFE9DB;
+      --bg-marginalia: #EAE2D0;
+      --bg-hover: #E3DAC6;
+      --bg-focus: #E7EFFB;
+      --header-bg: #1F3344;
+      --header-deep: #152432;
+      --header-border: #355068;
+      --header-text: #D7E2EB;
+      --chrome-navy: #1F3344;
+      --chrome-navy-deep: #152432;
+      --chrome-navy-border: #355068;
+      --chrome-navy-text: #D7E2EB;
+      --ink-primary: #1F242C;
+      --ink-secondary: #434B56;
+      --ink-muted: #5C6572;
+      --border-hairline: #D8CEBC;
+      --border-strong: #BFB29C;
+      --accent-cobalt-soft: #E5EDF9;
+      --accent-cobalt-border: #B5C9E8;
+      --pivot-crimson-soft: #FAEAE7;
+      --pivot-crimson-border: #E5B4AC;
+      --state-mastered-bg: #DDF3E4;
+      --state-vague-bg: #FBF0CD;
+      --state-unseen-bg: #EDE7DA;
+      --state-unseen-border: #C9BEA9;
+      --pre-pill-bg: #E4E9EE;
+      --subtag-bg: #F9ECD9;
+      --subtag-border: #E1C29B;
+      --group-title-bg: #DFD6C3;
+      --track-bg: #DCD3C0;
+      --row-hover-bg: #F7F3E8;
+      --pivot-row-bg: #FDF5F2;
+      --mask-bg: #1F3344;
+      --mask-hover-bg: #2C485F;
+      --mask-text: #E2ECF5;
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg-app: #0C1522;
+      --bg-surface: #132033;
+      --bg-rail: #101B2B;
+      --bg-marginalia: #0F1A2A;
+      --bg-hover: #1B2C44;
+      --bg-focus: #182E4E;
+      --header-bg: #0A1320;
+      --header-deep: #060D16;
+      --header-border: #233752;
+      --header-text: #C7D7EA;
+      --chrome-navy: #9EC0EE;
+      --chrome-navy-deep: #070F1B;
+      --chrome-navy-border: #253B59;
+      --chrome-navy-text: #C7D7EA;
+      --ink-primary: #E6EEF8;
+      --ink-secondary: #B4C4D9;
+      --ink-muted: #8CA2BE;
+      --border-hairline: #23354E;
+      --border-strong: #344D70;
+      --accent-cobalt: #4F8BFF;
+      --accent-cobalt-hover: #3B77EB;
+      --accent-cobalt-soft: #172B4B;
+      --accent-cobalt-border: #2E528A;
+      --pivot-crimson: #F06D5D;
+      --pivot-crimson-hover: #D95343;
+      --pivot-crimson-soft: #31191D;
+      --pivot-crimson-border: #6D3136;
+      --state-mastered: #34D399;
+      --state-mastered-bg: #103229;
+      --state-mastered-border: #226652;
+      --state-vague: #FBBF24;
+      --state-vague-bg: #332711;
+      --state-vague-border: #6E511D;
+      --state-unseen-bg: #19263A;
+      --state-unseen-border: #2D415E;
+      --stage-pre: #8FB6EA;
+      --stage-post: #4F8BFF;
+      --stage-early: #E0985C;
+      --stage-land: #F06D5D;
+      --stage-war: #FBBF24;
+      --stage-lib: #34D399;
+      --stage-soc: #2DD4BF;
+      --stage-exp: #A78BFA;
+      --pre-pill-bg: #1A2C46;
+      --subtag-bg: #2B2014;
+      --subtag-border: #634424;
+      --group-title-bg: #192940;
+      --track-bg: #22344D;
+      --row-hover-bg: #18273E;
+      --pivot-row-bg: #23161B;
+      --mask-bg: #1F3554;
+      --mask-hover-bg: #2B4973;
+      --mask-text: #D7E6F9;
+      --mark-bg: #785A14;
     }
 
     *, *::before, *::after {
@@ -141,9 +256,9 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background-color: var(--chrome-navy);
+      background-color: var(--header-bg);
       color: #F8FAFC;
-      border-bottom: 1px solid var(--chrome-navy-deep);
+      border-bottom: 1px solid var(--header-deep);
     }
 
     .header-main {
@@ -185,18 +300,18 @@
       display: flex;
       align-items: center;
       gap: 4px;
-      background-color: var(--chrome-navy-deep);
+      background-color: var(--header-deep);
       padding: 3px;
       border-radius: var(--radius-md);
-      border: 1px solid var(--chrome-navy-border);
+      border: 1px solid var(--header-border);
       flex-shrink: 0;
     }
 
     .mode-tab {
       border: 1px solid transparent;
       background: transparent;
-      color: var(--chrome-navy-text);
-      padding: 6px 12px;
+      color: var(--header-text);
+      padding: 6px 11px;
       font-size: 13px;
       font-weight: 500;
       border-radius: 6px;
@@ -240,12 +355,12 @@
     }
 
     .search-input {
-      width: 210px;
+      width: 196px;
       height: 34px;
       padding: 0 28px 0 32px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--chrome-navy-border);
-      background-color: var(--chrome-navy-deep);
+      border: 1px solid var(--header-border);
+      background-color: var(--header-deep);
       color: #FFFFFF;
       font-size: 13px;
       transition: width 0.2s ease, border-color 0.15s ease;
@@ -282,7 +397,7 @@
       height: 34px;
       padding: 0 10px;
       border-radius: var(--radius-sm);
-      border: 1px solid var(--chrome-navy-border);
+      border: 1px solid var(--header-border);
       background-color: rgba(255, 255, 255, 0.06);
       color: #F1F5FA;
       font-size: 12px;
@@ -370,7 +485,7 @@
     }
     .ruler-half-label.pre {
       color: var(--stage-pre);
-      background-color: #E7EEF6;
+      background-color: var(--pre-pill-bg);
     }
     .ruler-half-label.post {
       color: var(--stage-post);
@@ -403,8 +518,8 @@
       background-color: var(--bg-focus);
     }
     .ruler-tick.active {
-      background-color: var(--chrome-navy);
-      border-color: var(--chrome-navy);
+      background-color: var(--header-bg);
+      border-color: var(--header-bg);
       color: #FFFFFF;
     }
     .ruler-tick.post.active {
@@ -427,7 +542,7 @@
       flex-shrink: 0;
     }
     .ruler-pivot-btn:hover {
-      background-color: #9A2B1E;
+      background-color: var(--pivot-crimson-hover);
     }
 
     .deduce-controls {
@@ -457,8 +572,8 @@
       color: var(--ink-primary);
     }
     .seg-btn.active {
-      background-color: var(--chrome-navy);
-      border-color: var(--chrome-navy);
+      background-color: var(--header-bg);
+      border-color: var(--header-bg);
       color: #FFFFFF;
       font-weight: 600;
     }
@@ -517,8 +632,8 @@
       background-color: var(--bg-hover);
     }
     .cloze-toggle[aria-pressed="true"] {
-      background-color: var(--chrome-navy);
-      border-color: var(--chrome-navy);
+      background-color: var(--header-bg);
+      border-color: var(--header-bg);
       color: #FFFFFF;
       font-weight: 600;
     }
@@ -541,7 +656,7 @@
     .cloze-mask {
       display: inline;
       border: 1px solid var(--border-strong);
-      background-color: var(--chrome-navy);
+      background-color: var(--mask-bg);
       color: transparent;
       border-radius: 3px;
       padding: 1px 6px;
@@ -563,7 +678,7 @@
       justify-content: center;
       font-size: 11px;
       font-weight: 600;
-      color: #D7E3F3;
+      color: var(--mask-text);
       letter-spacing: 0.04em;
       pointer-events: none;
     }
@@ -571,7 +686,7 @@
       content: "••••";
     }
     .cloze-mask:hover {
-      background-color: #214572;
+      background-color: var(--mask-hover-bg);
       border-color: var(--accent-cobalt);
     }
     .cloze-mask.revealed {
@@ -701,7 +816,7 @@
     .stage-nav-bar {
       width: 100%;
       height: 2px;
-      background-color: #DCE5F1;
+      background-color: var(--track-bg);
       border-radius: 2px;
       overflow: hidden;
     }
@@ -767,8 +882,8 @@
       min-height: 36px;
     }
     .m-stage-chip.active {
-      background-color: var(--chrome-navy);
-      border-color: var(--chrome-navy);
+      background-color: var(--header-bg);
+      border-color: var(--header-bg);
       color: #FFFFFF;
     }
     .m-stage-chip.pivot {
@@ -839,7 +954,7 @@
       padding: 8px 12px;
       margin-bottom: 14px;
       background-color: var(--accent-cobalt-soft);
-      border: 1px solid #BDD2F5;
+      border: 1px solid var(--accent-cobalt-border);
       border-radius: var(--radius-sm);
       font-size: 13px;
       color: var(--chrome-navy);
@@ -919,6 +1034,7 @@
       gap: 12px;
       padding: 10px 14px;
       background-color: var(--bg-surface);
+      background-color: color-mix(in srgb, var(--stage-color, var(--chrome-navy)) 7%, var(--bg-surface));
       border: 1px solid var(--border-strong);
       border-radius: var(--radius-md) var(--radius-md) 0 0;
       border-bottom: 2px solid var(--stage-color, var(--chrome-navy));
@@ -947,8 +1063,8 @@
       font-size: 12px;
       font-weight: 600;
       color: var(--stage-early);
-      background-color: #FDF1E6;
-      border: 1px solid #EAC7A7;
+      background-color: var(--subtag-bg);
+      border: 1px solid var(--subtag-border);
       padding: 1px 7px;
       border-radius: 3px;
     }
@@ -959,8 +1075,8 @@
       border-radius: 3px;
     }
     .stage-era-pill.pre {
-      background-color: #E7EEF6;
-      color: var(--chrome-navy);
+      background-color: var(--pre-pill-bg);
+      color: var(--stage-pre);
     }
     .stage-era-pill.post {
       background-color: var(--accent-cobalt-soft);
@@ -1021,7 +1137,7 @@
       border-bottom: 0;
     }
     .timeline-row:hover {
-      background-color: #F7FAFE;
+      background-color: var(--row-hover-bg);
     }
     .timeline-row.is-active {
       background-color: var(--bg-focus);
@@ -1030,7 +1146,7 @@
       z-index: 2;
     }
     .timeline-row.is-pivot-row {
-      background-color: #FFF9F8;
+      background-color: var(--pivot-row-bg);
     }
 
     /* Spine Node Marker + Horizontal Tick */
@@ -1105,7 +1221,7 @@
     .offset-tag.post {
       background-color: var(--accent-cobalt-soft);
       color: var(--accent-cobalt);
-      border-color: #C0D4F7;
+      border-color: var(--accent-cobalt-border);
     }
 
     .event-cell {
@@ -1130,7 +1246,7 @@
     }
 
     .mtg-anchor-btn {
-      border: 1px solid #BDD2F5;
+      border: 1px solid var(--accent-cobalt-border);
       background-color: var(--accent-cobalt-soft);
       color: var(--chrome-navy);
       padding: 3px 8px;
@@ -1394,7 +1510,7 @@
       font-weight: 700;
       color: var(--chrome-navy);
       padding: 4px 8px;
-      background-color: #DCE6F3;
+      background-color: var(--group-title-bg);
       border-radius: var(--radius-sm);
       display: flex;
       justify-content: space-between;
@@ -1628,7 +1744,7 @@
     .flash-progress-track {
       flex: 1;
       height: 6px;
-      background-color: #DCE5F1;
+      background-color: var(--track-bg);
       border-radius: 3px;
       overflow: hidden;
     }
@@ -1808,7 +1924,7 @@
       background-color: var(--bg-focus);
     }
     .search-hit mark {
-      background-color: #FEF08A;
+      background-color: var(--mark-bg);
       color: var(--ink-primary);
       padding: 0 2px;
       border-radius: 2px;
@@ -1840,7 +1956,7 @@
     }
     .drawer-head {
       padding: 14px 16px;
-      background-color: var(--chrome-navy);
+      background-color: var(--header-bg);
       color: #FFFFFF;
       display: flex;
       align-items: center;
@@ -1857,32 +1973,40 @@
       border: 0;
       border-radius: var(--radius-lg);
       padding: 0;
-      width: min(560px, calc(100vw - 24px));
+      width: min(640px, calc(100vw - 24px));
+      max-height: calc(100vh - 32px);
+      overflow: hidden;
       background-color: var(--bg-surface);
       color: var(--ink-primary);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+    }
+    dialog.sync-dialog[open] {
+      display: flex;
+      flex-direction: column;
     }
     dialog.sync-dialog::backdrop {
-      background-color: rgba(16, 36, 61, 0.5);
+      background-color: rgba(10, 22, 38, 0.56);
     }
     .dialog-head {
-      padding: 16px 20px;
-      background-color: var(--chrome-navy);
+      padding: 14px 20px;
+      background-color: var(--header-bg);
       color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-shrink: 0;
     }
     .dialog-head h2 {
       margin: 0;
       font-size: 16px;
     }
     .dialog-body {
-      padding: 18px 20px;
+      padding: 16px 20px 20px;
       display: flex;
       flex-direction: column;
       gap: 14px;
       font-size: 13.5px;
+      overflow-y: auto;
     }
     .sync-textarea {
       width: 100%;
@@ -1952,14 +2076,14 @@
       bottom: calc(20px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
-      background-color: var(--chrome-navy);
+      background-color: var(--header-bg);
       color: #FFFFFF;
       padding: 9px 16px;
       border-radius: var(--radius-md);
       font-size: 13px;
       font-weight: 500;
-      z-index: 90;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      z-index: 95;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.26);
     }
     .toast[hidden] {
       display: none;
@@ -1986,7 +2110,7 @@
         width: 100%;
         justify-content: stretch;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(4, minmax(0, 1fr));
       }
       .mode-tab {
         justify-content: center;
@@ -2092,12 +2216,12 @@
         order: 3;
         width: 100%;
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .mode-tab {
         justify-content: center;
-        padding: 6px 4px;
-        font-size: 12px;
+        padding: 6px 6px;
+        font-size: 12.5px;
         min-height: 44px;
       }
       .search-wrap {
@@ -2267,7 +2391,7 @@
         gap: 5px;
         min-height: 44px;
         padding: 6px 12px;
-        border: 1px solid #BDD2F5;
+        border: 1px solid var(--accent-cobalt-border);
         background-color: var(--accent-cobalt-soft);
         color: var(--chrome-navy);
         border-radius: var(--radius-sm);
@@ -2311,6 +2435,975 @@
       }
     }
 
+    /* =========================================================================
+       NEW FEATURE STYLES: THEMES, COCKPIT, NODE QUIZ, QUIZ CENTER & GITHUB SYNC
+       ========================================================================= */
+    .tab-badge {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: var(--pivot-crimson);
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+    .tab-badge[hidden] { display: none; }
+    .tab-round-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 3px;
+      background-color: rgba(255, 255, 255, 0.14);
+      color: #FFFFFF;
+    }
+
+    .gh-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #94A3B8;
+      flex-shrink: 0;
+    }
+    .gh-dot.ok { background-color: #22C55E; }
+    .gh-dot.dirty { background-color: #F59E0B; }
+    .gh-dot.syncing { background-color: #60A5FA; animation: pulseSync 1s infinite alternate; }
+    .gh-dot.error { background-color: #EF4444; }
+    @keyframes pulseSync { from { opacity: 0.45; } to { opacity: 1; } }
+
+    /* Study Cockpit & 10-Stage Exam Frequency Strip */
+    .cockpit-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .cockpit-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .cockpit-metric {
+      padding: 10px 12px;
+      border-right: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cockpit-metric:last-child { border-right: 0; }
+    .cockpit-metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .cockpit-metric-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .cockpit-link-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-rail);
+      color: var(--ink-primary);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cockpit-link-btn:hover {
+      border-color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+      color: var(--accent-cobalt);
+    }
+    .cockpit-link-btn.crimson {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+
+    .freq-strip-wrap {
+      padding: 10px 12px 12px;
+      background-color: var(--bg-rail);
+    }
+    .freq-strip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      flex-wrap: wrap;
+    }
+    .freq-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr)) 10px repeat(5, minmax(0, 1fr));
+      gap: 6px;
+      align-items: end;
+    }
+    .freq-pivot-sep {
+      width: 2px;
+      height: 52px;
+      background-color: var(--pivot-crimson);
+      margin: 0 auto;
+      border-radius: 2px;
+      position: relative;
+    }
+    .freq-col-btn {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-sm);
+      padding: 6px 5px 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 4px;
+      text-align: center;
+      min-width: 0;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .freq-col-btn:hover {
+      border-color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .freq-bar-box {
+      height: 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .freq-bar-col {
+      width: 100%;
+      max-width: 24px;
+      background-color: var(--track-bg);
+      border-radius: 2px 2px 0 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column-reverse;
+    }
+    .freq-seg-ok { background-color: var(--state-mastered); }
+    .freq-seg-err { background-color: var(--pivot-crimson); }
+    .freq-seg-todo { background-color: color-mix(in srgb, var(--stage-col, var(--accent-cobalt)) 42%, var(--track-bg)); }
+    .freq-col-num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .freq-col-name {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Timeline Node & Meeting Quiz Triggers */
+    .freq-badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      background-color: var(--state-vague-bg);
+      border: 1px solid var(--state-vague-border);
+      color: var(--state-vague);
+      white-space: nowrap;
+    }
+    .node-quiz-btn {
+      border: 1px solid var(--accent-cobalt-border);
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .node-quiz-btn:hover {
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .node-quiz-btn.fallback {
+      background-color: var(--bg-rail);
+      border-color: var(--border-hairline);
+      color: var(--ink-secondary);
+      font-weight: 500;
+    }
+    .node-quiz-btn.fallback:hover {
+      background-color: var(--bg-hover);
+      border-color: var(--border-strong);
+      color: var(--ink-primary);
+    }
+    .node-quiz-btn.all-ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .node-quiz-btn.has-wrong {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+    .node-quiz-btn.partial {
+      background-color: var(--state-vague-bg);
+      border-color: var(--state-vague-border);
+      color: var(--state-vague);
+    }
+
+    .mtg-quiz-bar {
+      margin-top: 8px;
+      padding-top: 7px;
+      border-top: 1px dashed var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .mtg-q-chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .mtg-q-chip {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-rail);
+      color: var(--ink-secondary);
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .mtg-q-chip:hover {
+      border-color: var(--accent-cobalt);
+      color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .mtg-q-chip.ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .mtg-q-chip.err {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+
+    /* Node Quiz Slide-over Drawer */
+    .quiz-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(10, 22, 38, 0.45);
+      z-index: 75;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .quiz-drawer-backdrop[hidden] { display: none; }
+    .quiz-drawer-sheet {
+      width: min(590px, 95vw);
+      height: 100%;
+      background-color: var(--bg-app);
+      border-left: 1px solid var(--border-strong);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.22);
+      display: flex;
+      flex-direction: column;
+    }
+    .quiz-drawer-head {
+      padding: 12px 16px;
+      background-color: var(--header-bg);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .quiz-drawer-title {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .quiz-drawer-title strong {
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .quiz-drawer-title span {
+      font-size: 11.5px;
+      color: var(--header-text);
+    }
+    .quiz-drawer-subbar {
+      padding: 8px 16px;
+      background-color: var(--bg-marginalia);
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .quiz-drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px calc(28px + env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .drawer-recite-details {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+    .drawer-recite-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--chrome-navy);
+      user-select: none;
+    }
+    .drawer-recite-content {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+    .fallback-banner {
+      padding: 8px 12px;
+      background-color: var(--state-vague-bg);
+      border: 1px solid var(--state-vague-border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Shared Quiz Question Card & Options */
+    .q-dots-bar {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .q-dot-btn {
+      min-width: 28px;
+      height: 26px;
+      padding: 0 6px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .q-dot-btn.active {
+      border-color: var(--accent-cobalt);
+      outline: 2px solid var(--accent-cobalt);
+      outline-offset: -1px;
+      color: var(--accent-cobalt);
+      font-weight: 700;
+    }
+    .q-dot-btn.ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .q-dot-btn.err {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+
+    .q-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .q-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 3px;
+      background-color: var(--bg-rail);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+    }
+    .q-pill.year {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--chrome-navy);
+      background-color: var(--accent-cobalt-soft);
+      border-color: var(--accent-cobalt-border);
+    }
+    .q-pill.single {
+      color: var(--stage-soc);
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+    }
+    .q-pill.multi {
+      color: var(--stage-exp);
+      background-color: var(--bg-focus);
+      border-color: var(--accent-cobalt-border);
+    }
+    .attempt-trail {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .trail-chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--border-hairline);
+    }
+    .trail-chip.ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .trail-chip.err {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+
+    .q-stem {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.65;
+      color: var(--ink-primary);
+      white-space: pre-line;
+    }
+    .q-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .q-opt-btn {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-app);
+      color: var(--ink-primary);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 10px;
+      align-items: start;
+      transition: border-color 0.12s ease, background-color 0.12s ease;
+    }
+    .q-opt-btn:hover:not(:disabled) {
+      border-color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .q-opt-btn.selected {
+      border: 2px solid var(--accent-cobalt);
+      padding: 9px 11px;
+      background-color: var(--bg-focus);
+    }
+    .q-opt-btn.is-correct {
+      border: 2px solid var(--state-mastered);
+      padding: 9px 11px;
+      background-color: var(--state-mastered-bg);
+    }
+    .q-opt-btn.is-wrong {
+      border: 2px solid var(--pivot-crimson);
+      padding: 9px 11px;
+      background-color: var(--pivot-crimson-soft);
+    }
+    .q-opt-btn.is-missed {
+      border: 2px dashed var(--state-vague);
+      padding: 9px 11px;
+      background-color: var(--state-vague-bg);
+    }
+    .q-opt-key {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-opt-btn.multi-opt .q-opt-key {
+      border-radius: 4px;
+    }
+    .q-opt-btn.selected .q-opt-key {
+      background-color: var(--accent-cobalt);
+      border-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .q-opt-btn.is-correct .q-opt-key {
+      background-color: var(--state-mastered);
+      border-color: var(--state-mastered);
+      color: #FFFFFF;
+    }
+    .q-opt-btn.is-wrong .q-opt-key {
+      background-color: var(--pivot-crimson);
+      border-color: var(--pivot-crimson);
+      color: #FFFFFF;
+    }
+    .q-opt-state {
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .q-action-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-analysis-box {
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-marginalia);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .q-result-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+      flex-wrap: wrap;
+    }
+    .q-result-banner.ok { color: var(--state-mastered); font-weight: 700; }
+    .q-result-banner.err { color: var(--pivot-crimson); font-weight: 700; }
+    .q-analysis-text {
+      white-space: pre-line;
+      color: var(--ink-primary);
+    }
+    .q-node-links {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .q-note-box {
+      width: 100%;
+      min-height: 62px;
+      padding: 8px 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 13px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    /* View 4: Quiz & Mistake Center */
+    .quiz-wrap {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 24px 72px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .quiz-top-strip {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .quiz-subtabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 3px;
+      background-color: var(--bg-rail);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+    }
+    .quiz-subtab {
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 6px 14px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .quiz-subtab.active {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .quiz-round-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .quiz-toolbar {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .quiz-preset-pills,
+    .quiz-filter-selects {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .quiz-arena {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 296px;
+      gap: 16px;
+      align-items: start;
+    }
+    .q-sheet {
+      position: sticky;
+      top: calc(var(--header-h) + 14px);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .q-sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    .q-sheet-cell {
+      position: relative;
+      height: 32px;
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-app);
+      color: var(--ink-secondary);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .q-sheet-cell.current {
+      border: 2px solid var(--accent-cobalt);
+      color: var(--accent-cobalt);
+      font-weight: 700;
+    }
+    .q-sheet-cell.ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .q-sheet-cell.err {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+    .q-sheet-cell.has-hist-err::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--state-vague);
+    }
+
+    /* Stats & Mistake Review View */
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .kpi-box {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .kpi-box-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+    .kpi-box-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .kpi-box-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .round-compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .round-card {
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .round-card.active {
+      border-color: var(--accent-cobalt);
+      background-color: var(--bg-focus);
+    }
+    .diag-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .diag-bar-row {
+      display: grid;
+      grid-template-columns: 150px 1fr 84px;
+      gap: 10px;
+      align-items: center;
+      font-size: 12.5px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .diag-bar-row:last-child { border-bottom: 0; }
+    .diag-track {
+      height: 8px;
+      background-color: var(--track-bg);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .diag-fill {
+      height: 100%;
+      background-color: var(--pivot-crimson);
+    }
+    .mistake-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mistake-item {
+      background-color: var(--bg-app);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .mistake-item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sync Dialog Tabs & GitHub Form */
+    .dialog-tabs {
+      display: flex;
+      gap: 4px;
+      background-color: var(--bg-rail);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 3px;
+    }
+    .dialog-tab {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      color: var(--ink-secondary);
+      padding: 7px 10px;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .dialog-tab.active {
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .gh-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+    .field-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .ui-input {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-size: 13px;
+    }
+    .gh-status-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-rail);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .gh-status-banner.ok {
+      background-color: var(--state-mastered-bg);
+      border-color: var(--state-mastered-border);
+      color: var(--state-mastered);
+    }
+    .gh-status-banner.warn {
+      background-color: var(--state-vague-bg);
+      border-color: var(--state-vague-border);
+      color: var(--state-vague);
+    }
+    .gh-status-banner.err {
+      background-color: var(--pivot-crimson-soft);
+      border-color: var(--pivot-crimson-border);
+      color: var(--pivot-crimson);
+    }
+
+    @media (max-width: 1179px) {
+      .cockpit-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .cockpit-metric:nth-child(2n) { border-right: 0; }
+      .cockpit-metric:nth-child(-n+2) { border-bottom: 1px solid var(--border-hairline); }
+      .quiz-arena {
+        grid-template-columns: 1fr;
+      }
+      .q-sheet { position: static; }
+      .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .diag-grid { grid-template-columns: 1fr; }
+      .node-quiz-btn,
+      .mtg-q-chip,
+      .q-dot-btn,
+      .q-opt-btn,
+      .quiz-subtab,
+      .dialog-tab,
+      .cockpit-link-btn {
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .cockpit-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .freq-strip {
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+      }
+      .freq-pivot-sep { display: none; }
+      .quiz-wrap { padding: 12px 12px 84px; }
+      .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .gh-form-grid { grid-template-columns: 1fr; }
+      .diag-bar-row { grid-template-columns: 115px 1fr 72px; }
+      .quiz-drawer-sheet {
+        width: 100vw;
+      }
+      .ui-input, .q-note-box {
+        font-size: 16px;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
@@ -2341,6 +3434,12 @@
           <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-2"/></svg>
           <span>抽认卡突击</span>
         </button>
+        <button type="button" class="mode-tab" role="tab" id="tab-quiz" aria-selected="false" data-view="quiz">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>真题与错题</span>
+          <span class="tab-round-tag" id="hdr-round-tag">一刷</span>
+          <span class="tab-badge" id="hdr-wrong-badge" hidden>0</span>
+        </button>
       </nav>
 
       <div class="header-actions">
@@ -2349,13 +3448,17 @@
         </button>
         <div class="search-wrap" id="search-wrap">
           <svg class="ico ico-search" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input type="search" id="global-search" class="search-input" placeholder="搜年份/会议/考点 (/)" aria-label="全局搜索史纲考点" />
+          <input type="search" id="global-search" class="search-input" placeholder="搜年份/会议/真题 (/)" aria-label="全局搜索史纲考点与真题" />
           <button type="button" id="search-clear" class="search-clear" aria-label="清空搜索">
             <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
           </button>
         </div>
-        <button type="button" class="hdr-btn" id="btn-open-sync" title="查看进度、生成同步码与导出备份">
-          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <button type="button" class="hdr-btn" id="btn-cycle-theme" title="切换视觉主题（清爽校勘 / 护眼宣纸 / 深夜刷题）" aria-label="切换视觉主题">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="M4.93 4.93l1.41 1.41"/><path d="M17.66 17.66l1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="M6.34 17.66l-1.41 1.41"/><path d="M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="hdr-btn-label" id="theme-label">清爽</span>
+        </button>
+        <button type="button" class="hdr-btn" id="btn-open-sync" title="进度、导入导出与 GitHub 私密仓库同步">
+          <span class="gh-dot" id="gh-sync-dot" aria-hidden="true"></span>
           <span class="hdr-btn-label">同步/备份</span>
           <span class="hdr-progress-pill" id="hdr-progress-pill">0%</span>
         </button>
@@ -2369,7 +3472,7 @@
       <div class="epoch-ruler" id="epoch-ruler">
         <div class="ruler-track" aria-label="1840至2022年代坐标标尺">
           <div class="ruler-half">
-            <span class="ruler-half-label pre">◀ 1840—1949 民族独立</span>
+            <span class="ruler-half-label pre" title="1840—1949 民族独立">◀ 1840—1949</span>
             <div class="ruler-ticks" id="ruler-ticks-pre"></div>
           </div>
           <button type="button" class="ruler-pivot-btn" id="btn-jump-1949" title="定位于1949新中国成立中心枢轴 (快捷键 0)">
@@ -2377,7 +3480,7 @@
           </button>
           <div class="ruler-half">
             <div class="ruler-ticks" id="ruler-ticks-post"></div>
-            <span class="ruler-half-label post">1949—2022 国家富强 ▶</span>
+            <span class="ruler-half-label post" title="1949—2022 国家富强">1949—2022 ▶</span>
           </div>
         </div>
         <div class="deduce-controls" aria-label="以1949为中心推演方向">
@@ -2458,7 +3561,30 @@
     <section class="view-panel" id="view-flashcard" role="tabpanel" aria-labelledby="tab-flashcard">
       <div class="flash-wrap" id="flash-wrap"></div>
     </section>
+
+    <!-- VIEW 4: EXAM QUIZ & MISTAKE NOTEBOOK -->
+    <section class="view-panel" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz">
+      <div class="quiz-wrap" id="quiz-wrap"></div>
+    </section>
   </main>
+
+  <!-- Node / Meeting Exam Quiz Drawer -->
+  <div class="quiz-drawer-backdrop" id="node-quiz-drawer" hidden>
+    <div class="quiz-drawer-sheet" role="dialog" aria-modal="true" aria-label="节点真题实战测验">
+      <div class="quiz-drawer-head">
+        <div class="quiz-drawer-title">
+          <strong id="nqd-title">节点真题测试</strong>
+          <span id="nqd-subtitle"></span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <button type="button" class="hdr-btn" id="btn-nqd-open-center" title="在真题中心继续刷本组题目">全屏刷题</button>
+          <button type="button" class="hdr-btn" id="btn-close-node-quiz">关闭 (Esc)</button>
+        </div>
+      </div>
+      <div class="quiz-drawer-subbar" id="nqd-subbar"></div>
+      <div class="quiz-drawer-body" id="nqd-body"></div>
+    </div>
+  </div>
 
   <!-- Mobile All-Meetings Drawer -->
   <div class="drawer-backdrop" id="mtg-drawer-backdrop" hidden>
@@ -2482,6 +3608,7 @@
 
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
+  <script src="./questions-data.js"></script>
   <script>
   (() => {
     "use strict";
@@ -2982,19 +4109,78 @@
     const meetingMap = new Map(DATA.meetings.map((m) => [m.id, m]));
     const stageMap = new Map(DATA.stages.map((s) => [s.id, s]));
     const eventMetaMap = new Map();
+    const explorationMap = new Map();
     DATA.stages.forEach((st) => {
-      if (st.kind === "events") {
+      if (st.kind === "exploration") {
+        st.explorations.forEach((x) => explorationMap.set(x.id, { stage: st, item: x }));
+        if (st.failureReason) explorationMap.set(st.failureReason.id, { stage: st, item: st.failureReason });
+      } else if (st.kind === "events") {
         st.events.forEach((ev) => eventMetaMap.set(ev.id, { stage: st, event: ev }));
       }
     });
 
+    // Exam Question Bank Indexes (from ./questions-data.js)
+    const QUESTIONS = Array.isArray(window.EXAM_QUESTIONS) ? window.EXAM_QUESTIONS : [];
+    const questionMap = new Map(QUESTIONS.map((q) => [q.id, q]));
+    const directByEvent = new Map();
+    const directByMeeting = new Map();
+    const byStage = new Map();
+    const stageIndexOrder = new Map(DATA.stages.map((s, idx) => [s.id, idx]));
+
+    QUESTIONS.forEach((q) => {
+      (q.stageIds || []).forEach((sid) => {
+        if (!byStage.has(sid)) byStage.set(sid, []);
+        byStage.get(sid).push(q);
+      });
+      (q.eventIds || []).forEach((eid) => {
+        if (!directByEvent.has(eid)) directByEvent.set(eid, []);
+        directByEvent.get(eid).push(q);
+      });
+      (q.meetingIds || []).forEach((mid) => {
+        if (!directByMeeting.has(mid)) directByMeeting.set(mid, []);
+        directByMeeting.get(mid).push(q);
+      });
+    });
+
+    function getNodeDisplayInfo(kind, id) {
+      if (kind === "meeting") {
+        const m = meetingMap.get(id);
+        return m ? { title: `${m.year} · ${m.name}`, stageId: m.stageId, eventId: m.eventId, reciteHtml: `<div><strong>提出/决定：</strong>${esc(m.decision)}</div><div style="margin-top:4px;"><strong>定位/意义：</strong>${esc(m.significance)}</div>` } : null;
+      }
+      if (kind === "stage") {
+        const st = stageMap.get(id);
+        return st ? { title: `${st.name}（${st.span}）`, stageId: st.id, eventId: null, reciteHtml: `本阶段共包含 ${st.kind === "exploration" ? st.explorations.length + 1 : st.events.length} 个核心考点，对应历年考研真题 ${(byStage.get(st.id) || []).length} 道。` } : null;
+      }
+      if (eventMetaMap.has(id)) {
+        const meta = eventMetaMap.get(id);
+        const mtgHtml = (meta.event.meetings || []).map((mid) => {
+          const m = meetingMap.get(mid);
+          return m ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border-hairline);"><strong>${esc(m.name)}：</strong>${esc(m.decision)} ${esc(m.significance)}</div>` : "";
+        }).join("");
+        return { title: `${meta.event.year} · ${meta.event.text}`, stageId: meta.stage.id, eventId: meta.event.id, reciteHtml: `<div><strong>时间轴节点：</strong>${meta.event.year} 年（${formatYearOffset(meta.event.year)}）— ${esc(meta.event.text)}</div>${mtgHtml}` };
+      }
+      if (explorationMap.has(id)) {
+        const meta = explorationMap.get(id);
+        return { title: `${meta.stage.name} · 早期探索`, stageId: meta.stage.id, eventId: id, reciteHtml: `<div>${esc(meta.item.text)}</div>` };
+      }
+      return null;
+    }
+
     // =========================================================================
-    // 2. PERSISTENT STATE
+    // 2. PERSISTENT STATE & MULTI-ROUND QUIZ STATS ENGINE
     // =========================================================================
     const STORAGE_KEY = "shigang_timeline_study_v1";
+    const GH_CFG_KEY = "shigang_github_sync_cfg_v1";
+    const PRE_SYNC_BACKUP_KEY = "shigang_timeline_backup_before_sync_v1";
+    const THEMES = [
+      { id: "academic", label: "清爽", name: "清爽校勘" },
+      { id: "warm", label: "宣纸", name: "护眼宣纸" },
+      { id: "dark", label: "深夜", name: "深夜刷题" }
+    ];
 
     const defaultState = () => ({
       view: "timeline",
+      theme: "academic",
       eraMode: "all", // all | pre-reverse | pre-forward | post
       showOffset: true,
       activeStageId: "stage-0",
@@ -3004,6 +4190,7 @@
       mtgScope: "all", // all | stage
       masteryFilter: "all", // all | weak | mastered
       overviewOpen: false,
+      updatedAt: 0,
       cloze: {
         years: false,
         events: false,
@@ -3012,10 +4199,26 @@
         logic: false
       },
       mastery: {}, // itemId -> "unseen" | "vague" | "mastered"
+      masteryUpdatedAt: {}, // itemId -> timestamp
       flash: {
         scope: "all", // all | pre | post | weak | stage-0..stage-9
         type: "year-to-event", // year-to-event | event-to-year | meeting | logic | mixed
         order: "pivot-reverse-pre" // chrono | pivot-reverse-pre | pivot-forward-post | shuffle
+      },
+      quiz: {
+        currentRound: 1,
+        autoResolveOnCorrect: false,
+        records: {} // qid -> { attempts: [{ round, selected, correct, at }], mistakeResolved, starred, note, updatedAt }
+      },
+      quizFilter: {
+        subtab: "practice", // practice | stats
+        preset: "all", // all | todo | active-wrong | stubborn | ever-wrong | starred
+        subject: "all", // all | 史纲 | cross
+        stage: "all", // all | pre | post | stage-0..stage-9 | meeting
+        year: "all",
+        qtype: "all", // all | single | multi
+        order: "timeline", // timeline | year-desc | wrong-desc | shuffle
+        mistakeFilter: "active" // active | stubborn | resolved | all | noted
       }
     });
 
@@ -3030,18 +4233,63 @@
     let flashRevealed = false;
     let flashStats = { good: 0, vague: 0, again: 0 };
 
+    // Quiz session state (ephemeral UI state)
+    const draftSelections = new Map(); // qid -> Set("A","B",...)
+    const revealedQuestions = new Set(); // qid submitted in current interaction view
+    let quizDeckIds = [];
+    let quizIdx = 0;
+    let nodeQuizCtx = null; // { kind, id, title, stageId, masteryId, ids, isFallback, idx }
+    let syncDialogTab = "github"; // github | backup | rounds
+    let ghRuntime = { status: "idle", message: "", isPrivate: null, lastSyncedAt: 0 };
+    let ghAutoSyncTimer = null;
+
+    function normalizeQuizRecords(rawRecords) {
+      const out = {};
+      if (!rawRecords || typeof rawRecords !== "object") return out;
+      Object.entries(rawRecords).forEach(([qid, rec]) => {
+        if (!rec || typeof rec !== "object") return;
+        const attempts = Array.isArray(rec.attempts)
+          ? rec.attempts
+              .filter((a) => a && Number(a.round) >= 1 && Array.isArray(a.selected))
+              .map((a) => ({
+                round: Math.max(1, Math.floor(Number(a.round))),
+                selected: Array.from(new Set(a.selected.map((c) => String(c).toUpperCase()).filter((c) => "ABCD".includes(c)))).sort(),
+                correct: Boolean(a.correct),
+                at: Number(a.at) || 0
+              }))
+              .sort((x, y) => x.at - y.at)
+          : [];
+        out[qid] = {
+          attempts,
+          mistakeResolved: Boolean(rec.mistakeResolved),
+          starred: Boolean(rec.starred),
+          note: typeof rec.note === "string" ? rec.note : "",
+          updatedAt: Number(rec.updatedAt) || 0
+        };
+      });
+      return out;
+    }
+
     function loadState() {
       const base = defaultState();
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return base;
         const parsed = JSON.parse(raw);
+        const parsedQuiz = parsed.quiz || {};
         return {
           ...base,
           ...parsed,
           cloze: { ...base.cloze, ...(parsed.cloze || {}) },
           mastery: { ...(parsed.mastery || {}) },
-          flash: { ...base.flash, ...(parsed.flash || {}) }
+          masteryUpdatedAt: { ...(parsed.masteryUpdatedAt || {}) },
+          flash: { ...base.flash, ...(parsed.flash || {}) },
+          quiz: {
+            currentRound: Math.max(1, Math.floor(Number(parsedQuiz.currentRound) || 1)),
+            autoResolveOnCorrect: Boolean(parsedQuiz.autoResolveOnCorrect),
+            records: normalizeQuizRecords(parsedQuiz.records)
+          },
+          quizFilter: { ...base.quizFilter, ...(parsed.quizFilter || {}) }
         };
       } catch (e) {
         return base;
@@ -3056,6 +4304,25 @@
       }
     }
 
+    function markDataMutated(triggerCloudAutoSync = true) {
+      state.updatedAt = Date.now();
+      saveState();
+      if (triggerCloudAutoSync) scheduleGitHubAutoSync();
+    }
+
+    function applyTheme(themeId) {
+      const valid = THEMES.some((t) => t.id === themeId) ? themeId : "academic";
+      state.theme = valid;
+      document.documentElement.setAttribute("data-theme", valid);
+      const tMeta = THEMES.find((t) => t.id === valid);
+      const lbl = document.getElementById("theme-label");
+      if (lbl && tMeta) lbl.textContent = tMeta.label;
+      const metaTheme = document.querySelector('meta[name="theme-color"]');
+      if (metaTheme) {
+        metaTheme.setAttribute("content", valid === "dark" ? "#0A1320" : valid === "warm" ? "#1F3344" : "#173253");
+      }
+    }
+
     function getMastery(id) {
       return state.mastery[id] || "unseen";
     }
@@ -3066,7 +4333,230 @@
       } else {
         state.mastery[id] = level;
       }
-      saveState();
+      state.masteryUpdatedAt[id] = Date.now();
+      markDataMutated(true);
+    }
+
+    function roundLabel(r) {
+      const cn = ["", "一", "二", "三", "四", "五", "六", "七", "八", "九", "十"];
+      return r <= 10 ? `${cn[r]}刷` : `第${r}刷`;
+    }
+
+    function getQuestionStats(qid, round = state.quiz.currentRound) {
+      const rec = state.quiz.records[qid];
+      const attempts = rec ? rec.attempts : [];
+      const inRound = attempts.filter((a) => a.round === round);
+      const latestInRound = inRound.length ? inRound[inRound.length - 1] : null;
+      const latestOverall = attempts.length ? attempts[attempts.length - 1] : null;
+      const wrongCount = attempts.filter((a) => !a.correct).length;
+      const everWrong = wrongCount > 0;
+      const mistakeResolved = Boolean(rec && rec.mistakeResolved);
+      const isActiveWrong = everWrong && !mistakeResolved;
+      const isStubbornWrong = wrongCount >= 2;
+      // Round-by-round latest status
+      const roundMap = new Map();
+      attempts.forEach((a) => roundMap.set(a.round, a));
+      const roundHistory = Array.from(roundMap.entries())
+        .sort((a, b) => a[0] - b[0])
+        .map(([r, a]) => ({ round: r, selected: a.selected, correct: a.correct, at: a.at }));
+
+      return {
+        attempts,
+        latestInRound,
+        latestOverall,
+        wrongCount,
+        everWrong,
+        mistakeResolved,
+        isActiveWrong,
+        isStubbornWrong,
+        roundHistory,
+        starred: Boolean(rec && rec.starred),
+        note: rec ? rec.note : ""
+      };
+    }
+
+    function ensureRecord(qid) {
+      if (!state.quiz.records[qid]) {
+        state.quiz.records[qid] = {
+          attempts: [],
+          mistakeResolved: false,
+          starred: false,
+          note: "",
+          updatedAt: 0
+        };
+      }
+      return state.quiz.records[qid];
+    }
+
+    function recordAttempt(qid, selectedArr, round = state.quiz.currentRound) {
+      const q = questionMap.get(qid);
+      if (!q) return false;
+      const normalized = Array.from(new Set(selectedArr.map((c) => String(c).toUpperCase()).filter((c) => "ABCD".includes(c)))).sort();
+      if (!normalized.length) return false;
+      const correct = normalized.join("") === q.answer;
+      const rec = ensureRecord(qid);
+      const hadWrongBefore = rec.attempts.some((a) => !a.correct);
+      const now = Date.now();
+      rec.attempts.push({ round, selected: normalized, correct, at: now });
+      rec.updatedAt = now;
+
+      if (!correct) {
+        rec.mistakeResolved = false;
+      } else if (hadWrongBefore && state.quiz.autoResolveOnCorrect) {
+        rec.mistakeResolved = true;
+        showToast("本次答对历史错题，已自动斩杀移出活跃错题本");
+      }
+
+      revealedQuestions.add(qid);
+      draftSelections.set(qid, new Set(normalized));
+      markDataMutated(true);
+      return correct;
+    }
+
+    function toggleMistakeResolved(qid, resolvedVal) {
+      const rec = ensureRecord(qid);
+      rec.mistakeResolved = resolvedVal !== undefined ? Boolean(resolvedVal) : !rec.mistakeResolved;
+      rec.updatedAt = Date.now();
+      markDataMutated(true);
+    }
+
+    function toggleStarQuestion(qid) {
+      const rec = ensureRecord(qid);
+      rec.starred = !rec.starred;
+      rec.updatedAt = Date.now();
+      markDataMutated(true);
+    }
+
+    function setQuestionNote(qid, text) {
+      const rec = ensureRecord(qid);
+      rec.note = String(text || "");
+      rec.updatedAt = Date.now();
+      markDataMutated(true);
+    }
+
+    function getMaxRoundNumber() {
+      let maxR = state.quiz.currentRound || 1;
+      Object.values(state.quiz.records).forEach((rec) => {
+        (rec.attempts || []).forEach((a) => {
+          if (a.round > maxR) maxR = a.round;
+        });
+      });
+      return maxR;
+    }
+
+    function computeRoundSummary(round) {
+      let done = 0;
+      let correct = 0;
+      let singleDone = 0;
+      let singleCorrect = 0;
+      let multiDone = 0;
+      let multiCorrect = 0;
+      QUESTIONS.forEach((q) => {
+        const st = getQuestionStats(q.id, round);
+        if (st.latestInRound) {
+          done++;
+          if (st.latestInRound.correct) correct++;
+          if (q.type === "single") {
+            singleDone++;
+            if (st.latestInRound.correct) singleCorrect++;
+          } else {
+            multiDone++;
+            if (st.latestInRound.correct) multiCorrect++;
+          }
+        }
+      });
+      const wrong = done - correct;
+      const accuracy = done ? Math.round((correct / done) * 100) : 0;
+      return {
+        round,
+        total: QUESTIONS.length,
+        done,
+        correct,
+        wrong,
+        accuracy,
+        singleDone,
+        singleCorrect,
+        multiDone,
+        multiCorrect
+      };
+    }
+
+    function computeAllRoundsComparison() {
+      const maxR = getMaxRoundNumber();
+      const list = [];
+      for (let r = 1; r <= maxR; r++) {
+        const sum = computeRoundSummary(r);
+        const prev = list.length ? list[list.length - 1] : null;
+        const deltaAcc = prev && prev.done > 0 && sum.done > 0 ? sum.accuracy - prev.accuracy : null;
+        list.push({ ...sum, deltaAcc });
+      }
+      return list;
+    }
+
+    function getQuestionsForNode(kind, id) {
+      if (kind === "meeting") {
+        const direct = directByMeeting.get(id) || [];
+        if (direct.length) return { ids: direct.map((q) => q.id), isFallback: false, directCount: direct.length };
+        const m = meetingMap.get(id);
+        const stList = m ? (byStage.get(m.stageId) || []) : [];
+        return { ids: stList.map((q) => q.id), isFallback: true, directCount: 0 };
+      }
+      if (kind === "stage") {
+        const list = byStage.get(id) || [];
+        return { ids: list.map((q) => q.id), isFallback: false, directCount: list.length };
+      }
+      const direct = directByEvent.get(id) || [];
+      if (direct.length) return { ids: direct.map((q) => q.id), isFallback: false, directCount: direct.length };
+      const meta = eventMetaMap.get(id) || explorationMap.get(id);
+      const stList = meta ? (byStage.get(meta.stage.id) || []) : [];
+      return { ids: stList.map((q) => q.id), isFallback: true, directCount: 0 };
+    }
+
+    function summarizeQuestionSet(qids, round = state.quiz.currentRound) {
+      let done = 0;
+      let ok = 0;
+      let err = 0;
+      let activeWrong = 0;
+      qids.forEach((qid) => {
+        const st = getQuestionStats(qid, round);
+        if (st.isActiveWrong) activeWrong++;
+        if (st.latestInRound) {
+          done++;
+          if (st.latestInRound.correct) ok++;
+          else err++;
+        }
+      });
+      return { total: qids.length, done, ok, err, activeWrong };
+    }
+
+    function renderNodeQuizBtn(kind, id) {
+      const info = getQuestionsForNode(kind, id);
+      if (!info.ids.length) return "";
+      const sum = summarizeQuestionSet(info.ids);
+      let cls = "node-quiz-btn";
+      let statusLabel = "";
+      if (info.isFallback) {
+        cls += " fallback";
+        statusLabel = `阶段真题 ${sum.total}道`;
+      } else {
+        if (sum.err > 0) {
+          cls += " has-wrong";
+          statusLabel = `真题 ${sum.total}道 · 错${sum.err}`;
+        } else if (sum.done === sum.total && sum.total > 0) {
+          cls += " all-ok";
+          statusLabel = `真题 ${sum.total}道 ✓`;
+        } else if (sum.done > 0) {
+          cls += " partial";
+          statusLabel = `真题 ${sum.ok}/${sum.total}`;
+        } else {
+          statusLabel = `真题 ${sum.total}道`;
+        }
+      }
+      const freqBadge = !info.isFallback && info.total !== undefined ? "" : "";
+      const hotTag = !info.isFallback && info.ids.length >= 3
+        ? `<span class="freq-badge">高频·${info.ids.length}题</span>`
+        : "";
+      return `${hotTag}<button type="button" class="${cls}" data-open-node-quiz="${esc(kind)}" data-node-id="${esc(id)}">${esc(statusLabel)}</button>`;
     }
 
     function allTrackableIds() {
@@ -3169,7 +4659,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         el.hidden = true;
-      }, 2400);
+      }, 2600);
     }
 
     // =========================================================================
@@ -3197,6 +4687,25 @@
       const mastered = TRACKABLE_IDS.filter((id) => getMastery(id) === "mastered").length;
       const pct = total ? Math.round((mastered / total) * 100) : 0;
       document.getElementById("hdr-progress-pill").textContent = `${mastered}/${total} · ${pct}%`;
+
+      const roundTag = document.getElementById("hdr-round-tag");
+      if (roundTag) roundTag.textContent = roundLabel(state.quiz.currentRound);
+
+      const activeWrongCnt = QUESTIONS.filter((q) => getQuestionStats(q.id).isActiveWrong).length;
+      const badge = document.getElementById("hdr-wrong-badge");
+      if (badge) {
+        badge.textContent = String(activeWrongCnt);
+        badge.hidden = activeWrongCnt === 0;
+      }
+
+      const ghDot = document.getElementById("gh-sync-dot");
+      if (ghDot) {
+        const cfg = loadGitHubConfig();
+        const dotCls = ghRuntime.status !== "idle"
+          ? ghRuntime.status
+          : (cfg.owner && cfg.repo && cfg.token ? "ok" : "idle");
+        ghDot.className = `gh-dot ${dotCls}`;
+      }
     }
 
     function renderRulerTicks() {
@@ -3223,6 +4732,8 @@
     }
 
     function syncControlStates() {
+      applyTheme(state.theme);
+
       document.querySelectorAll(".mode-tab").forEach((t) => {
         t.setAttribute("aria-selected", String(t.dataset.view === state.view));
       });
@@ -3252,10 +4763,11 @@
       const subControls = document.querySelector(".sub-controls");
       const epochRuler = document.getElementById("epoch-ruler");
       const clozeBar = document.getElementById("cloze-bar");
+      const hideSubControls = state.view === "flashcard" || state.view === "quiz";
       if (subControls && epochRuler && clozeBar) {
         epochRuler.style.display = state.view === "timeline" ? "flex" : "none";
-        clozeBar.style.display = state.view === "flashcard" ? "none" : "flex";
-        subControls.style.display = state.view === "flashcard" ? "none" : "block";
+        clozeBar.style.display = hideSubControls ? "none" : "flex";
+        subControls.style.display = hideSubControls ? "none" : "block";
       }
     }
 
@@ -3384,6 +4896,8 @@
            </button>`
         : "";
 
+      const nodeQuizBtn = renderNodeQuizBtn("event", ev.id);
+
       const inlineMtgCards = hasMtg && isExpandedMobile
         ? `<div class="inline-mtg-drawer open">
              ${ev.meetings.map((mid) => renderMeetingCard(meetingMap.get(mid), true)).join("")}
@@ -3404,7 +4918,7 @@
           </div>
           <div class="event-cell">
             <div class="event-title">${cloze(`ev:${ev.id}`, "events", ev.text)}</div>
-            ${(mtgButtons || inlineMtgToggle) ? `<div class="event-links">${mtgButtons}${inlineMtgToggle}</div>` : ""}
+            <div class="event-links">${mtgButtons}${inlineMtgToggle}${nodeQuizBtn}</div>
             ${inlineMtgCards}
           </div>
           ${renderMasteryControls(ev.id)}
@@ -3440,6 +4954,111 @@
       `;
     }
 
+    function renderCockpit() {
+      if (!QUESTIONS.length) return "";
+      const r = state.quiz.currentRound;
+      const sum = computeRoundSummary(r);
+      const activeWrongCnt = QUESTIONS.filter((q) => getQuestionStats(q.id).isActiveWrong).length;
+      const mastered = TRACKABLE_IDS.filter((id) => getMastery(id) === "mastered").length;
+      const pct = TRACKABLE_IDS.length ? Math.round((mastered / TRACKABLE_IDS.length) * 100) : 0;
+
+      const cfg = loadGitHubConfig();
+      let syncText = "未连接私密仓库";
+      if (ghRuntime.status === "syncing") syncText = "正在同步...";
+      else if (ghRuntime.status === "error") syncText = "同步出错";
+      else if (ghRuntime.lastSyncedAt) syncText = `已同步 ${new Date(ghRuntime.lastSyncedAt).toLocaleTimeString("zh-CN", { hour: "2-digit", minute: "2-digit" })}`;
+      else if (cfg.owner && cfg.repo && cfg.token) syncText = `${cfg.repo} · 待同步`;
+
+      const maxStageQ = Math.max(1, ...DATA.stages.map((s) => (byStage.get(s.id) || []).length));
+      const renderFreqCol = (st) => {
+        const list = byStage.get(st.id) || [];
+        const sSum = summarizeQuestionSet(list.map((q) => q.id), r);
+        const hPct = Math.max(22, Math.round((list.length / maxStageQ) * 100));
+        const okPct = list.length ? (sSum.ok / list.length) * 100 : 0;
+        const errPct = list.length ? (sSum.err / list.length) * 100 : 0;
+        const todoPct = Math.max(0, 100 - okPct - errPct);
+        const shortName = st.name.replace("时期", "").replace("中国特色社会主义", "").replace("近代前夜与", "");
+        return `
+          <button type="button" class="freq-col-btn" data-jump-stage="${st.id}" title="${esc(st.name)}（${esc(st.span)}）：历年真题 ${list.length} 道｜${roundLabel(r)} 对 ${sSum.ok} / 错 ${sSum.err}">
+            <div class="freq-bar-box">
+              <div class="freq-bar-col" style="height:${hPct}%;--stage-col:${st.color}">
+                ${okPct ? `<div class="freq-seg-ok" style="height:${okPct}%"></div>` : ""}
+                ${errPct ? `<div class="freq-seg-err" style="height:${errPct}%"></div>` : ""}
+                ${todoPct ? `<div class="freq-seg-todo" style="height:${todoPct}%"></div>` : ""}
+              </div>
+            </div>
+            <span class="freq-col-num">${list.length}题</span>
+            <span class="freq-col-name">${esc(shortName)}</span>
+          </button>
+        `;
+      };
+
+      const preCols = DATA.stages.slice(0, 5).map(renderFreqCol).join("");
+      const postCols = DATA.stages.slice(5).map(renderFreqCol).join("");
+
+      return `
+        <section class="cockpit-card" aria-label="真题与错题实战概览">
+          <div class="cockpit-metrics">
+            <div class="cockpit-metric">
+              <div class="cockpit-metric-label">
+                <span>真题刷题轮次</span>
+                <button type="button" class="cockpit-link-btn" id="btn-cockpit-new-round" title="开启下一轮刷题">+ 新一刷</button>
+              </div>
+              <div class="cockpit-metric-val">
+                <span class="tabular" style="color:var(--accent-cobalt)">${roundLabel(r)}</span>
+                <span class="tabular" style="font-size:12.5px;color:var(--ink-secondary)">${sum.done}/${sum.total} · ${sum.done ? `正确率 ${sum.accuracy}%` : "未开始"}</span>
+              </div>
+            </div>
+
+            <div class="cockpit-metric">
+              <div class="cockpit-metric-label">
+                <span>待消灭错题</span>
+                <button type="button" class="cockpit-link-btn ${activeWrongCnt ? "crimson" : ""}" id="btn-cockpit-wrong">去刷错题 →</button>
+              </div>
+              <div class="cockpit-metric-val">
+                <span class="tabular" style="color:${activeWrongCnt ? "var(--pivot-crimson)" : "var(--state-mastered)"}">${activeWrongCnt}</span>
+                <span style="font-size:12px;color:var(--ink-secondary)">道活跃错题</span>
+              </div>
+            </div>
+
+            <div class="cockpit-metric">
+              <div class="cockpit-metric-label">
+                <span>轴线背诵掌握</span>
+                <button type="button" class="cockpit-link-btn" id="btn-cockpit-stats">多刷复盘</button>
+              </div>
+              <div class="cockpit-metric-val">
+                <span class="tabular" style="color:var(--state-mastered)">${pct}%</span>
+                <span class="tabular" style="font-size:12px;color:var(--ink-secondary)">${mastered}/${TRACKABLE_IDS.length} 考点</span>
+              </div>
+            </div>
+
+            <div class="cockpit-metric">
+              <div class="cockpit-metric-label">
+                <span>GitHub 私密同步</span>
+                <button type="button" class="cockpit-link-btn" id="btn-cockpit-gh">同步设置</button>
+              </div>
+              <div class="cockpit-metric-val" style="font-size:12.5px;color:var(--ink-secondary);">
+                <span class="gh-dot ${ghRuntime.status !== "idle" ? ghRuntime.status : (cfg.owner && cfg.repo && cfg.token ? "ok" : "idle")}"></span>
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(syncText)}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="freq-strip-wrap">
+            <div class="freq-strip-head">
+              <strong>2010—2025 考研真题十阶段考频分布（点击柱条直达对应阶段 · 红线为1949枢轴）</strong>
+              <span class="tabular">共 ${QUESTIONS.length} 题（绿=本轮对 · 红=本轮错）</span>
+            </div>
+            <div class="freq-strip">
+              ${preCols}
+              <div class="freq-pivot-sep" title="1949 新中国成立分界枢轴" aria-hidden="true"></div>
+              ${postCols}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
     function renderTimelineColumn() {
       const col = document.getElementById("timeline-column");
       const stages = getVisibleStages();
@@ -3469,6 +5088,7 @@
             ${DATA.masterKeys.map((k) => `<div class="mk-item">${clozeTextWithYearGuard(`ov-mk:${k.id}`, "logic", k.text)}</div>`).join("")}
           </div>
         </div>
+        ${renderCockpit()}
         ${deduceNotice}
       `;
 
@@ -3480,6 +5100,8 @@
       const visibleStageIds = stages.map((s) => s.id);
 
       stages.forEach((st) => {
+        const stageQuizBtn = renderNodeQuizBtn("stage", st.id);
+
         if (st.kind === "exploration") {
           const exps = st.explorations.filter((x) => matchesMasteryFilter(x.id));
           const showFail = matchesMasteryFilter(st.failureReason.id);
@@ -3496,19 +5118,26 @@
                   <span class="stage-subtag">${esc(st.subBadge)}</span>
                 </div>
                 <div class="stage-actions">
+                  ${stageQuizBtn}
                   <button type="button" class="mini-btn" data-focus-only-stage="${st.id}">${state.focusStageOnly ? "显示全轴" : "仅看本段"}</button>
                 </div>
               </div>
               <div class="exploration-list">
                 ${exps.map((x) => `
                   <div class="exploration-row" id="${x.id}">
-                    <div class="exploration-text">${clozeTextWithYearGuard(`exp:${x.id}`, "logic", x.text)}</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div class="exploration-text">${clozeTextWithYearGuard(`exp:${x.id}`, "logic", x.text)}</div>
+                      <div class="event-links">${renderNodeQuizBtn("event", x.id)}</div>
+                    </div>
                     ${renderMasteryControls(x.id)}
                   </div>
                 `).join("")}
                 ${showFail ? `
                   <div class="failure-row" id="${st.failureReason.id}">
-                    <div>${cloze(`expf:${st.failureReason.id}`, "logic", st.failureReason.text)}</div>
+                    <div style="display:flex;flex-direction:column;gap:6px;">
+                      <div>${cloze(`expf:${st.failureReason.id}`, "logic", st.failureReason.text)}</div>
+                      <div class="event-links">${renderNodeQuizBtn("event", st.failureReason.id)}</div>
+                    </div>
                     ${renderMasteryControls(st.failureReason.id)}
                   </div>
                 ` : ""}
@@ -3552,6 +5181,7 @@
                       <div class="turning-event">${cloze(`ev:${ev.id}`, "events", ev.text)}</div>
                     </div>
                     <div style="display:flex;flex-direction:column;gap:5px;margin-top:4px;">
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;align-items:center;">${renderNodeQuizBtn("event", ev.id)}</div>
                       ${hasMtg ? `<button type="button" class="mtg-anchor-btn" data-focus-meeting="${ev.meetings[0]}" data-focus-event="${ev.id}">旁注 (${ev.meetings.length}) →</button>` : ""}
                       ${hasMtg ? `<button type="button" class="inline-mtg-toggle" data-toggle-inline-mtg="${ev.id}" aria-expanded="${inlineOpen}">会议 ${inlineOpen ? "▴" : "▾"}</button>` : ""}
                       ${renderMasteryControls(ev.id)}
@@ -3579,6 +5209,7 @@
                 <span class="stage-span">${cloze(`stspan:${st.id}`, "years", st.span, true)}</span>
               </div>
               <div class="stage-actions">
+                ${stageQuizBtn}
                 <button type="button" class="mini-btn" data-focus-only-stage="${st.id}">${state.focusStageOnly ? "显示全轴" : "仅看本段"}</button>
               </div>
             </div>
@@ -3609,6 +5240,16 @@
       if (!m) return "";
       const isAct = state.activeMeetingId === m.id;
       const offsetStr = formatYearOffset(m.year);
+      const qInfo = getQuestionsForNode("meeting", m.id);
+      const directList = !qInfo.isFallback ? qInfo.ids.map((qid) => questionMap.get(qid)).filter(Boolean) : [];
+      const chipsHtml = directList.length
+        ? directList.map((q, idx) => {
+            const st = getQuestionStats(q.id);
+            const cls = st.latestInRound ? (st.latestInRound.correct ? "ok" : "err") : "";
+            return `<button type="button" class="mtg-q-chip ${cls}" data-open-node-quiz="meeting" data-node-id="${esc(m.id)}" data-q-idx="${idx}" title="${q.year}年第${q.num}题">${q.year}${q.type === "single" ? "单" : "多"}</button>`;
+          }).join("")
+        : "";
+
       return `
         <article class="mtg-card ${isAct ? "is-active" : ""}" id="${isCompact ? `inline-${m.id}` : m.id}" data-meeting-card="${m.id}">
           <div class="mtg-card-head">
@@ -3627,6 +5268,12 @@
             <span class="mtg-field-label">定位/意义：</span>
             <span>${cloze(`m-sig:${m.id}`, "meanings", m.significance)}</span>
           </div>
+          ${qInfo.ids.length ? `
+            <div class="mtg-quiz-bar">
+              <div class="mtg-q-chips">${chipsHtml}</div>
+              ${renderNodeQuizBtn("meeting", m.id)}
+            </div>
+          ` : ""}
         </article>
       `;
     }
@@ -4088,7 +5735,667 @@
     }
 
     // =========================================================================
-    // 8. GLOBAL SEARCH
+    // 7.5 SHARED QUIZ CARD RENDERER & NODE/MEETING QUIZ DRAWER + VIEW 4
+    // =========================================================================
+    const repracticeSet = new Set(); // qids currently in re-practice mode for current round
+    let noteDebounceTimer = null;
+
+    function isQuestionSubmittedInView(qid) {
+      if (repracticeSet.has(qid)) return false;
+      if (revealedQuestions.has(qid)) return true;
+      const st = getQuestionStats(qid);
+      return Boolean(st.latestInRound);
+    }
+
+    function getActiveDraftSelection(qid) {
+      if (draftSelections.has(qid)) return draftSelections.get(qid);
+      if (!repracticeSet.has(qid)) {
+        const st = getQuestionStats(qid);
+        if (st.latestInRound) return new Set(st.latestInRound.selected);
+      }
+      return new Set();
+    }
+
+    function renderAttemptTrailHtml(roundHistory) {
+      if (!roundHistory.length) return `<span class="q-pill">未刷过</span>`;
+      return `
+        <div class="attempt-trail" aria-label="历次刷题轨迹">
+          ${roundHistory.map((h) => `
+            <span class="trail-chip ${h.correct ? "ok" : "err"}">${roundLabel(h.round)}:${esc(h.selected.join(""))}${h.correct ? "✓" : "✗"}</span>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function renderQuestionCardHtml(qid, { showNodeLinks = true, prefix = "quiz" } = {}) {
+      const q = questionMap.get(qid);
+      if (!q) return `<div class="empty-state"><p>未找到题号 ${esc(qid)} 的题目数据。</p></div>`;
+      const st = getQuestionStats(qid);
+      const submitted = isQuestionSubmittedInView(qid);
+      const draft = getActiveDraftSelection(qid);
+      const latestSelected = submitted
+        ? (revealedQuestions.has(qid) && draftSelections.has(qid) ? Array.from(draftSelections.get(qid)).sort() : (st.latestInRound ? st.latestInRound.selected : Array.from(draft).sort()))
+        : Array.from(draft).sort();
+      const latestCorrect = submitted ? latestSelected.join("") === q.answer : false;
+
+      const optionsHtml = ["A", "B", "C", "D"].map((k) => {
+        const isPicked = latestSelected.includes(k);
+        const isAns = q.answer.includes(k);
+        let cls = `q-opt-btn ${q.type === "multi" ? "multi-opt" : ""}`;
+        let stateText = "";
+        if (!submitted) {
+          if (isPicked) cls += " selected";
+        } else {
+          if (isPicked && isAns) {
+            cls += " is-correct";
+            stateText = "✓ 正确";
+          } else if (isPicked && !isAns) {
+            cls += " is-wrong";
+            stateText = "✗ 错选";
+          } else if (!isPicked && isAns) {
+            cls += " is-missed";
+            stateText = "漏选答案";
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-q-option="${esc(k)}" data-qid="${esc(qid)}" ${submitted ? "disabled" : ""}>
+            <span class="q-opt-key">${k}</span>
+            <span>${esc(q.options[k])}</span>
+            ${stateText ? `<span class="q-opt-state">${stateText}</span>` : `<span></span>`}
+          </button>
+        `;
+      }).join("");
+
+      const nodeLinksHtml = showNodeLinks ? `
+        <div class="q-node-links">
+          <span style="font-size:12px;font-weight:700;color:var(--ink-secondary);">溯源时间轴：</span>
+          ${(q.stageIds || []).map((sid) => {
+            const s = stageMap.get(sid);
+            return s ? `<button type="button" class="mini-btn" data-jump-timeline-stage="${sid}">${esc(s.name)} →</button>` : "";
+          }).join("")}
+          ${(q.eventIds || []).map((eid) => {
+            const info = getNodeDisplayInfo("event", eid);
+            return info ? `<button type="button" class="mtg-anchor-btn" data-jump-timeline-event="${eid}" data-jump-stage-id="${info.stageId}">${esc(info.title.slice(0, 18))} →</button>` : "";
+          }).join("")}
+          ${(q.meetingIds || []).map((mid) => {
+            const m = meetingMap.get(mid);
+            return m ? `<button type="button" class="mtg-anchor-btn" data-jump-meeting-from-quiz="${mid}">会议：${esc(m.name)} →</button>` : "";
+          }).join("")}
+        </div>
+      ` : "";
+
+      return `
+        <article class="q-card" data-question-card="${esc(qid)}">
+          <div class="q-card-meta">
+            <div class="q-badges">
+              <span class="q-pill year">${q.year}年第${q.num}题</span>
+              <span class="q-pill ${q.type}">${q.type === "single" ? "单选题" : "多选题"}</span>
+              <span class="q-pill">${esc(q.subject)}</span>
+              ${(q.tags || []).slice(0, 3).map((t) => `<span class="q-pill">${esc(t)}</span>`).join("")}
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              ${renderAttemptTrailHtml(st.roundHistory)}
+              <button type="button" class="mini-btn" data-toggle-star="${esc(qid)}" aria-pressed="${st.starred}" title="收藏本题">
+                ${st.starred ? "★ 已收藏" : "☆ 收藏"}
+              </button>
+            </div>
+          </div>
+
+          <div class="q-stem">${esc(q.stem)}</div>
+
+          <div class="q-options">${optionsHtml}</div>
+
+          ${!submitted ? `
+            <div class="q-action-row">
+              <span style="font-size:12px;color:var(--ink-muted);">
+                ${q.type === "single" ? "选择 1 项后提交" : `多选已选 ${latestSelected.length} 项（至少选 2 项）`}
+                <span class="kbd-hint-text"> · 键位 A-D / Enter</span>
+              </span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="secondary-btn" data-q-peek="${esc(qid)}">直接看解析</button>
+                <button type="button" class="primary-btn" data-q-submit="${esc(qid)}" ${latestSelected.length === 0 ? "disabled" : ""}>
+                  提交答案 (${roundLabel(state.quiz.currentRound)})
+                </button>
+              </div>
+            </div>
+          ` : `
+            <div class="q-analysis-box">
+              <div class="q-result-banner ${latestCorrect ? "ok" : "err"}">
+                <span>
+                  ${latestSelected.length
+                    ? (latestCorrect ? `✓ 回答正确（你的选择：${esc(latestSelected.join(""))}）` : `✗ 回答有误（你的选择：${esc(latestSelected.join(""))} ｜ 正确答案：${esc(q.answer)}）`)
+                    : `正确答案：${esc(q.answer)}`}
+                </span>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${st.everWrong ? `
+                    <button type="button" class="mini-btn" data-toggle-mistake-resolved="${esc(qid)}">
+                      ${st.mistakeResolved ? "已斩杀 · 移回错题本" : "✓ 斩杀移出错题本"}
+                    </button>
+                  ` : ""}
+                  <button type="button" class="mini-btn" data-q-repractice="${esc(qid)}">本轮重练</button>
+                </div>
+              </div>
+              <div class="q-analysis-text"><strong>【高途教研解析】</strong>${esc(q.analysis)}</div>
+              ${nodeLinksHtml}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:4px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-secondary);">
+                <label for="${esc(prefix)}-note-${esc(qid)}"><strong>错因 / 坑点笔记</strong>（随本地与 GitHub 自动同步）</label>
+                <span id="${esc(prefix)}-note-status-${esc(qid)}" style="color:var(--ink-muted)">${st.note ? "已记录" : ""}</span>
+              </div>
+              <textarea id="${esc(prefix)}-note-${esc(qid)}" class="q-note-box" data-q-note="${esc(qid)}" data-note-prefix="${esc(prefix)}" placeholder="记录易混选项、年份坑点或自己的错误思路...">${esc(st.note)}</textarea>
+            </div>
+          `}
+        </article>
+      `;
+    }
+
+    // Node Quiz Drawer Functions
+    function openNodeQuiz(kind, id, initialIdx = 0) {
+      const qInfo = getQuestionsForNode(kind, id);
+      if (!qInfo.ids.length) {
+        showToast("该节点暂未关联到真题");
+        return;
+      }
+      const disp = getNodeDisplayInfo(kind, id);
+      nodeQuizCtx = {
+        kind,
+        id,
+        title: disp ? disp.title : id,
+        stageId: disp ? disp.stageId : "stage-0",
+        masteryId: kind === "stage" ? null : id,
+        ids: qInfo.ids,
+        isFallback: qInfo.isFallback,
+        idx: Math.max(0, Math.min(initialIdx, qInfo.ids.length - 1))
+      };
+      renderNodeQuizDrawer();
+      document.getElementById("node-quiz-drawer").hidden = false;
+    }
+
+    function closeNodeQuizDrawer() {
+      document.getElementById("node-quiz-drawer").hidden = true;
+      nodeQuizCtx = null;
+      if (state.view === "timeline") {
+        renderTimelineColumn();
+        renderMarginaliaRail();
+      }
+    }
+
+    function renderNodeQuizDrawer() {
+      if (!nodeQuizCtx) return;
+      const { kind, id, title, stageId, masteryId, ids, isFallback, idx } = nodeQuizCtx;
+      const qid = ids[idx] || ids[0];
+      const disp = getNodeDisplayInfo(kind, id);
+      const stInfo = stageMap.get(stageId);
+
+      document.getElementById("nqd-title").textContent = title;
+      document.getElementById("nqd-subtitle").textContent = isFallback
+        ? `所属阶段关联真题 · 共 ${ids.length} 题（${roundLabel(state.quiz.currentRound)}）`
+        : `节点直考真题 · 共 ${ids.length} 题（${roundLabel(state.quiz.currentRound)}）`;
+
+      const maxR = getMaxRoundNumber();
+      let roundOptions = "";
+      for (let r = 1; r <= maxR; r++) {
+        roundOptions += `<option value="${r}" ${r === state.quiz.currentRound ? "selected" : ""}>当前：${roundLabel(r)}</option>`;
+      }
+
+      document.getElementById("nqd-subbar").innerHTML = `
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <select class="ui-select" id="nqd-round-select" style="height:30px;font-size:12px;" aria-label="切换刷题轮次">
+            ${roundOptions}
+          </select>
+          <button type="button" class="mini-btn" id="btn-nqd-new-round">+ 新一刷</button>
+        </div>
+        ${masteryId ? renderMasteryControls(masteryId) : `<span class="tabular" style="font-size:12px;color:var(--ink-secondary)">阶段专项 · ${ids.length} 题</span>`}
+      `;
+
+      const fallbackBanner = isFallback ? `
+        <div class="fallback-banner">
+          <span>2010—2025年真题暂无本节点单独命题，已自动关联所属阶段「${esc(stInfo ? stInfo.name : "")}」真题供巩固自测。</span>
+        </div>
+      ` : "";
+
+      const expandStageBtn = !isFallback && kind !== "stage" && stInfo && (byStage.get(stageId) || []).length > ids.length ? `
+        <button type="button" class="mini-btn" id="btn-nqd-expand-stage">延伸刷本阶段全部真题 (${(byStage.get(stageId) || []).length}道) →</button>
+      ` : "";
+
+      const dotsHtml = ids.length > 1 ? `
+        <div class="q-dots-bar">
+          ${ids.map((itemId, i) => {
+            const q = questionMap.get(itemId);
+            const qst = getQuestionStats(itemId);
+            const cls = [
+              "q-dot-btn",
+              i === idx ? "active" : "",
+              qst.latestInRound ? (qst.latestInRound.correct ? "ok" : "err") : ""
+            ].filter(Boolean).join(" ");
+            return `<button type="button" class="${cls}" data-nqd-idx="${i}" title="${q ? `${q.year}年第${q.num}题` : ""}">${q ? `${String(q.year).slice(2)}-${q.num}` : i + 1}</button>`;
+          }).join("")}
+        </div>
+      ` : "";
+
+      document.getElementById("nqd-body").innerHTML = `
+        ${fallbackBanner}
+        ${disp && disp.reciteHtml ? `
+          <details class="drawer-recite-details">
+            <summary>查看本节点背诵原文（点击展开防剧透）</summary>
+            <div class="drawer-recite-content">${disp.reciteHtml}</div>
+          </details>
+        ` : ""}
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span class="tabular" style="font-size:12.5px;font-weight:700;color:var(--ink-secondary);">第 ${idx + 1} / ${ids.length} 题</span>
+          ${expandStageBtn}
+        </div>
+        ${dotsHtml}
+        ${renderQuestionCardHtml(qid, { showNodeLinks: kind === "stage", prefix: "nqd" })}
+        <div class="q-action-row">
+          <button type="button" class="secondary-btn" id="btn-nqd-prev" ${idx <= 0 ? "disabled" : ""}>← 上一题</button>
+          <button type="button" class="secondary-btn" id="btn-nqd-next" ${idx >= ids.length - 1 ? "disabled" : ""}>下一题 →</button>
+        </div>
+      `;
+    }
+
+    // View 4: Quiz & Mistake Center
+    function buildQuizDeck() {
+      const f = state.quizFilter;
+      let list = [...QUESTIONS];
+
+      if (f.preset === "todo") {
+        list = list.filter((q) => !getQuestionStats(q.id).latestInRound);
+      } else if (f.preset === "active-wrong") {
+        list = list.filter((q) => getQuestionStats(q.id).isActiveWrong);
+      } else if (f.preset === "stubborn") {
+        list = list.filter((q) => getQuestionStats(q.id).isStubbornWrong);
+      } else if (f.preset === "ever-wrong") {
+        list = list.filter((q) => getQuestionStats(q.id).everWrong);
+      } else if (f.preset === "starred") {
+        list = list.filter((q) => getQuestionStats(q.id).starred);
+      }
+
+      if (f.subject === "史纲") {
+        list = list.filter((q) => q.subject === "史纲");
+      } else if (f.subject === "cross") {
+        list = list.filter((q) => q.subject !== "史纲");
+      }
+
+      if (f.stage === "pre") {
+        list = list.filter((q) => (q.stageIds || []).some((sid) => stageMap.get(sid)?.era === "pre"));
+      } else if (f.stage === "post") {
+        list = list.filter((q) => (q.stageIds || []).some((sid) => stageMap.get(sid)?.era === "post"));
+      } else if (f.stage === "meeting") {
+        list = list.filter((q) => (q.meetingIds || []).length > 0);
+      } else if (f.stage.startsWith("stage-")) {
+        list = list.filter((q) => (q.stageIds || []).includes(f.stage));
+      }
+
+      if (f.year !== "all") {
+        list = list.filter((q) => String(q.year) === String(f.year));
+      }
+      if (f.qtype !== "all") {
+        list = list.filter((q) => q.type === f.qtype);
+      }
+
+      if (f.order === "timeline") {
+        list.sort((a, b) => {
+          const sa = stageIndexOrder.get((a.stageIds || [])[0]) ?? 99;
+          const sb = stageIndexOrder.get((b.stageIds || [])[0]) ?? 99;
+          if (sa !== sb) return sa - sb;
+          return b.year - a.year || a.num - b.num;
+        });
+      } else if (f.order === "year-desc") {
+        list.sort((a, b) => b.year - a.year || a.num - b.num);
+      } else if (f.order === "wrong-desc") {
+        list.sort((a, b) => {
+          const wa = getQuestionStats(a.id).wrongCount;
+          const wb = getQuestionStats(b.id).wrongCount;
+          return wb - wa || b.year - a.year;
+        });
+      } else if (f.order === "shuffle") {
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [list[i], list[j]] = [list[j], list[i]];
+        }
+      }
+
+      quizDeckIds = list.map((q) => q.id);
+      if (quizIdx >= quizDeckIds.length) quizIdx = Math.max(0, quizDeckIds.length - 1);
+    }
+
+    function renderQuizPracticeView() {
+      const f = state.quizFilter;
+      const r = state.quiz.currentRound;
+      const curQid = quizDeckIds[quizIdx];
+      const setSum = summarizeQuestionSet(quizDeckIds, r);
+
+      const presets = [
+        { id: "all", label: `全部真题 (${QUESTIONS.length})` },
+        { id: "todo", label: "本轮未做" },
+        { id: "active-wrong", label: `活跃错题本 (${QUESTIONS.filter((q) => getQuestionStats(q.id).isActiveWrong).length})` },
+        { id: "stubborn", label: "顽固错题 (错≥2次)" },
+        { id: "ever-wrong", label: "历史所有错题" },
+        { id: "starred", label: "收藏夹" }
+      ];
+
+      const years = Array.from(new Set(QUESTIONS.map((q) => q.year))).sort((a, b) => b - a);
+
+      const toolbarHtml = `
+        <div class="quiz-toolbar">
+          <div class="quiz-preset-pills">
+            ${presets.map((p) => `<button type="button" class="seg-btn ${f.preset === p.id ? "active" : ""}" data-q-preset="${p.id}">${esc(p.label)}</button>`).join("")}
+          </div>
+          <div class="quiz-filter-selects">
+            <select class="ui-select" id="qf-subject" aria-label="科目筛选">
+              <option value="all" ${f.subject === "all" ? "selected" : ""}>全部科目 (${QUESTIONS.length}题)</option>
+              <option value="史纲" ${f.subject === "史纲" ? "selected" : ""}>仅史纲真题 (108题)</option>
+              <option value="cross" ${f.subject === "cross" ? "selected" : ""}>毛中特/思修时间轴交叉 (43题)</option>
+            </select>
+            <select class="ui-select" id="qf-stage" aria-label="阶段筛选">
+              <option value="all" ${f.stage === "all" ? "selected" : ""}>全部阶段/节点</option>
+              <option value="pre" ${f.stage === "pre" ? "selected" : ""}>建国前 (1840—1949)</option>
+              <option value="post" ${f.stage === "post" ? "selected" : ""}>建国后 (1949—2022)</option>
+              <option value="meeting" ${f.stage === "meeting" ? "selected" : ""}>仅重要会议关联真题</option>
+              ${DATA.stages.map((s) => `<option value="${s.id}" ${f.stage === s.id ? "selected" : ""}>${esc(s.name)}</option>`).join("")}
+            </select>
+            <select class="ui-select" id="qf-year" aria-label="年份筛选">
+              <option value="all" ${f.year === "all" ? "selected" : ""}>2010—2025 全部年份</option>
+              ${years.map((y) => `<option value="${y}" ${String(f.year) === String(y) ? "selected" : ""}>${y} 年</option>`).join("")}
+            </select>
+            <select class="ui-select" id="qf-qtype" aria-label="题型筛选">
+              <option value="all" ${f.qtype === "all" ? "selected" : ""}>单选 + 多选</option>
+              <option value="single" ${f.qtype === "single" ? "selected" : ""}>仅单选题</option>
+              <option value="multi" ${f.qtype === "multi" ? "selected" : ""}>仅多选题</option>
+            </select>
+            <select class="ui-select" id="qf-order" aria-label="出题排序">
+              <option value="timeline" ${f.order === "timeline" ? "selected" : ""}>按时间轴阶段顺序</option>
+              <option value="year-desc" ${f.order === "year-desc" ? "selected" : ""}>按真题年份倒序</option>
+              <option value="wrong-desc" ${f.order === "wrong-desc" ? "selected" : ""}>按历史错次优先</option>
+              <option value="shuffle" ${f.order === "shuffle" ? "selected" : ""}>随机打乱刷题</option>
+            </select>
+            ${f.order === "shuffle" ? `<button type="button" class="secondary-btn" id="btn-quiz-reshuffle">重新洗牌</button>` : ""}
+          </div>
+        </div>
+      `;
+
+      if (!quizDeckIds.length || !curQid) {
+        return `
+          ${toolbarHtml}
+          <div class="empty-state">
+            <p>当前筛选条件下暂无符合的真题（若选择“活跃错题本”，说明错题已全部清空斩杀！）。</p>
+            <button type="button" class="primary-btn" id="btn-quiz-reset-filter">恢复全部真题</button>
+          </div>
+        `;
+      }
+
+      return `
+        ${toolbarHtml}
+        <div class="quiz-arena">
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <span class="tabular" style="font-size:13px;font-weight:700;color:var(--ink-secondary);">
+                第 ${quizIdx + 1} / ${quizDeckIds.length} 题 · 本组 ${roundLabel(r)} 已刷 ${setSum.done}（对 ${setSum.ok} / 错 ${setSum.err}）
+              </span>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="secondary-btn" id="btn-quiz-prev" ${quizIdx <= 0 ? "disabled" : ""}>← 上一题</button>
+                <button type="button" class="secondary-btn" id="btn-quiz-next" ${quizIdx >= quizDeckIds.length - 1 ? "disabled" : ""}>下一题 →</button>
+              </div>
+            </div>
+
+            ${renderQuestionCardHtml(curQid, { showNodeLinks: true, prefix: "main" })}
+
+            <div class="q-action-row">
+              <button type="button" class="secondary-btn" id="btn-quiz-prev-b" ${quizIdx <= 0 ? "disabled" : ""}>← 上一题</button>
+              <span class="kbd-hint-text">快捷键：<span class="kbd-chip">A-D</span> 选选项 · <span class="kbd-chip">Enter</span> 提交/下一题 · <span class="kbd-chip">←</span><span class="kbd-chip">→</span> 切题</span>
+              <button type="button" class="secondary-btn" id="btn-quiz-next-b" ${quizIdx >= quizDeckIds.length - 1 ? "disabled" : ""}>下一题 →</button>
+            </div>
+          </div>
+
+          <aside class="q-sheet" aria-label="真题答题卡">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <strong style="font-size:14px;">答题卡 (${quizDeckIds.length}题)</strong>
+              <span class="tabular" style="font-size:12px;color:var(--ink-secondary);">${roundLabel(r)}</span>
+            </div>
+            <div style="display:flex;gap:10px;font-size:11.5px;color:var(--ink-muted);flex-wrap:wrap;">
+              <span>绿=本轮对</span>
+              <span>红=本轮错</span>
+              <span>右上黄点=曾错过</span>
+            </div>
+            <div class="q-sheet-grid">
+              ${quizDeckIds.map((qid, i) => {
+                const q = questionMap.get(qid);
+                const qst = getQuestionStats(qid, r);
+                const cls = [
+                  "q-sheet-cell",
+                  i === quizIdx ? "current" : "",
+                  qst.latestInRound ? (qst.latestInRound.correct ? "ok" : "err") : "",
+                  qst.everWrong ? "has-hist-err" : ""
+                ].filter(Boolean).join(" ");
+                return `<button type="button" class="${cls}" data-quiz-jump-idx="${i}" title="${q ? `${q.year}年第${q.num}题` : ""}">${q ? `${String(q.year).slice(2)}-${q.num}` : i + 1}</button>`;
+              }).join("")}
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderQuizStatsView() {
+      const r = state.quiz.currentRound;
+      const curSum = computeRoundSummary(r);
+      const rounds = computeAllRoundsComparison();
+      const totalAttempts = QUESTIONS.reduce((acc, q) => acc + getQuestionStats(q.id).attempts.length, 0);
+      const touchedCount = QUESTIONS.filter((q) => getQuestionStats(q.id).attempts.length > 0).length;
+      const everWrongList = QUESTIONS.filter((q) => getQuestionStats(q.id).everWrong);
+      const activeWrongList = everWrongList.filter((q) => getQuestionStats(q.id).isActiveWrong);
+      const resolvedCount = everWrongList.length - activeWrongList.length;
+
+      const sAcc = curSum.singleDone ? Math.round((curSum.singleCorrect / curSum.singleDone) * 100) : 0;
+      const mAcc = curSum.multiDone ? Math.round((curSum.multiCorrect / curSum.multiDone) * 100) : 0;
+
+      // Stage weakness
+      const stageStats = DATA.stages.map((st) => {
+        const list = byStage.get(st.id) || [];
+        const wrongCnt = list.filter((q) => getQuestionStats(q.id).isActiveWrong).length;
+        const everWrongCnt = list.filter((q) => getQuestionStats(q.id).everWrong).length;
+        const pct = list.length ? Math.round((everWrongCnt / list.length) * 100) : 0;
+        return { st, total: list.length, wrongCnt, everWrongCnt, pct };
+      });
+
+      // Meeting weakness (only meetings with direct questions)
+      const mtgStats = DATA.meetings.map((m) => {
+        const list = directByMeeting.get(m.id) || [];
+        const wrongCnt = list.filter((q) => getQuestionStats(q.id).isActiveWrong).length;
+        const everWrongCnt = list.filter((q) => getQuestionStats(q.id).everWrong).length;
+        return { m, total: list.length, wrongCnt, everWrongCnt };
+      }).filter((x) => x.total > 0 && x.everWrongCnt > 0)
+        .sort((a, b) => b.wrongCnt - a.wrongCnt || b.everWrongCnt - a.everWrongCnt);
+
+      // Mistake list filter
+      const mf = state.quizFilter.mistakeFilter || "active";
+      let filteredMistakes = everWrongList;
+      if (mf === "active") filteredMistakes = everWrongList.filter((q) => getQuestionStats(q.id).isActiveWrong);
+      else if (mf === "stubborn") filteredMistakes = everWrongList.filter((q) => getQuestionStats(q.id).isStubbornWrong);
+      else if (mf === "resolved") filteredMistakes = everWrongList.filter((q) => getQuestionStats(q.id).mistakeResolved);
+      else if (mf === "noted") filteredMistakes = QUESTIONS.filter((q) => getQuestionStats(q.id).note.trim().length > 0);
+      filteredMistakes.sort((a, b) => getQuestionStats(b.id).wrongCount - getQuestionStats(a.id).wrongCount || b.year - a.year);
+
+      return `
+        <div class="stats-kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-box-label">累计刷题覆盖 / 总人次</div>
+            <div class="kpi-box-val">${touchedCount} <span style="font-size:14px;color:var(--ink-muted)">/ ${QUESTIONS.length}</span></div>
+            <div class="kpi-box-sub tabular">累计作答 ${totalAttempts} 次</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label">活跃错题 / 累计曾错</div>
+            <div class="kpi-box-val" style="color:${activeWrongList.length ? "var(--pivot-crimson)" : "var(--state-mastered)"}">${activeWrongList.length} <span style="font-size:14px;color:var(--ink-muted)">/ ${everWrongList.length}</span></div>
+            <div class="kpi-box-sub tabular">已斩杀 ${resolvedCount} 道历史错题</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label">${roundLabel(r)} 单选 vs 多选正确率</div>
+            <div class="kpi-box-val">${sAcc}% <span style="font-size:14px;color:var(--ink-muted)">/ ${mAcc}%</span></div>
+            <div class="kpi-box-sub tabular">单选 ${curSum.singleCorrect}/${curSum.singleDone} · 多选 ${curSum.multiCorrect}/${curSum.multiDone}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box-label">${roundLabel(r)} 总体进度与正确率</div>
+            <div class="kpi-box-val" style="color:var(--accent-cobalt)">${curSum.accuracy}%</div>
+            <div class="kpi-box-sub tabular">已刷 ${curSum.done}/${curSum.total} · 对 ${curSum.correct} 错 ${curSum.wrong}</div>
+          </div>
+        </div>
+
+        <section class="section-box">
+          <div class="section-box-head">
+            <h2>多轮刷题对比（一刷 → 二刷 → 三刷…）</h2>
+            <button type="button" class="primary-btn" id="btn-stats-new-round">+ 开启第 ${getMaxRoundNumber() + 1} 刷</button>
+          </div>
+          <div class="round-compare-grid">
+            ${rounds.map((rs) => {
+              const deltaHtml = rs.deltaAcc === null
+                ? ""
+                : `<span class="tabular" style="font-size:12px;font-weight:700;color:${rs.deltaAcc >= 0 ? "var(--state-mastered)" : "var(--pivot-crimson)"}">${rs.deltaAcc >= 0 ? `+${rs.deltaAcc}%` : `${rs.deltaAcc}%`}</span>`;
+              return `
+                <div class="round-card ${rs.round === r ? "active" : ""}">
+                  <div style="display:flex;align-items:center;justify-content:space-between;">
+                    <strong>${roundLabel(rs.round)} ${rs.round === r ? "（当前）" : ""}</strong>
+                    ${deltaHtml}
+                  </div>
+                  <div class="tabular" style="font-size:20px;font-weight:700;">${rs.done ? `${rs.accuracy}%` : "尚未作答"}</div>
+                  <div class="flash-progress-track"><div class="flash-progress-fill" style="width:${Math.round((rs.done / rs.total) * 100)}%"></div></div>
+                  <div class="tabular" style="font-size:12px;color:var(--ink-secondary);">已刷 ${rs.done}/${rs.total} · 对 ${rs.correct} · 错 ${rs.wrong}</div>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    ${rs.round !== r ? `<button type="button" class="mini-btn" data-switch-round="${rs.round}">切至此轮</button>` : ""}
+                    ${rs.wrong > 0 ? `<button type="button" class="mini-btn" data-practice-round-wrong="${rs.round}">刷活跃错题 →</button>` : ""}
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </section>
+
+        <div class="diag-grid">
+          <section class="section-box">
+            <div class="section-box-head">
+              <h2>十大阶段错题诊断</h2>
+              <span style="font-size:12px;color:var(--ink-muted)">按累计错题占比分析薄弱时期</span>
+            </div>
+            <div>
+              ${stageStats.map((item) => `
+                <div class="diag-bar-row">
+                  <button type="button" class="mini-btn" style="text-align:left;overflow:hidden;text-overflow:ellipsis;" data-practice-stage="${item.st.id}">${esc(item.st.name)}</button>
+                  <div class="diag-track"><div class="diag-fill" style="width:${item.pct}%"></div></div>
+                  <span class="tabular" style="text-align:right;font-size:12px;color:${item.wrongCnt ? "var(--pivot-crimson)" : "var(--ink-secondary)"}">活跃${item.wrongCnt} / ${item.total}题</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="section-box">
+            <div class="section-box-head">
+              <h2>易错重要会议 Top 榜</h2>
+              <span style="font-size:12px;color:var(--ink-muted)">精准打击高频失分会议</span>
+            </div>
+            ${mtgStats.length ? `
+              <div>
+                ${mtgStats.slice(0, 10).map((item) => `
+                  <div class="diag-bar-row">
+                    <button type="button" class="mini-btn" style="text-align:left;" data-open-node-quiz="meeting" data-node-id="${item.m.id}">${item.m.year} ${esc(item.m.name)}</button>
+                    <div class="diag-track"><div class="diag-fill" style="width:${Math.round((item.everWrongCnt / item.total) * 100)}%"></div></div>
+                    <span class="tabular" style="text-align:right;font-size:12px;color:var(--pivot-crimson)">错${item.wrongCnt} / ${item.total}题</span>
+                  </div>
+                `).join("")}
+              </div>
+            ` : `<div style="padding:20px 0;text-align:center;color:var(--ink-muted);">暂无会议错题记录，在时间轴右侧点击各会议真题胶囊开始测试。</div>`}
+          </section>
+        </div>
+
+        <section class="section-box">
+          <div class="section-box-head">
+            <h2>错题本与笔记明细（${filteredMistakes.length} 题）</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="seg-btn ${mf === "active" ? "active" : ""}" data-mistake-filter="active">活跃错题 (${activeWrongList.length})</button>
+              <button type="button" class="seg-btn ${mf === "stubborn" ? "active" : ""}" data-mistake-filter="stubborn">顽固错题</button>
+              <button type="button" class="seg-btn ${mf === "resolved" ? "active" : ""}" data-mistake-filter="resolved">已斩杀 (${resolvedCount})</button>
+              <button type="button" class="seg-btn ${mf === "all" ? "active" : ""}" data-mistake-filter="all">全部曾错 (${everWrongList.length})</button>
+              <button type="button" class="seg-btn ${mf === "noted" ? "active" : ""}" data-mistake-filter="noted">有笔记</button>
+              ${activeWrongList.length ? `<button type="button" class="primary-btn" id="btn-stats-brush-active">一键开刷全部活跃错题 →</button>` : ""}
+            </div>
+          </div>
+
+          ${filteredMistakes.length ? `
+            <div class="mistake-list">
+              ${filteredMistakes.map((q) => {
+                const st = getQuestionStats(q.id);
+                return `
+                  <article class="mistake-item">
+                    <div class="mistake-item-head">
+                      <div class="q-badges">
+                        <span class="q-pill year">${q.year}年第${q.num}题</span>
+                        <span class="q-pill ${q.type}">${q.type === "single" ? "单选" : "多选"}</span>
+                        <span class="q-pill">标准答案：${esc(q.answer)}</span>
+                        ${st.wrongCount ? `<span class="q-pill" style="color:var(--pivot-crimson);border-color:var(--pivot-crimson-border);background:var(--pivot-crimson-soft);">累计错 ${st.wrongCount} 次</span>` : ""}
+                      </div>
+                      ${renderAttemptTrailHtml(st.roundHistory)}
+                    </div>
+                    <div style="font-size:14px;font-weight:600;color:var(--ink-primary);">${esc(q.stem)}</div>
+                    ${st.note ? `<div style="font-size:12.5px;padding:6px 10px;background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:4px;color:var(--ink-secondary);"><strong>笔记：</strong>${esc(st.note)}</div>` : ""}
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                        ${(q.eventIds || []).slice(0, 1).map((eid) => {
+                          const info = getNodeDisplayInfo("event", eid);
+                          return info ? `<button type="button" class="mtg-anchor-btn" data-jump-timeline-event="${eid}" data-jump-stage-id="${info.stageId}">定位时间轴 →</button>` : "";
+                        }).join("")}
+                        <button type="button" class="mini-btn" data-open-single-qid="${esc(q.id)}">查看解析 / 重练</button>
+                      </div>
+                      ${st.everWrong ? `
+                        <button type="button" class="mini-btn" data-toggle-mistake-resolved="${esc(q.id)}">
+                          ${st.mistakeResolved ? "已斩杀 · 恢复错题" : "✓ 标记已斩杀"}
+                        </button>
+                      ` : ""}
+                    </div>
+                  </article>
+                `;
+              }).join("")}
+            </div>
+          ` : `<div class="empty-state"><p>该分类下暂无记录。</p></div>`}
+        </section>
+      `;
+    }
+
+    function renderQuizView() {
+      const wrap = document.getElementById("quiz-wrap");
+      const r = state.quiz.currentRound;
+      const maxR = getMaxRoundNumber();
+      let roundOpts = "";
+      for (let i = 1; i <= maxR; i++) {
+        roundOpts += `<option value="${i}" ${i === r ? "selected" : ""}>${roundLabel(i)}</option>`;
+      }
+      const subtab = state.quizFilter.subtab || "practice";
+
+      if (subtab === "practice" && !quizDeckIds.length) {
+        buildQuizDeck();
+      }
+
+      wrap.innerHTML = `
+        <div class="quiz-top-strip">
+          <div class="quiz-subtabs" role="tablist" aria-label="真题中心子页面">
+            <button type="button" class="quiz-subtab ${subtab === "practice" ? "active" : ""}" data-quiz-subtab="practice">真题刷题实战</button>
+            <button type="button" class="quiz-subtab ${subtab === "stats" ? "active" : ""}" data-quiz-subtab="stats">错题统计与多刷复盘</button>
+          </div>
+          <div class="quiz-round-bar">
+            <label for="main-round-select" style="font-size:12.5px;font-weight:700;color:var(--ink-secondary);">当前刷题轮次：</label>
+            <select class="ui-select" id="main-round-select">${roundOpts}</select>
+            <button type="button" class="secondary-btn" id="btn-main-new-round">+ 开启第 ${maxR + 1} 刷</button>
+            <label style="display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink-secondary);cursor:pointer;">
+              <input type="checkbox" id="chk-auto-resolve" ${state.quiz.autoResolveOnCorrect ? "checked" : ""} />
+              <span>新一刷做对自动斩杀错题</span>
+            </label>
+          </div>
+        </div>
+        ${subtab === "practice" ? renderQuizPracticeView() : renderQuizStatsView()}
+      `;
+    }
+
+    // =========================================================================
+    // 8. GLOBAL SEARCH (TIMELINE + MEETINGS + LOGICS + 151 EXAM QUESTIONS)
     // =========================================================================
     function renderSearchOverlay(query) {
       const overlay = document.getElementById("search-overlay");
@@ -4149,9 +6456,16 @@
         });
       });
 
-      const totalHits = eventHits.length + mtgHits.length + logicHits.length;
+      const quizHits = QUESTIONS.filter((item) =>
+        String(item.year).includes(lower) ||
+        item.stem.toLowerCase().includes(lower) ||
+        item.analysis.toLowerCase().includes(lower) ||
+        (item.tags || []).some((t) => t.toLowerCase().includes(lower))
+      );
+
+      const totalHits = eventHits.length + mtgHits.length + logicHits.length + quizHits.length;
       if (totalHits === 0) {
-        overlay.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-secondary)">未找到与“${esc(q)}”相关的史实、会议或政策链</div>`;
+        overlay.innerHTML = `<div style="padding:18px;text-align:center;color:var(--ink-secondary)">未找到与“${esc(q)}”相关的史实、会议或真题</div>`;
         overlay.hidden = false;
         return;
       }
@@ -4159,7 +6473,7 @@
       let html = `<div style="font-size:12px;color:var(--ink-secondary);padding:2px 8px 6px;">共命中 ${totalHits} 条结果</div>`;
       if (eventHits.length) {
         html += `<div class="search-group-title">时间轴节点 (${eventHits.length})</div>`;
-        html += eventHits.slice(0, 12).map((h) => `
+        html += eventHits.slice(0, 10).map((h) => `
           <button type="button" class="search-hit" data-hit-type="event" data-stage-id="${h.stageId}" data-target-id="${h.targetId}">
             <span class="tabular" style="font-weight:700;color:var(--chrome-navy);flex-shrink:0">${esc(h.label)}</span>
             <span>${highlight(h.text)}</span>
@@ -4168,16 +6482,25 @@
       }
       if (mtgHits.length) {
         html += `<div class="search-group-title">重要会议详注 (${mtgHits.length})</div>`;
-        html += mtgHits.slice(0, 12).map((m) => `
+        html += mtgHits.slice(0, 10).map((m) => `
           <button type="button" class="search-hit" data-hit-type="meeting" data-stage-id="${m.stageId}" data-meeting-id="${m.id}" data-event-id="${m.eventId}">
             <span class="tabular" style="font-weight:700;color:var(--accent-cobalt);flex-shrink:0">${m.year}</span>
             <span><strong>${highlight(m.name)}</strong> — ${highlight(m.decision)} ${highlight(m.significance)}</span>
           </button>
         `).join("");
       }
+      if (quizHits.length) {
+        html += `<div class="search-group-title">考研真题 (${quizHits.length})</div>`;
+        html += quizHits.slice(0, 10).map((item) => `
+          <button type="button" class="search-hit" data-hit-type="quiz" data-qid="${esc(item.id)}">
+            <span class="tabular" style="font-weight:700;color:var(--pivot-crimson);flex-shrink:0">${item.year}-${String(item.num).padStart(2, "0")}</span>
+            <span><strong>[${item.type === "single" ? "单" : "多"} · ${esc(item.subject)}]</strong> ${highlight(item.stem.slice(0, 80))}</span>
+          </button>
+        `).join("");
+      }
       if (logicHits.length) {
         html += `<div class="search-group-title">总钥匙、逻辑与政策链 (${logicHits.length})</div>`;
-        html += logicHits.slice(0, 10).map((h) => `
+        html += logicHits.slice(0, 8).map((h) => `
           <button type="button" class="search-hit" data-hit-type="logic" data-view="${h.view}" data-stage-id="${h.stageId || ""}" data-target-id="${h.targetId}">
             <span style="font-weight:700;color:var(--stage-early);flex-shrink:0">${esc(h.label)}</span>
             <span>${highlight(h.text)}</span>
@@ -4190,27 +6513,507 @@
     }
 
     // =========================================================================
-    // 9. SYNC DIALOG (LOCAL + CROSS-DEVICE SYNC CODE + JSON)
+    // 9. LOCAL BACKUP, MERGE ENGINE & FINE-GRAINED PAT GITHUB PRIVATE SYNC
     // =========================================================================
-    function encodeSyncCode() {
-      const payload = { v: 1, m: state.mastery };
-      const bytes = new TextEncoder().encode(JSON.stringify(payload));
+    const MAX_SYNC_BYTES = 512 * 1024; // 512 KB sync payload safety cap
+
+    function defaultGitHubConfig() {
+      return {
+        owner: "",
+        repo: "",
+        branch: "main",
+        filePath: "sync/state.json",
+        token: "",
+        autoSync: true
+      };
+    }
+
+    function loadGitHubConfig() {
+      const base = defaultGitHubConfig();
+      try {
+        const raw = localStorage.getItem(GH_CFG_KEY);
+        if (!raw) return base;
+        const parsed = JSON.parse(raw);
+        return {
+          ...base,
+          ...parsed,
+          owner: String(parsed.owner || base.owner).trim(),
+          repo: String(parsed.repo || base.repo).trim(),
+          branch: String(parsed.branch || base.branch).trim() || "main",
+          filePath: String(parsed.filePath || base.filePath).replace(/^\/+/, "").trim() || "sync/state.json",
+          token: String(parsed.token || "").trim(),
+          autoSync: parsed.autoSync !== false
+        };
+      } catch (e) {
+        return base;
+      }
+    }
+
+    function saveGitHubConfig(cfg) {
+      try {
+        localStorage.setItem(GH_CFG_KEY, JSON.stringify({
+          owner: String(cfg.owner || "").trim(),
+          repo: String(cfg.repo || "").trim(),
+          branch: String(cfg.branch || "main").trim() || "main",
+          filePath: String(cfg.filePath || "sync/state.json").replace(/^\/+/, "").trim() || "sync/state.json",
+          token: String(cfg.token || "").trim(),
+          autoSync: Boolean(cfg.autoSync)
+        }));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function clearGitHubToken() {
+      const cfg = loadGitHubConfig();
+      cfg.token = "";
+      saveGitHubConfig(cfg);
+      ghRuntime = { status: "idle", message: "已清除本机 Fine-grained Token", isPrivate: null, lastSyncedAt: 0 };
+      renderProgressHeader();
+    }
+
+    function buildSyncPayload() {
+      return {
+        schemaVersion: 2,
+        app: "shigang-timeline",
+        updatedAt: state.updatedAt || Date.now(),
+        mastery: { ...state.mastery },
+        masteryUpdatedAt: { ...state.masteryUpdatedAt },
+        quiz: {
+          currentRound: state.quiz.currentRound,
+          autoResolveOnCorrect: state.quiz.autoResolveOnCorrect,
+          records: normalizeQuizRecords(state.quiz.records)
+        }
+      };
+    }
+
+    function savePreSyncSnapshot() {
+      try {
+        localStorage.setItem(PRE_SYNC_BACKUP_KEY, JSON.stringify({
+          savedAt: Date.now(),
+          payload: buildSyncPayload()
+        }));
+      } catch (e) {
+        // Ignore
+      }
+    }
+
+    function loadPreSyncSnapshot() {
+      try {
+        const raw = localStorage.getItem(PRE_SYNC_BACKUP_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function parseAnySyncObject(obj) {
+      if (!obj || typeof obj !== "object") throw new Error("数据格式无效");
+      // v2 sync code compact format
+      if (obj.v === 2) {
+        const recs = {};
+        Object.entries(obj.qr || {}).forEach(([qid, arr]) => {
+          recs[qid] = {
+            attempts: Array.isArray(arr[0]) ? arr[0].map((a) => ({ round: a[0], selected: String(a[1] || "").split(""), correct: Boolean(a[2]), at: a[3] || 0 })) : [],
+            mistakeResolved: Boolean(arr[1]),
+            starred: Boolean(arr[2]),
+            note: String(arr[3] || ""),
+            updatedAt: Number(arr[4]) || 0
+          };
+        });
+        return {
+          schemaVersion: 2,
+          updatedAt: Number(obj.u) || Date.now(),
+          mastery: obj.m || {},
+          masteryUpdatedAt: obj.mu || {},
+          quiz: {
+            currentRound: Number(obj.cr) || 1,
+            autoResolveOnCorrect: Boolean(obj.ar),
+            records: normalizeQuizRecords(recs)
+          }
+        };
+      }
+      // v1 sync code or v1 JSON backup
+      if (obj.v === 1 || (!obj.schemaVersion && (obj.m || obj.mastery))) {
+        const m = obj.m || obj.mastery || {};
+        return {
+          schemaVersion: 1,
+          updatedAt: obj.exportedAt ? Date.parse(obj.exportedAt) || Date.now() : Date.now(),
+          mastery: m,
+          masteryUpdatedAt: {},
+          quiz: null
+        };
+      }
+      // v2 full JSON payload
+      if (obj.schemaVersion === 2 || (obj.mastery && obj.quiz)) {
+        return {
+          schemaVersion: 2,
+          updatedAt: Number(obj.updatedAt) || Date.now(),
+          mastery: { ...(obj.mastery || {}) },
+          masteryUpdatedAt: { ...(obj.masteryUpdatedAt || {}) },
+          quiz: obj.quiz ? {
+            currentRound: Math.max(1, Math.floor(Number(obj.quiz.currentRound) || 1)),
+            autoResolveOnCorrect: Boolean(obj.quiz.autoResolveOnCorrect),
+            records: normalizeQuizRecords(obj.quiz.records)
+          } : null
+        };
+      }
+      throw new Error("未识别的同步数据结构");
+    }
+
+    function mergeSyncPayload(local, remoteInput) {
+      const remote = parseAnySyncObject(remoteInput);
+      const mergedMastery = { ...(local.mastery || {}) };
+      const mergedMasteryTs = { ...(local.masteryUpdatedAt || {}) };
+
+      const allMKeys = new Set([...Object.keys(mergedMastery), ...Object.keys(remote.mastery || {}), ...Object.keys(remote.masteryUpdatedAt || {})]);
+      allMKeys.forEach((k) => {
+        const lVal = mergedMastery[k] || "unseen";
+        const rVal = (remote.mastery && remote.mastery[k]) || "unseen";
+        const lTs = Number(mergedMasteryTs[k]) || 0;
+        const rTs = Number((remote.masteryUpdatedAt && remote.masteryUpdatedAt[k]) || 0);
+        if (rTs > lTs || (rTs === 0 && lTs === 0 && lVal === "unseen" && rVal !== "unseen")) {
+          if (rVal === "unseen") delete mergedMastery[k];
+          else mergedMastery[k] = rVal;
+          if (rTs > 0) mergedMasteryTs[k] = rTs;
+        }
+      });
+
+      const lQuiz = local.quiz || { currentRound: 1, autoResolveOnCorrect: false, records: {} };
+      const rQuiz = remote.quiz || { currentRound: 1, autoResolveOnCorrect: false, records: {} };
+      const mergedRecords = {};
+      const allQids = new Set([...Object.keys(lQuiz.records || {}), ...Object.keys(rQuiz.records || {})]);
+
+      allQids.forEach((qid) => {
+        const lr = lQuiz.records[qid];
+        const rr = rQuiz.records[qid];
+        if (!lr && rr) {
+          mergedRecords[qid] = rr;
+          return;
+        }
+        if (lr && !rr) {
+          mergedRecords[qid] = lr;
+          return;
+        }
+        // Merge attempts with deterministic tuple deduplication
+        const seen = new Set();
+        const combined = [];
+        [...(lr.attempts || []), ...(rr.attempts || [])].forEach((a) => {
+          const key = `${a.round}|${a.at}|${(a.selected || []).join("")}`;
+          if (!seen.has(key)) {
+            seen.add(key);
+            combined.push(a);
+          }
+        });
+        combined.sort((x, y) => x.at - y.at);
+        const lTs = Number(lr.updatedAt) || 0;
+        const rTs = Number(rr.updatedAt) || 0;
+        const newer = rTs > lTs ? rr : lr;
+        // If one side has a newer attempt making it wrong after resolved, keep newer's flag
+        mergedRecords[qid] = {
+          attempts: combined,
+          mistakeResolved: newer.mistakeResolved,
+          starred: newer.starred,
+          note: newer.note || (lr.note || rr.note || ""),
+          updatedAt: Math.max(lTs, rTs)
+        };
+      });
+
+      return {
+        schemaVersion: 2,
+        app: "shigang-timeline",
+        updatedAt: Math.max(Number(local.updatedAt) || 0, Number(remote.updatedAt) || 0, Date.now()),
+        mastery: mergedMastery,
+        masteryUpdatedAt: mergedMasteryTs,
+        quiz: {
+          currentRound: Math.max(Number(lQuiz.currentRound) || 1, Number(rQuiz.currentRound) || 1),
+          autoResolveOnCorrect: (remote.updatedAt || 0) > (local.updatedAt || 0) ? Boolean(rQuiz.autoResolveOnCorrect) : Boolean(lQuiz.autoResolveOnCorrect),
+          records: mergedRecords
+        }
+      };
+    }
+
+    function applySyncPayload(payload, mode = "merge") {
+      savePreSyncSnapshot();
+      const normalized = parseAnySyncObject(payload);
+      const next = mode === "replace"
+        ? {
+            mastery: normalized.mastery || {},
+            masteryUpdatedAt: normalized.masteryUpdatedAt || {},
+            quiz: normalized.quiz || { currentRound: 1, autoResolveOnCorrect: false, records: {} },
+            updatedAt: normalized.updatedAt || Date.now()
+          }
+        : mergeSyncPayload(buildSyncPayload(), normalized);
+
+      state.mastery = next.mastery;
+      state.masteryUpdatedAt = next.masteryUpdatedAt;
+      state.quiz = next.quiz;
+      state.updatedAt = next.updatedAt;
+      revealedQuestions.clear();
+      draftSelections.clear();
+      repracticeSet.clear();
+      saveState();
+      buildQuizDeck();
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
       let bin = "";
-      bytes.forEach((b) => { bin += String.fromCharCode(b); });
-      return "sg26:" + btoa(bin);
+      const chunkSize = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunkSize) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+      }
+      return btoa(bin);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || "").replace(/\s+/g, "");
+      const bin = atob(clean);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    function encodeSyncCode() {
+      const compactRecords = {};
+      Object.entries(state.quiz.records || {}).forEach(([qid, rec]) => {
+        if (!rec.attempts.length && !rec.starred && !rec.note && !rec.mistakeResolved) return;
+        compactRecords[qid] = [
+          rec.attempts.map((a) => [a.round, a.selected.join(""), a.correct ? 1 : 0, a.at]),
+          rec.mistakeResolved ? 1 : 0,
+          rec.starred ? 1 : 0,
+          rec.note || "",
+          rec.updatedAt || 0
+        ];
+      });
+      const payload = {
+        v: 2,
+        u: state.updatedAt || Date.now(),
+        m: state.mastery,
+        mu: state.masteryUpdatedAt,
+        cr: state.quiz.currentRound,
+        ar: state.quiz.autoResolveOnCorrect ? 1 : 0,
+        qr: compactRecords
+      };
+      return "sg26:" + utf8ToBase64(JSON.stringify(payload));
     }
 
     function decodeSyncCode(str) {
       const s = str.trim();
       if (s.startsWith("sg26:")) {
-        const bin = atob(s.slice(5));
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const obj = JSON.parse(new TextDecoder().decode(bytes));
-        return obj.m || {};
+        return parseAnySyncObject(JSON.parse(base64ToUtf8(s.slice(5))));
       }
-      const parsed = JSON.parse(s);
-      return parsed.mastery || parsed.m || {};
+      return parseAnySyncObject(JSON.parse(s));
+    }
+
+    // GitHub REST API Helpers (Fine-grained PAT compatible)
+    function ghHeaders(token) {
+      return {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2022-11-28"
+      };
+    }
+
+    function encodeRepoPath(pathStr) {
+      return pathStr.split("/").filter(Boolean).map((seg) => encodeURIComponent(seg)).join("/");
+    }
+
+    function formatGhError(status, bodyText) {
+      if (status === 401) return "Token 无效或已过期 (401)，请检查 Fine-grained PAT 是否完整复制。";
+      if (status === 403) return "权限不足或触发限流 (403)，请确认该 Fine-grained PAT 已勾选此仓库且 Contents 权限设为 Read and write。";
+      if (status === 404) return "未找到目标仓库或分支 (404)，若为私人仓库请检查仓库名拼写及 PAT 是否授权该仓库。";
+      if (status === 409 || status === 422) return `云端版本冲突 (${status})，请重试合并同步。`;
+      return `GitHub API 错误 (${status})：${bodyText ? bodyText.slice(0, 120) : "未知错误"}`;
+    }
+
+    async function testGitHubConnection(cfgInput) {
+      const cfg = cfgInput || loadGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        ghRuntime = { status: "error", message: "请先填写 GitHub 用户名、私人仓库名与 Fine-grained Token。", isPrivate: null, lastSyncedAt: ghRuntime.lastSyncedAt };
+        return ghRuntime;
+      }
+      ghRuntime = { ...ghRuntime, status: "syncing", message: "正在测试与 GitHub 私人仓库的连接..." };
+      renderProgressHeader();
+
+      try {
+        const repoResp = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}`, {
+          headers: ghHeaders(cfg.token),
+          cache: "no-store"
+        });
+        if (!repoResp.ok) {
+          const txt = await repoResp.text().catch(() => "");
+          ghRuntime = { status: "error", message: formatGhError(repoResp.status, txt), isPrivate: null, lastSyncedAt: ghRuntime.lastSyncedAt };
+          return ghRuntime;
+        }
+        const repoJson = await repoResp.json();
+        const isPriv = Boolean(repoJson.private);
+        if (repoJson.permissions && repoJson.permissions.push === false) {
+          ghRuntime = { status: "error", message: "当前 Token 仅对此仓库有只读权限，请把 Repository permissions → Contents 设为 Read and write。", isPrivate: isPriv, lastSyncedAt: ghRuntime.lastSyncedAt };
+          return ghRuntime;
+        }
+
+        const encPath = encodeRepoPath(cfg.filePath);
+        const fileResp = await fetch(`https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encPath}?ref=${encodeURIComponent(cfg.branch)}`, {
+          headers: ghHeaders(cfg.token),
+          cache: "no-store"
+        });
+
+        let fileInfo = "";
+        if (fileResp.status === 404) {
+          fileInfo = `远端文件 ${cfg.filePath} 尚未创建，首次同步将自动生成。`;
+        } else if (fileResp.ok) {
+          fileInfo = `已定位远端同步文件 ${cfg.filePath}，可随时双向合并同步。`;
+        } else {
+          const txt = await fileResp.text().catch(() => "");
+          ghRuntime = { status: "error", message: formatGhError(fileResp.status, txt), isPrivate: isPriv, lastSyncedAt: ghRuntime.lastSyncedAt };
+          return ghRuntime;
+        }
+
+        ghRuntime = {
+          status: "ok",
+          isPrivate: isPriv,
+          lastSyncedAt: ghRuntime.lastSyncedAt,
+          message: isPriv
+            ? `已安全连接私人仓库 ${cfg.owner}/${cfg.repo}（${cfg.branch}）。${fileInfo}`
+            : `警告：${cfg.owner}/${cfg.repo} 当前为公开仓库(Public)！建议到仓库 Settings 改为 Private 以保护个人做题笔记。${fileInfo}`
+        };
+        return ghRuntime;
+      } catch (err) {
+        ghRuntime = { status: "error", message: `网络请求失败：${err.message || "请检查网络或浏览器跨域拦截"}`, isPrivate: null, lastSyncedAt: ghRuntime.lastSyncedAt };
+        return ghRuntime;
+      } finally {
+        renderProgressHeader();
+      }
+    }
+
+    async function syncWithGitHub(mode = "merge", silent = false) {
+      const cfg = loadGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) {
+        if (!silent) showToast("请先配置 GitHub 私人仓库与 Fine-grained Token");
+        return false;
+      }
+
+      ghRuntime = { ...ghRuntime, status: "syncing", message: "正在与 GitHub 私密仓库同步..." };
+      renderProgressHeader();
+
+      const encPath = encodeRepoPath(cfg.filePath);
+      const baseUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${encPath}`;
+
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          // 1. Fetch remote file (if exists)
+          const getResp = await fetch(`${baseUrl}?ref=${encodeURIComponent(cfg.branch)}`, {
+            headers: ghHeaders(cfg.token),
+            cache: "no-store"
+          });
+
+          let remoteSha = null;
+          let remoteObj = null;
+
+          if (getResp.status === 200) {
+            const fileMeta = await getResp.json();
+            remoteSha = fileMeta.sha;
+            if (fileMeta.size && fileMeta.size > MAX_SYNC_BYTES) {
+              throw new Error(`远端同步文件超过 512 KB 安全上限（当前 ${Math.round(fileMeta.size / 1024)} KB）`);
+            }
+            if (fileMeta.content) {
+              const decodedStr = base64ToUtf8(fileMeta.content);
+              remoteObj = JSON.parse(decodedStr);
+            }
+          } else if (getResp.status !== 404) {
+            const txt = await getResp.text().catch(() => "");
+            throw new Error(formatGhError(getResp.status, txt));
+          }
+
+          if (mode === "pull") {
+            if (!remoteObj) {
+              throw new Error(`远端 ${cfg.filePath} 尚无数据文件，无法拉取。`);
+            }
+            applySyncPayload(remoteObj, "replace");
+            const now = Date.now();
+            ghRuntime = { status: "ok", isPrivate: ghRuntime.isPrivate, lastSyncedAt: now, message: `已从 GitHub 拉取覆盖本地（${new Date(now).toLocaleTimeString("zh-CN")}）` };
+            if (!silent) showToast("已从 GitHub 私密仓库拉取恢复");
+            return true;
+          }
+
+          let payloadToUpload = buildSyncPayload();
+          if (mode === "merge" && remoteObj) {
+            applySyncPayload(remoteObj, "merge");
+            payloadToUpload = buildSyncPayload();
+          }
+
+          const jsonText = JSON.stringify(payloadToUpload, null, 2);
+          const byteLen = new TextEncoder().encode(jsonText).length;
+          if (byteLen > MAX_SYNC_BYTES) {
+            throw new Error(`同步数据体积 (${Math.round(byteLen / 1024)} KB) 超出 512 KB 上限，请精简长篇笔记后重试`);
+          }
+
+          const putBody = {
+            message: `sync: ${mode} at ${new Date().toISOString()}`,
+            content: utf8ToBase64(jsonText),
+            branch: cfg.branch
+          };
+          if (remoteSha) putBody.sha = remoteSha;
+
+          const putResp = await fetch(baseUrl, {
+            method: "PUT",
+            headers: {
+              ...ghHeaders(cfg.token),
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(putBody)
+          });
+
+          if ((putResp.status === 409 || putResp.status === 422) && attempt < 2) {
+            // Conflict: retry loop to re-fetch latest SHA and merge
+            continue;
+          }
+          if (!putResp.ok) {
+            const txt = await putResp.text().catch(() => "");
+            throw new Error(formatGhError(putResp.status, txt));
+          }
+
+          const now = Date.now();
+          ghRuntime = {
+            status: "ok",
+            isPrivate: ghRuntime.isPrivate,
+            lastSyncedAt: now,
+            message: `${mode === "merge" ? "双向智能合并" : "本地覆盖推送"}成功（${new Date(now).toLocaleTimeString("zh-CN")}）`
+          };
+          renderAll();
+          if (!silent) showToast("GitHub 私密同步完成");
+          return true;
+        } catch (err) {
+          if (attempt === 2 || !String(err.message || "").includes("冲突")) {
+            ghRuntime = { status: "error", isPrivate: ghRuntime.isPrivate, lastSyncedAt: ghRuntime.lastSyncedAt, message: err.message || "同步失败" };
+            renderProgressHeader();
+            if (!silent) showToast(ghRuntime.message);
+            return false;
+          }
+        }
+      }
+      return false;
+    }
+
+    function scheduleGitHubAutoSync() {
+      const cfg = loadGitHubConfig();
+      if (!cfg.owner || !cfg.repo || !cfg.token) return;
+      if (cfg.autoSync) {
+        ghRuntime = { ...ghRuntime, status: "dirty" };
+        renderProgressHeader();
+        clearTimeout(ghAutoSyncTimer);
+        ghAutoSyncTimer = setTimeout(() => {
+          syncWithGitHub("merge", true).then(() => {
+            if (document.getElementById("sync-dialog")?.open && syncDialogTab === "github") {
+              renderSyncDialog();
+            }
+          });
+        }, 4000);
+      } else {
+        ghRuntime = { ...ghRuntime, status: "dirty" };
+        renderProgressHeader();
+      }
     }
 
     function renderSyncDialog() {
@@ -4218,45 +7021,161 @@
       const mastered = TRACKABLE_IDS.filter((id) => getMastery(id) === "mastered").length;
       const vague = TRACKABLE_IDS.filter((id) => getMastery(id) === "vague").length;
       const unseen = total - mastered - vague;
-      const syncCode = encodeSyncCode();
+      const rSum = computeRoundSummary(state.quiz.currentRound);
+      const activeWrongCnt = QUESTIONS.filter((q) => getQuestionStats(q.id).isActiveWrong).length;
+      const cfg = loadGitHubConfig();
+      const preSnap = loadPreSyncSnapshot();
+
+      let tabBody = "";
+      if (syncDialogTab === "github") {
+        const bannerCls = ghRuntime.status === "ok"
+          ? (ghRuntime.isPrivate === false ? "warn" : "ok")
+          : ghRuntime.status === "error"
+          ? "err"
+          : "";
+        tabBody = `
+          <div class="gh-status-banner ${bannerCls}">
+            <strong>连接状态：</strong>${esc(ghRuntime.message || (cfg.token && cfg.owner && cfg.repo ? `已配置 ${cfg.owner}/${cfg.repo}（${cfg.branch}），点击测试或立即同步。` : `请填写你的 GitHub 用户名、私人同步仓库名与 Fine-grained PAT 以启用多端同步。`))}
+          </div>
+
+          <div class="gh-form-grid">
+            <div class="field-group">
+              <label class="field-label" for="gh-owner">GitHub 用户名</label>
+              <input class="ui-input" id="gh-owner" type="text" value="${esc(cfg.owner)}" placeholder="例如 your-github-username" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gh-repo">私人同步仓库名（Private）</label>
+              <input class="ui-input" id="gh-repo" type="text" value="${esc(cfg.repo)}" placeholder="例如 my-study-sync" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gh-branch">分支名</label>
+              <input class="ui-input" id="gh-branch" type="text" value="${esc(cfg.branch)}" placeholder="main" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="gh-path">同步数据路径</label>
+              <input class="ui-input" id="gh-path" type="text" value="${esc(cfg.filePath)}" placeholder="sync/state.json" />
+            </div>
+            <div class="field-group full">
+              <label class="field-label" for="gh-token">Fine-grained Personal Access Token（仅存本机浏览器，绝不导出或上传）</label>
+              <div style="display:flex;gap:6px;">
+                <input class="ui-input" id="gh-token" type="password" style="flex:1;font-family:var(--font-mono);" value="${esc(cfg.token)}" placeholder="github_pat_..." autocomplete="off" />
+                <button type="button" class="secondary-btn" id="btn-gh-toggle-vis">显隐</button>
+              </div>
+            </div>
+          </div>
+
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;">
+            <input type="checkbox" id="gh-autosync" ${cfg.autoSync ? "checked" : ""} />
+            <span>背诵或刷题变动后自动双向合并同步（4 秒防抖）</span>
+          </label>
+
+          <div class="dialog-row">
+            <button type="button" class="secondary-btn" id="btn-gh-save">保存配置</button>
+            <button type="button" class="secondary-btn" id="btn-gh-test">测试连接</button>
+            <button type="button" class="primary-btn" id="btn-gh-sync-merge">立即双向智能同步</button>
+          </div>
+          <div class="dialog-row">
+            <button type="button" class="secondary-btn" id="btn-gh-pull">仅从云端拉取覆盖</button>
+            <button type="button" class="secondary-btn" id="btn-gh-push">仅本地强制推送</button>
+            ${preSnap ? `<button type="button" class="secondary-btn" id="btn-restore-presync" title="恢复上次同步前本机快照">撤销上次同步</button>` : ""}
+            ${cfg.token ? `<button type="button" class="danger-btn" id="btn-gh-clear-token">断开并清除本机 Token</button>` : ""}
+          </div>
+
+          <details class="drawer-recite-details">
+            <summary>1 分钟申请 Fine-grained PAT 最小权限教程（仅授权此私人仓库）</summary>
+            <div class="drawer-recite-content" style="font-size:12.5px;">
+              <div>1. 打开 GitHub 生成页面：<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="color:var(--accent-cobalt);font-weight:600;">github.com/settings/personal-access-tokens/new ↗</a></div>
+              <div style="margin-top:4px;">2. <strong>Repository access</strong> 选择 <code>Only select repositories</code> → 仅勾选你用于同步的私人仓库${cfg.repo ? `（当前已填 <code>${esc(cfg.repo)}</code>）` : ""}。</div>
+              <div style="margin-top:4px;">3. <strong>Repository permissions</strong> 展开后将 <code>Contents</code> 设为 <code>Read and write</code>（其余权限全留 No access）。</div>
+              <div style="margin-top:4px;">4. 生成以 <code>github_pat_</code> 开头的令牌，分别粘贴到电脑、iPad、手机即可实现自动防冲突合并同步。</div>
+            </div>
+          </details>
+        `;
+      } else if (syncDialogTab === "backup") {
+        const syncCode = encodeSyncCode();
+        const isBigCode = syncCode.length > 4096;
+        tabBody = `
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;">
+            <div style="background:var(--state-mastered-bg);border:1px solid var(--state-mastered-border);padding:8px;border-radius:6px;text-align:center;">
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--state-mastered)">${mastered}/${total}</div>
+              <div style="font-size:11.5px;color:var(--state-mastered)">已掌握</div>
+            </div>
+            <div style="background:var(--state-vague-bg);border:1px solid var(--state-vague-border);padding:8px;border-radius:6px;text-align:center;">
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--state-vague)">${vague}</div>
+              <div style="font-size:11.5px;color:var(--state-vague)">模糊待刷</div>
+            </div>
+            <div style="background:var(--accent-cobalt-soft);border:1px solid var(--accent-cobalt-border);padding:8px;border-radius:6px;text-align:center;">
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--accent-cobalt)">${rSum.done}/${rSum.total}</div>
+              <div style="font-size:11.5px;color:var(--accent-cobalt)">${roundLabel(state.quiz.currentRound)}真题</div>
+            </div>
+            <div style="background:var(--pivot-crimson-soft);border:1px solid var(--pivot-crimson-border);padding:8px;border-radius:6px;text-align:center;">
+              <div class="tabular" style="font-size:18px;font-weight:700;color:var(--pivot-crimson)">${activeWrongCnt}</div>
+              <div style="font-size:11.5px;color:var(--pivot-crimson)">活跃错题</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:700;margin-bottom:6px;">JSON 备份导出与导入（含背诵熟练度 + 一刷/二刷全部做题记录与笔记，不含 Token）</div>
+            <div class="dialog-row">
+              <button type="button" class="primary-btn" id="btn-export-json">导出完整备份 JSON</button>
+              <label class="secondary-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+                <span>智能合并导入 JSON</span>
+                <input type="file" id="input-import-json-merge" accept="application/json" style="display:none" />
+              </label>
+              <label class="secondary-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
+                <span>覆盖恢复 JSON</span>
+                <input type="file" id="input-import-json-replace" accept="application/json" style="display:none" />
+              </label>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:12px;">
+            <label for="sync-code-box" style="display:block;font-weight:700;margin-bottom:4px;">跨设备同步口令（兼容旧版 sg26: 口令）</label>
+            ${isBigCode ? `<div style="font-size:12px;color:var(--state-vague);margin-bottom:4px;">提示：当前刷题与笔记记录较多（${Math.round(syncCode.length / 1024)} KB），更推荐使用上方 JSON 备份或 GitHub 私密仓库同步。</div>` : ""}
+            <textarea id="sync-code-box" class="sync-textarea" aria-label="进度同步口令">${esc(syncCode)}</textarea>
+            <div class="dialog-row" style="margin-top:8px;">
+              <button type="button" class="secondary-btn" id="btn-copy-sync-code">复制同步口令</button>
+              <button type="button" class="secondary-btn" id="btn-apply-sync-code-merge">合并恢复口令</button>
+              <button type="button" class="secondary-btn" id="btn-apply-sync-code-replace">覆盖恢复口令</button>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-hairline);padding-top:12px;">
+            <div style="font-weight:700;margin-bottom:8px;">分级重置</div>
+            <div class="dialog-row">
+              <button type="button" class="danger-btn" id="btn-reset-mastery-only">仅清空背诵熟练度</button>
+              <button type="button" class="danger-btn" id="btn-reset-quiz-only">仅清空真题与错题记录</button>
+              <button type="button" class="danger-btn" id="btn-reset-progress">清空全部数据</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const rounds = computeAllRoundsComparison();
+        tabBody = `
+          <div style="font-size:13px;color:var(--ink-secondary);">管理你的一刷、二刷、三刷历次刷题轮次。开启新一刷不会清空历史错题和笔记，而是忠实保留每轮作答轨迹并对比正确率提升。</div>
+          <div class="round-compare-grid">
+            ${rounds.map((rs) => `
+              <div class="round-card ${rs.round === state.quiz.currentRound ? "active" : ""}">
+                <strong>${roundLabel(rs.round)} ${rs.round === state.quiz.currentRound ? "（当前）" : ""}</strong>
+                <div class="tabular" style="font-size:13px;">已刷 ${rs.done}/${rs.total} · 正确率 ${rs.done ? `${rs.accuracy}%` : "—"}</div>
+                ${rs.round !== state.quiz.currentRound ? `<button type="button" class="mini-btn" data-switch-round="${rs.round}">切至${roundLabel(rs.round)}</button>` : ""}
+              </div>
+            `).join("")}
+          </div>
+          <div class="dialog-row">
+            <button type="button" class="primary-btn" id="btn-dialog-new-round">+ 开启第 ${getMaxRoundNumber() + 1} 刷</button>
+          </div>
+        `;
+      }
 
       const body = document.getElementById("sync-dialog-body");
       body.innerHTML = `
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-          <div style="background:var(--state-mastered-bg);border:1px solid var(--state-mastered-border);padding:10px;border-radius:6px;text-align:center;">
-            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--state-mastered)">${mastered}</div>
-            <div style="font-size:12px;color:var(--state-mastered)">已掌握</div>
-          </div>
-          <div style="background:var(--state-vague-bg);border:1px solid var(--state-vague-border);padding:10px;border-radius:6px;text-align:center;">
-            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--state-vague)">${vague}</div>
-            <div style="font-size:12px;color:var(--state-vague)">模糊待刷</div>
-          </div>
-          <div style="background:var(--state-unseen-bg);border:1px solid var(--state-unseen-border);padding:10px;border-radius:6px;text-align:center;">
-            <div class="tabular" style="font-size:20px;font-weight:700;color:var(--chrome-navy)">${unseen}</div>
-            <div style="font-size:12px;color:var(--ink-secondary)">未背</div>
-          </div>
+        <div class="dialog-tabs" role="tablist">
+          <button type="button" class="dialog-tab ${syncDialogTab === "github" ? "active" : ""}" data-sync-tab="github">GitHub 私密同步</button>
+          <button type="button" class="dialog-tab ${syncDialogTab === "backup" ? "active" : ""}" data-sync-tab="backup">导入导出与口令</button>
+          <button type="button" class="dialog-tab ${syncDialogTab === "rounds" ? "active" : ""}" data-sync-tab="rounds">多刷轮次 (${roundLabel(state.quiz.currentRound)})</button>
         </div>
-
-        <div>
-          <label for="sync-code-box" style="display:block;font-weight:700;margin-bottom:6px;">跨设备同步口令（电脑 ↔ iPad ↔ 手机互传）</label>
-          <textarea id="sync-code-box" class="sync-textarea" aria-label="进度同步口令">${esc(syncCode)}</textarea>
-          <div class="dialog-row" style="margin-top:8px;">
-            <button type="button" class="primary-btn" id="btn-copy-sync-code">复制当前同步口令</button>
-            <button type="button" class="secondary-btn" id="btn-apply-sync-code">从输入框恢复进度</button>
-          </div>
-        </div>
-
-        <div style="border-top:1px solid var(--border-hairline);padding-top:12px;">
-          <div style="font-weight:700;margin-bottom:8px;">JSON 文件备份与重置</div>
-          <div class="dialog-row">
-            <button type="button" class="secondary-btn" id="btn-export-json">导出进度 JSON 文件</button>
-            <label class="secondary-btn" style="display:inline-flex;align-items:center;cursor:pointer;">
-              <span>导入 JSON 文件</span>
-              <input type="file" id="input-import-json" accept="application/json" style="display:none" />
-            </label>
-            <button type="button" class="danger-btn" id="btn-reset-progress">清空全部进度</button>
-          </div>
-        </div>
+        ${tabBody}
       `;
     }
 
@@ -4305,6 +7224,11 @@
       } else if (state.view === "flashcard") {
         if (!flashDeck.length) buildFlashDeck();
         renderFlashView();
+      } else if (state.view === "quiz") {
+        renderQuizView();
+      }
+      if (nodeQuizCtx && !document.getElementById("node-quiz-drawer").hidden) {
+        renderNodeQuizDrawer();
       }
       requestAnimationFrame(syncStickyTop);
     }
@@ -4346,11 +7270,48 @@
       });
     }
 
+    function openNewQuizRound() {
+      const nextR = getMaxRoundNumber() + 1;
+      state.quiz.currentRound = nextR;
+      revealedQuestions.clear();
+      draftSelections.clear();
+      repracticeSet.clear();
+      markDataMutated(true);
+      buildQuizDeck();
+      renderAll();
+      if (document.getElementById("sync-dialog")?.open) renderSyncDialog();
+      showToast(`已开启${roundLabel(nextR)}，历史错题轨迹与笔记完整保留`);
+    }
+
     // =========================================================================
     // 11. EVENT DELEGATION & KEYBOARD SHORTCUTS
     // =========================================================================
+    function collectGitHubFormInputs() {
+      const cfg = loadGitHubConfig();
+      const ownerEl = document.getElementById("gh-owner");
+      if (!ownerEl) return cfg;
+      return {
+        owner: ownerEl.value.trim(),
+        repo: document.getElementById("gh-repo").value.trim(),
+        branch: document.getElementById("gh-branch").value.trim() || "main",
+        filePath: document.getElementById("gh-path").value.replace(/^\/+/, "").trim() || "sync/state.json",
+        token: document.getElementById("gh-token").value.trim(),
+        autoSync: document.getElementById("gh-autosync").checked
+      };
+    }
+
     document.addEventListener("click", (e) => {
       const target = e.target;
+
+      // Theme cycle button
+      if (target.closest("#btn-cycle-theme")) {
+        const curIdx = THEMES.findIndex((t) => t.id === state.theme);
+        const nextTheme = THEMES[(curIdx + 1) % THEMES.length];
+        applyTheme(nextTheme.id);
+        saveState();
+        showToast(`已切换主题：${nextTheme.name}`);
+        return;
+      }
 
       // Cloze single-item reveal/hide
       const clozeBtn = target.closest("[data-cloze-key]");
@@ -4372,6 +7333,7 @@
         state.view = tabBtn.dataset.view;
         saveState();
         if (state.view === "flashcard") buildFlashDeck();
+        if (state.view === "quiz") buildQuizDeck();
         renderAll();
         window.scrollTo({ top: 0, behavior: "auto" });
         return;
@@ -4382,6 +7344,285 @@
         state.view = goViewBtn.dataset.goView;
         saveState();
         renderAll();
+        return;
+      }
+
+      // Cockpit quick actions
+      if (target.closest("#btn-cockpit-new-round") || target.closest("#btn-main-new-round") || target.closest("#btn-stats-new-round") || target.closest("#btn-nqd-new-round") || target.closest("#btn-dialog-new-round")) {
+        openNewQuizRound();
+        return;
+      }
+      if (target.closest("#btn-cockpit-wrong") || target.closest("#btn-stats-brush-active")) {
+        state.view = "quiz";
+        state.quizFilter.subtab = "practice";
+        state.quizFilter.preset = "active-wrong";
+        state.quizFilter.stage = "all";
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (target.closest("#btn-cockpit-stats")) {
+        state.view = "quiz";
+        state.quizFilter.subtab = "stats";
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "auto" });
+        return;
+      }
+      if (target.closest("#btn-cockpit-gh")) {
+        syncDialogTab = "github";
+        renderSyncDialog();
+        document.getElementById("sync-dialog").showModal();
+        return;
+      }
+
+      // Open Node / Meeting / Stage Quiz Drawer
+      const nodeQuizBtn = target.closest("[data-open-node-quiz]");
+      if (nodeQuizBtn) {
+        const kind = nodeQuizBtn.dataset.openNodeQuiz;
+        const nid = nodeQuizBtn.dataset.nodeId;
+        const idx = nodeQuizBtn.dataset.qIdx ? Number(nodeQuizBtn.dataset.qIdx) : 0;
+        openNodeQuiz(kind, nid, idx);
+        return;
+      }
+      if (target.closest("#btn-close-node-quiz") || target.id === "node-quiz-drawer") {
+        closeNodeQuizDrawer();
+        return;
+      }
+      if (target.closest("#btn-nqd-open-center") && nodeQuizCtx) {
+        const ctx = nodeQuizCtx;
+        closeNodeQuizDrawer();
+        state.view = "quiz";
+        state.quizFilter.subtab = "practice";
+        state.quizFilter.preset = "all";
+        state.quizFilter.subject = "all";
+        state.quizFilter.year = "all";
+        state.quizFilter.qtype = "all";
+        state.quizFilter.stage = ctx.stageId || "all";
+        saveState();
+        buildQuizDeck();
+        const targetQid = ctx.ids[ctx.idx];
+        const foundIdx = quizDeckIds.indexOf(targetQid);
+        quizIdx = foundIdx >= 0 ? foundIdx : 0;
+        renderAll();
+        return;
+      }
+      if (target.closest("#btn-nqd-expand-stage") && nodeQuizCtx) {
+        openNodeQuiz("stage", nodeQuizCtx.stageId, 0);
+        return;
+      }
+      const nqdDot = target.closest("[data-nqd-idx]");
+      if (nqdDot && nodeQuizCtx) {
+        nodeQuizCtx.idx = Number(nqdDot.dataset.nqdIdx);
+        renderNodeQuizDrawer();
+        return;
+      }
+      if (target.closest("#btn-nqd-prev") && nodeQuizCtx) {
+        if (nodeQuizCtx.idx > 0) {
+          nodeQuizCtx.idx--;
+          renderNodeQuizDrawer();
+        }
+        return;
+      }
+      if (target.closest("#btn-nqd-next") && nodeQuizCtx) {
+        if (nodeQuizCtx.idx < nodeQuizCtx.ids.length - 1) {
+          nodeQuizCtx.idx++;
+          renderNodeQuizDrawer();
+        }
+        return;
+      }
+
+      // Quiz Interaction: option select, submit, peek, repractice, resolve, star
+      const optBtn = target.closest("[data-q-option]");
+      if (optBtn) {
+        const qid = optBtn.dataset.qid;
+        const optKey = optBtn.dataset.qOption;
+        const q = questionMap.get(qid);
+        if (!q || isQuestionSubmittedInView(qid)) return;
+        const curSet = new Set(getActiveDraftSelection(qid));
+        if (q.type === "single") {
+          curSet.clear();
+          curSet.add(optKey);
+        } else {
+          if (curSet.has(optKey)) curSet.delete(optKey);
+          else curSet.add(optKey);
+        }
+        draftSelections.set(qid, curSet);
+        if (nodeQuizCtx && !document.getElementById("node-quiz-drawer").hidden) renderNodeQuizDrawer();
+        else if (state.view === "quiz") renderQuizView();
+        return;
+      }
+      const submitBtn = target.closest("[data-q-submit]");
+      if (submitBtn) {
+        const qid = submitBtn.dataset.qSubmit;
+        const sel = Array.from(getActiveDraftSelection(qid));
+        if (!sel.length) return;
+        repracticeSet.delete(qid);
+        recordAttempt(qid, sel, state.quiz.currentRound);
+        renderAll();
+        return;
+      }
+      const peekBtn = target.closest("[data-q-peek]");
+      if (peekBtn) {
+        const qid = peekBtn.dataset.qPeek;
+        repracticeSet.delete(qid);
+        revealedQuestions.add(qid);
+        renderAll();
+        return;
+      }
+      const repracBtn = target.closest("[data-q-repractice]");
+      if (repracBtn) {
+        const qid = repracBtn.dataset.qRepractice;
+        repracticeSet.add(qid);
+        revealedQuestions.delete(qid);
+        draftSelections.delete(qid);
+        renderAll();
+        return;
+      }
+      const resolveBtn = target.closest("[data-toggle-mistake-resolved]");
+      if (resolveBtn) {
+        const qid = resolveBtn.dataset.toggleMistakeResolved;
+        toggleMistakeResolved(qid);
+        const nowRes = getQuestionStats(qid).mistakeResolved;
+        showToast(nowRes ? "已斩杀本题，移出活跃错题本" : "已将本题重新加入活跃错题本");
+        renderAll();
+        return;
+      }
+      const starBtn = target.closest("[data-toggle-star]");
+      if (starBtn) {
+        const qid = starBtn.dataset.toggleStar;
+        toggleStarQuestion(qid);
+        renderAll();
+        return;
+      }
+
+      // View 4 Quiz Subtabs, Filters, Nav & Stats Actions
+      const qSubBtn = target.closest("[data-quiz-subtab]");
+      if (qSubBtn) {
+        state.quizFilter.subtab = qSubBtn.dataset.quizSubtab;
+        saveState();
+        if (state.quizFilter.subtab === "practice") buildQuizDeck();
+        renderQuizView();
+        return;
+      }
+      const qPresetBtn = target.closest("[data-q-preset]");
+      if (qPresetBtn) {
+        state.quizFilter.preset = qPresetBtn.dataset.qPreset;
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderQuizView();
+        return;
+      }
+      if (target.closest("#btn-quiz-reshuffle")) {
+        buildQuizDeck();
+        quizIdx = 0;
+        renderQuizView();
+        return;
+      }
+      if (target.closest("#btn-quiz-reset-filter")) {
+        state.quizFilter = { ...defaultState().quizFilter, subtab: "practice" };
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderQuizView();
+        return;
+      }
+      if (target.closest("#btn-quiz-prev") || target.closest("#btn-quiz-prev-b")) {
+        if (quizIdx > 0) {
+          quizIdx--;
+          renderQuizView();
+        }
+        return;
+      }
+      if (target.closest("#btn-quiz-next") || target.closest("#btn-quiz-next-b")) {
+        if (quizIdx < quizDeckIds.length - 1) {
+          quizIdx++;
+          renderQuizView();
+        }
+        return;
+      }
+      const jumpSheet = target.closest("[data-quiz-jump-idx]");
+      if (jumpSheet) {
+        quizIdx = Number(jumpSheet.dataset.quizJumpIdx);
+        renderQuizView();
+        return;
+      }
+      const switchRoundBtn = target.closest("[data-switch-round]");
+      if (switchRoundBtn) {
+        state.quiz.currentRound = Number(switchRoundBtn.dataset.switchRound);
+        revealedQuestions.clear();
+        draftSelections.clear();
+        repracticeSet.clear();
+        markDataMutated(false);
+        buildQuizDeck();
+        renderAll();
+        if (document.getElementById("sync-dialog")?.open) renderSyncDialog();
+        showToast(`已切换至 ${roundLabel(state.quiz.currentRound)}`);
+        return;
+      }
+      const pracRoundWrong = target.closest("[data-practice-round-wrong]");
+      if (pracRoundWrong) {
+        state.view = "quiz";
+        state.quizFilter.subtab = "practice";
+        state.quizFilter.preset = "active-wrong";
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderAll();
+        return;
+      }
+      const pracStageBtn = target.closest("[data-practice-stage]");
+      if (pracStageBtn) {
+        state.view = "quiz";
+        state.quizFilter.subtab = "practice";
+        state.quizFilter.preset = "all";
+        state.quizFilter.stage = pracStageBtn.dataset.practiceStage;
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderAll();
+        return;
+      }
+      const mFilterBtn = target.closest("[data-mistake-filter]");
+      if (mFilterBtn) {
+        state.quizFilter.mistakeFilter = mFilterBtn.dataset.mistakeFilter;
+        saveState();
+        renderQuizView();
+        return;
+      }
+      const openSingleQidBtn = target.closest("[data-open-single-qid]");
+      if (openSingleQidBtn) {
+        const qid = openSingleQidBtn.dataset.openSingleQid;
+        state.quizFilter.subtab = "practice";
+        state.quizFilter.preset = "all";
+        state.quizFilter.stage = "all";
+        state.quizFilter.subject = "all";
+        state.quizFilter.year = "all";
+        state.quizFilter.qtype = "all";
+        saveState();
+        buildQuizDeck();
+        const found = quizDeckIds.indexOf(qid);
+        quizIdx = found >= 0 ? found : 0;
+        renderQuizView();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      const jumpMtgFromQuiz = target.closest("[data-jump-meeting-from-quiz]");
+      if (jumpMtgFromQuiz) {
+        const mid = jumpMtgFromQuiz.dataset.jumpMeetingFromQuiz;
+        const m = meetingMap.get(mid);
+        if (m) {
+          closeNodeQuizDrawer();
+          state.view = "timeline";
+          state.eraMode = "all";
+          state.focusStageOnly = false;
+          state.mtgScope = "all";
+          focusTimelineAndMeeting({ stageId: m.stageId, eventId: m.eventId, meetingId: m.id });
+        }
         return;
       }
 
@@ -4597,9 +7838,10 @@
         return;
       }
 
-      // Jump from Synthesis back to Timeline
+      // Jump back to Timeline from Synthesis or Quiz
       const jumpTlEv = target.closest("[data-jump-timeline-event]");
       if (jumpTlEv) {
+        closeNodeQuizDrawer();
         state.view = "timeline";
         state.eraMode = "all";
         state.focusStageOnly = false;
@@ -4611,6 +7853,7 @@
       }
       const jumpTlSt = target.closest("[data-jump-timeline-stage]");
       if (jumpTlSt) {
+        closeNodeQuizDrawer();
         state.view = "timeline";
         state.eraMode = "all";
         state.focusStageOnly = false;
@@ -4669,7 +7912,6 @@
           } else {
             setMastery(card.id, "unseen");
             flashStats.again++;
-            // Re-queue failed card a few slots later for active recall
             const insertAt = Math.min(flashDeck.length, flashIdx + 4);
             flashDeck.splice(insertAt, 0, card);
           }
@@ -4702,6 +7944,17 @@
           state.focusStageOnly = false;
           state.mtgScope = "all";
           focusTimelineAndMeeting({ stageId: hitBtn.dataset.stageId, eventId: hitBtn.dataset.eventId, meetingId: hitBtn.dataset.meetingId });
+        } else if (hitType === "quiz") {
+          const item = questionMap.get(hitBtn.dataset.qid);
+          if (item) {
+            const firstMtg = (item.meetingIds || [])[0];
+            const firstEv = (item.eventIds || [])[0];
+            const kind = firstMtg ? "meeting" : firstEv ? "event" : "stage";
+            const nid = firstMtg || firstEv || item.stageIds[0];
+            const qInfo = getQuestionsForNode(kind, nid);
+            const idx = Math.max(0, qInfo.ids.indexOf(item.id));
+            openNodeQuiz(kind, nid, idx);
+          }
         } else {
           state.view = hitBtn.dataset.view || "synthesis";
           if (hitBtn.dataset.stageId) state.activeStageId = hitBtn.dataset.stageId;
@@ -4743,7 +7996,7 @@
         return;
       }
 
-      // Sync Dialog
+      // Sync Dialog Tabs & Actions
       if (target.closest("#btn-open-sync")) {
         renderSyncDialog();
         document.getElementById("sync-dialog").showModal();
@@ -4753,6 +8006,77 @@
         document.getElementById("sync-dialog").close();
         return;
       }
+      const syncTabBtn = target.closest("[data-sync-tab]");
+      if (syncTabBtn) {
+        syncDialogTab = syncTabBtn.dataset.syncTab;
+        renderSyncDialog();
+        return;
+      }
+
+      // GitHub Sync Dialog Controls
+      if (target.closest("#btn-gh-toggle-vis")) {
+        const inp = document.getElementById("gh-token");
+        if (inp) inp.type = inp.type === "password" ? "text" : "password";
+        return;
+      }
+      if (target.closest("#btn-gh-save")) {
+        const cfg = collectGitHubFormInputs();
+        saveGitHubConfig(cfg);
+        renderProgressHeader();
+        showToast("GitHub 私密仓库配置已保存至本机");
+        renderSyncDialog();
+        return;
+      }
+      if (target.closest("#btn-gh-test")) {
+        const cfg = collectGitHubFormInputs();
+        saveGitHubConfig(cfg);
+        renderSyncDialog();
+        testGitHubConnection(cfg).then(() => renderSyncDialog());
+        return;
+      }
+      if (target.closest("#btn-gh-sync-merge")) {
+        const cfg = collectGitHubFormInputs();
+        saveGitHubConfig(cfg);
+        syncWithGitHub("merge", false).then(() => renderSyncDialog());
+        return;
+      }
+      if (target.closest("#btn-gh-pull")) {
+        if (!window.confirm("仅拉取会用 GitHub 云端数据直接覆盖本机未同步改动（系统已自动备份本机快照），确定继续吗？")) return;
+        const cfg = collectGitHubFormInputs();
+        saveGitHubConfig(cfg);
+        syncWithGitHub("pull", false).then(() => {
+          renderAll();
+          renderSyncDialog();
+        });
+        return;
+      }
+      if (target.closest("#btn-gh-push")) {
+        if (!window.confirm("强制推送会直接用本机当前记录覆盖 GitHub 云端文件，确定继续吗？")) return;
+        const cfg = collectGitHubFormInputs();
+        saveGitHubConfig(cfg);
+        syncWithGitHub("push", false).then(() => renderSyncDialog());
+        return;
+      }
+      if (target.closest("#btn-restore-presync")) {
+        const snap = loadPreSyncSnapshot();
+        if (snap && snap.payload) {
+          applySyncPayload(snap.payload, "replace");
+          renderAll();
+          renderSyncDialog();
+          showToast("已恢复到上次同步前的本机状态");
+        }
+        return;
+      }
+      if (target.closest("#btn-gh-clear-token")) {
+        if (window.confirm("确定从本机清除 GitHub Fine-grained Token 吗？远端仓库数据不会被删除。")) {
+          clearGitHubToken();
+          renderSyncDialog();
+          showToast("已清除本机 Token");
+        }
+        return;
+      }
+
+      // Sync Code & Local Backup Actions
       if (target.closest("#btn-copy-sync-code")) {
         const box = document.getElementById("sync-code-box");
         box.select();
@@ -4764,38 +8088,72 @@
         }
         return;
       }
-      if (target.closest("#btn-apply-sync-code")) {
+      if (target.closest("#btn-apply-sync-code-merge") || target.closest("#btn-apply-sync-code-replace")) {
+        const mode = target.closest("#btn-apply-sync-code-replace") ? "replace" : "merge";
+        if (mode === "replace" && !window.confirm("覆盖恢复会替换当前本机记录，确定继续吗？")) return;
         try {
           const val = document.getElementById("sync-code-box").value;
-          const m = decodeSyncCode(val);
-          state.mastery = m;
-          saveState();
+          const payload = decodeSyncCode(val);
+          applySyncPayload(payload, mode);
           renderSyncDialog();
           renderAll();
-          showToast("进度已从同步口令成功恢复");
+          showToast(mode === "merge" ? "已从同步口令智能合并恢复" : "已从同步口令覆盖恢复");
         } catch (err) {
           showToast("同步口令格式无效，请检查是否完整复制");
         }
         return;
       }
       if (target.closest("#btn-export-json")) {
-        const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), mastery: state.mastery }, null, 2)], { type: "application/json" });
+        const payload = buildSyncPayload();
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
+        const dateTag = new Date().toISOString().slice(0, 10);
         a.href = url;
-        a.download = "史纲时间轴背诵进度.json";
+        a.download = `史纲时间轴与真题备份_${dateTag}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast("已导出 JSON 备份文件");
+        showToast("已导出完整 JSON 备份（不含任何 Token）");
+        return;
+      }
+      if (target.closest("#btn-reset-mastery-only")) {
+        if (window.confirm("确定只清空“未背/模糊/掌握”背诵标记吗？刷题记录与错题本将保留。")) {
+          state.mastery = {};
+          state.masteryUpdatedAt = {};
+          markDataMutated(false);
+          renderSyncDialog();
+          renderAll();
+          showToast("背诵熟练度已清空");
+        }
+        return;
+      }
+      if (target.closest("#btn-reset-quiz-only")) {
+        if (window.confirm("确定只清空全部真题刷题记录、多刷轨迹与错题笔记吗？背诵标记将保留。")) {
+          state.quiz = { currentRound: 1, autoResolveOnCorrect: state.quiz.autoResolveOnCorrect, records: {} };
+          revealedQuestions.clear();
+          draftSelections.clear();
+          repracticeSet.clear();
+          markDataMutated(false);
+          buildQuizDeck();
+          renderSyncDialog();
+          renderAll();
+          showToast("真题与错题记录已清空");
+        }
         return;
       }
       if (target.closest("#btn-reset-progress")) {
-        if (window.confirm("确定要清空全部“模糊/已掌握”背诵标记吗？此操作不可撤销。")) {
+        if (window.confirm("确定要清空全部背诵标记和真题错题记录吗？此操作不可撤销。")) {
           state.mastery = {};
-          saveState();
+          state.masteryUpdatedAt = {};
+          state.quiz = { currentRound: 1, autoResolveOnCorrect: false, records: {} };
+          revealedQuestions.clear();
+          draftSelections.clear();
+          repracticeSet.clear();
+          markDataMutated(false);
+          buildQuizDeck();
           renderSyncDialog();
           renderAll();
-          showToast("背诵进度已清空");
+          showToast("全部学习进度已清空");
         }
         return;
       }
@@ -4807,7 +8165,7 @@
       }
     });
 
-    // Change events (flashcard selects + JSON file import)
+    // Change events (flashcard selects, quiz filters/round, JSON import)
     document.addEventListener("change", (e) => {
       const id = e.target.id;
       if (id === "flash-scope" || id === "flash-type" || id === "flash-order") {
@@ -4815,24 +8173,60 @@
         saveState();
         buildFlashDeck();
         renderFlashView();
-      } else if (id === "input-import-json") {
+      } else if (id === "qf-subject" || id === "qf-stage" || id === "qf-year" || id === "qf-qtype" || id === "qf-order") {
+        state.quizFilter[id.replace("qf-", "")] = e.target.value;
+        quizIdx = 0;
+        saveState();
+        buildQuizDeck();
+        renderQuizView();
+      } else if (id === "main-round-select" || id === "nqd-round-select") {
+        state.quiz.currentRound = Number(e.target.value) || 1;
+        revealedQuestions.clear();
+        draftSelections.clear();
+        repracticeSet.clear();
+        markDataMutated(false);
+        buildQuizDeck();
+        renderAll();
+        showToast(`已切换至 ${roundLabel(state.quiz.currentRound)}`);
+      } else if (id === "chk-auto-resolve") {
+        state.quiz.autoResolveOnCorrect = Boolean(e.target.checked);
+        markDataMutated(true);
+      } else if (id === "input-import-json-merge" || id === "input-import-json-replace") {
+        const mode = id === "input-import-json-replace" ? "replace" : "merge";
         const file = e.target.files[0];
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
           try {
-            const m = decodeSyncCode(String(reader.result));
-            state.mastery = m;
-            saveState();
+            const payload = decodeSyncCode(String(reader.result));
+            applySyncPayload(payload, mode);
             renderSyncDialog();
             renderAll();
-            showToast("JSON 进度文件导入成功");
+            showToast(mode === "merge" ? "JSON 备份已智能合并导入" : "JSON 备份已覆盖恢复");
           } catch (err) {
             showToast("JSON 文件格式无效");
           }
         };
         reader.readAsText(file);
+        e.target.value = "";
       }
+    });
+
+    // Debounced input save for mistake notes (never steals focus)
+    document.addEventListener("input", (e) => {
+      const noteEl = e.target.closest("[data-q-note]");
+      if (!noteEl) return;
+      const qid = noteEl.dataset.qNote;
+      const prefix = noteEl.dataset.notePrefix || "main";
+      const val = noteEl.value;
+      const statusEl = document.getElementById(`${prefix}-note-status-${qid}`);
+      if (statusEl) statusEl.textContent = "保存中...";
+      clearTimeout(noteDebounceTimer);
+      noteDebounceTimer = setTimeout(() => {
+        setQuestionNote(qid, val);
+        const stEl = document.getElementById(`${prefix}-note-status-${qid}`);
+        if (stEl) stEl.textContent = val.trim() ? "已自动保存 ✓" : "已清空";
+      }, 350);
     });
 
     // Search Input
@@ -4882,6 +8276,12 @@
         return;
       }
 
+      if (e.key === "Escape" && nodeQuizCtx && !document.getElementById("node-quiz-drawer").hidden) {
+        e.preventDefault();
+        closeNodeQuizDrawer();
+        return;
+      }
+
       if (e.key === "/") {
         e.preventDefault();
         const wrap = document.getElementById("search-wrap");
@@ -4892,11 +8292,49 @@
 
       if (e.key === "0") {
         e.preventDefault();
+        closeNodeQuizDrawer();
         state.view = "timeline";
         state.eraMode = "all";
         state.focusStageOnly = false;
         focusTimelineAndMeeting({ stageId: "stage-5", eventId: "ev-1949", meetingId: "mtg-1949-72" });
         return;
+      }
+
+      // Quiz Keyboard Shortcuts (Drawer open OR View 4 practice active)
+      const drawerOpen = Boolean(nodeQuizCtx && !document.getElementById("node-quiz-drawer").hidden);
+      const quizActive = drawerOpen || (state.view === "quiz" && (state.quizFilter.subtab || "practice") === "practice" && quizDeckIds.length > 0);
+      if (quizActive) {
+        const curQid = drawerOpen ? nodeQuizCtx.ids[nodeQuizCtx.idx] : quizDeckIds[quizIdx];
+        const lowerKey = e.key.toLowerCase();
+        if (["a", "b", "c", "d"].includes(lowerKey) && curQid) {
+          e.preventDefault();
+          const optBtn = document.querySelector(`[data-question-card="${curQid}"] [data-q-option="${lowerKey.toUpperCase()}"]`);
+          optBtn?.click();
+          return;
+        }
+        if (e.key === "Enter" && curQid) {
+          e.preventDefault();
+          if (!isQuestionSubmittedInView(curQid)) {
+            document.querySelector(`[data-q-submit="${curQid}"]`)?.click();
+          } else if (drawerOpen) {
+            document.getElementById("btn-nqd-next")?.click();
+          } else {
+            document.getElementById("btn-quiz-next")?.click();
+          }
+          return;
+        }
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          if (drawerOpen) document.getElementById("btn-nqd-prev")?.click();
+          else document.getElementById("btn-quiz-prev")?.click();
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          if (drawerOpen) document.getElementById("btn-nqd-next")?.click();
+          else document.getElementById("btn-quiz-next")?.click();
+          return;
+        }
       }
 
       if (state.view === "flashcard" && flashDeck.length) {
