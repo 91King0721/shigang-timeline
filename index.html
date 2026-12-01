@@ -286,6 +286,9 @@
       letter-spacing: 0.01em;
       white-space: nowrap;
       color: #FFFFFF;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
     }
 
     .brand-mainline {
@@ -3363,6 +3366,435 @@
       color: var(--pivot-crimson);
     }
 
+    /* Hidden Choice-Stats Easter Egg Dialog */
+    dialog.egg-dialog {
+      width: min(860px, calc(100vw - 24px));
+    }
+    .egg-disclaimer {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--state-vague-border);
+      background-color: var(--state-vague-bg);
+      color: var(--state-vague);
+      font-size: 12.5px;
+      line-height: 1.55;
+    }
+    .egg-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .egg-pills-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .egg-pill {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+    .egg-pill:hover {
+      background-color: var(--bg-hover);
+      color: var(--ink-primary);
+    }
+    .egg-pill.active {
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .egg-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .egg-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-rail);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .egg-card-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 7px;
+    }
+    .egg-card-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .egg-card-sub {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+    }
+    .egg-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .egg-bar-row {
+      display: grid;
+      grid-template-columns: 30px 1fr 78px;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+    .egg-bar-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 0;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-primary);
+    }
+    .egg-bar-row.is-top .egg-bar-letter {
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+    }
+    .egg-bar-track {
+      height: 18px;
+      background-color: var(--track-bg);
+      border-radius: 3px;
+      overflow: hidden;
+      position: relative;
+    }
+    .egg-bar-fill {
+      height: 100%;
+      background-color: var(--ink-muted);
+      border-radius: 3px;
+      transition: width 0.2s ease;
+    }
+    .egg-bar-row.is-top .egg-bar-fill {
+      background-color: var(--accent-cobalt);
+    }
+    .egg-bar-row.is-low .egg-bar-fill {
+      background-color: var(--pivot-crimson);
+      opacity: 0.78;
+    }
+    .egg-bar-val {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      text-align: right;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+    .egg-note {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+    }
+    .egg-len-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .egg-len-kpi {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      padding: 7px 8px;
+      text-align: center;
+    }
+    .egg-len-kpi .num {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .egg-len-kpi .lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .egg-len-kpi.k2 .num { color: var(--state-vague); }
+    .egg-len-kpi.k3 .num { color: var(--accent-cobalt); }
+    .egg-len-kpi.k4 .num { color: var(--pivot-crimson); }
+    .egg-stack-bar {
+      display: flex;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      background-color: var(--track-bg);
+      border: 1px solid var(--border-hairline);
+    }
+    .egg-stack-bar.compact {
+      height: 16px;
+    }
+    .egg-seg {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .egg-seg-2 { background-color: var(--state-vague); }
+    .egg-seg-3 { background-color: var(--accent-cobalt); }
+    .egg-seg-4 { background-color: var(--pivot-crimson); }
+    .egg-letter-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .egg-letter-pill {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      padding: 5px 4px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+    }
+    .egg-letter-pill strong {
+      color: var(--ink-primary);
+    }
+    .egg-combo-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .egg-combo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--ink-primary);
+    }
+    .egg-combo-chip.rank1 {
+      border-color: var(--accent-cobalt-border);
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+      font-weight: 700;
+    }
+    .egg-table-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-surface);
+    }
+    .egg-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+      min-width: 560px;
+    }
+    .egg-table th,
+    .egg-table td {
+      padding: 7px 9px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .egg-table thead th {
+      background-color: var(--bg-marginalia);
+      color: var(--ink-secondary);
+      font-weight: 700;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+    .egg-table tbody tr:last-child td {
+      border-bottom: 0;
+    }
+    .egg-table tbody tr.is-highlight td {
+      background-color: var(--state-mastered-bg);
+    }
+    .egg-badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .egg-badge.ban {
+      background-color: var(--pivot-crimson-soft);
+      color: var(--pivot-crimson);
+      border: 1px solid var(--pivot-crimson-border);
+    }
+    .egg-badge.zero {
+      background-color: var(--state-vague-bg);
+      color: var(--state-vague);
+      border: 1px solid var(--state-vague-border);
+    }
+    .egg-badge.hot {
+      background-color: var(--accent-cobalt-soft);
+      color: var(--accent-cobalt);
+      border: 1px solid var(--accent-cobalt-border);
+    }
+    .egg-badge.ok {
+      background-color: var(--state-mastered-bg);
+      color: var(--state-mastered);
+      border: 1px solid var(--state-mastered-border);
+    }
+    .egg-tips-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .egg-tip-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-rail);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .egg-tip-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .egg-tip-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .egg-tip-body {
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-secondary);
+    }
+    .egg-tip-body strong {
+      color: var(--ink-primary);
+    }
+    .egg-calc-box {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      background-color: var(--bg-rail);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .egg-stepper-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .egg-stepper-card {
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      padding: 8px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      align-items: center;
+    }
+    .egg-stepper-card .ltr {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .egg-stepper-ctrl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .egg-step-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-rail);
+      color: var(--ink-primary);
+      font-weight: 700;
+      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .egg-step-btn:hover {
+      background-color: var(--bg-hover);
+    }
+    .egg-step-val {
+      min-width: 24px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .egg-num-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .egg-num-btn {
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--ink-secondary);
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .egg-num-btn:hover {
+      background-color: var(--bg-hover);
+    }
+    .egg-num-btn.active {
+      border-color: var(--accent-cobalt);
+      background-color: var(--accent-cobalt);
+      color: #FFFFFF;
+    }
+    .sync-egg-footer {
+      border-top: 1px dashed var(--border-hairline);
+      padding-top: 10px;
+      margin-top: 2px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .egg-secret-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      padding: 4px 6px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+    .egg-secret-btn:hover {
+      color: var(--accent-cobalt);
+      background-color: var(--bg-rail);
+    }
+
     @media (max-width: 1179px) {
       .cockpit-metrics {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -3381,8 +3813,14 @@
       .q-opt-btn,
       .quiz-subtab,
       .dialog-tab,
-      .cockpit-link-btn {
+      .cockpit-link-btn,
+      .egg-pill,
+      .egg-num-btn,
+      .egg-step-btn {
         min-height: 44px;
+      }
+      .egg-step-btn {
+        width: 44px;
       }
     }
 
@@ -3395,6 +3833,9 @@
       .quiz-wrap { padding: 12px 12px 84px; }
       .stats-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gh-form-grid { grid-template-columns: 1fr; }
+      .egg-grid-2,
+      .egg-tips-grid { grid-template-columns: 1fr; }
+      .egg-stepper-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .diag-bar-row { grid-template-columns: 115px 1fr 72px; }
       .quiz-drawer-sheet {
         width: 100vw;
@@ -3606,9 +4047,19 @@
     <div class="dialog-body" id="sync-dialog-body"></div>
   </dialog>
 
+  <!-- Hidden Easter Egg: 2010-2025 Choice Statistics & Exam Heuristics Dialog -->
+  <dialog class="sync-dialog egg-dialog" id="egg-dialog" aria-label="考场选择题统计小彩蛋">
+    <div class="dialog-head">
+      <h2>🎲 隐藏彩蛋 · 2010–2025 考研政治选择题大数据与邪修参考</h2>
+      <button type="button" class="hdr-btn" id="btn-close-egg">关闭</button>
+    </div>
+    <div class="dialog-body" id="egg-dialog-body"></div>
+  </dialog>
+
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
   <script src="./questions-data.js"></script>
+  <script src="./choice-stats-data.js"></script>
   <script>
   (() => {
     "use strict";
@@ -4121,6 +4572,15 @@
 
     // Exam Question Bank Indexes (from ./questions-data.js)
     const QUESTIONS = Array.isArray(window.EXAM_QUESTIONS) ? window.EXAM_QUESTIONS : [];
+    const CHOICE_STATS = window.CHOICE_STATS_DATA || null;
+    let eggState = {
+      tab: "overview",
+      subject: "all",
+      range: "allTime",
+      balance: { A: 4, B: 3, C: 2, D: 3 },
+      inspectMultiNum: 17
+    };
+    let eggTitleClicks = [];
     const questionMap = new Map(QUESTIONS.map((q) => [q.id, q]));
     const directByEvent = new Map();
     const directByMeeting = new Map();
@@ -7176,6 +7636,500 @@
           <button type="button" class="dialog-tab ${syncDialogTab === "rounds" ? "active" : ""}" data-sync-tab="rounds">多刷轮次 (${roundLabel(state.quiz.currentRound)})</button>
         </div>
         ${tabBody}
+        <div class="sync-egg-footer">
+          <button type="button" class="egg-secret-btn" id="btn-open-egg-from-sync">🎲 小彩蛋：2010–2025 政治选择题分布与蒙题邪修</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9.5 HIDDEN EASTER EGG: 2010-2025 CHOICE STATS & EXAM HEURISTICS
+    // =========================================================================
+    function eggPct(part, total) {
+      return total ? ((part / total) * 100).toFixed(1) : "0.0";
+    }
+
+    function eggStackBarHtml(countByLen, total, compact = false) {
+      const c2 = countByLen["2"] || 0;
+      const c3 = countByLen["3"] || 0;
+      const c4 = countByLen["4"] || 0;
+      if (!total) return `<div class="egg-stack-bar ${compact ? "compact" : ""}"></div>`;
+      const p2 = (c2 / total) * 100;
+      const p3 = (c3 / total) * 100;
+      const p4 = (c4 / total) * 100;
+      const seg = (cls, pct, label) => {
+        if (pct <= 0) return "";
+        const txt = pct >= 14 ? (compact ? `${Math.round(pct)}%` : `${label} ${Math.round(pct)}%`) : "";
+        return `<div class="egg-seg ${cls}" style="width:${pct.toFixed(2)}%" title="${label}: ${pct.toFixed(1)}%">${txt}</div>`;
+      };
+      return `
+        <div class="egg-stack-bar ${compact ? "compact" : ""}">
+          ${seg("egg-seg-2", p2, "2选")}
+          ${seg("egg-seg-3", p3, "3选")}
+          ${seg("egg-seg-4", p4, "4选")}
+        </div>
+      `;
+    }
+
+    function eggMultiVerdict(item) {
+      const c2 = item.countByLen["2"] || 0;
+      const c3 = item.countByLen["3"] || 0;
+      const c4 = item.countByLen["4"] || 0;
+      const total = c2 + c3 + c4 || 16;
+      if (c4 === 0) {
+        return { cls: "ban", text: "0全选禁区", tip: `16年0次全选！写不出优先排掉1~2个干扰项，切忌手滑ABCD全选` };
+      }
+      if (c2 === 0) {
+        if (c4 >= 10) {
+          return { cls: "hot", text: "0二选·全选大本营", tip: `16年0次二选、全选高达 ${eggPct(c4, total)}%！拿不准时重点在3选和ABCD全选里抉择` };
+        }
+        return { cls: "hot", text: "0二选·稳三冲四", tip: `16年0次二选！至少勾选3项，千万别只选两个就交卷` };
+      }
+      if (c3 >= 12) {
+        return { cls: "ok", text: "超级三选区", tip: `三选占比高达 ${eggPct(c3, total)}%，优先保留3个最有把握的选项` };
+      }
+      if (c4 >= 7) {
+        return { cls: "hot", text: "高全选区", tip: `全选率 ${eggPct(c4, total)}%，只要找不到明显硬伤表达，敢于考虑全选` };
+      }
+      if (c2 >= 6) {
+        return { cls: "zero", text: "二选常客", tip: `二选占比 ${eggPct(c2, total)}%，边缘没把握选项宁缺毋滥，不要硬凑三选` };
+      }
+      return { cls: "ok", text: "三选主力", tip: `三选占主流（${eggPct(c3, total)}%），结合题干与材料重点排掉无中生有/偷换概念项` };
+    }
+
+    function openEggDialog() {
+      const dlg = document.getElementById("egg-dialog");
+      if (!dlg) return;
+      renderEggDialog();
+      if (!dlg.open) dlg.showModal();
+    }
+
+    function renderEggOverviewTab(data) {
+      const curSubj = data.subjects.find((s) => s.id === eggState.subject) || data.subjects[0];
+      const bucket = curSubj[eggState.range] || curSubj.allTime;
+      const single = bucket.single;
+      const multi = bucket.multi;
+
+      const sCounts = ["A", "B", "C", "D"].map((l) => single.counts[l] || 0);
+      const sMax = Math.max(...sCounts);
+      const sMin = Math.min(...sCounts);
+      const maxBarRef = Math.max(1, ...sCounts);
+      const topLetters = ["A", "B", "C", "D"].filter((l) => (single.counts[l] || 0) === sMax);
+      const lowLetters = ["A", "B", "C", "D"].filter((l) => (single.counts[l] || 0) === sMin);
+
+      const m2 = multi.countByLen["2"] || 0;
+      const m3 = multi.countByLen["3"] || 0;
+      const m4 = multi.countByLen["4"] || 0;
+      const rangeLabel = eggState.range === "recent5" ? "近5年（2021–2025）" : "2010–2025（16年全量）";
+
+      return `
+        <div class="egg-controls-bar">
+          <div class="egg-pills-row" role="group" aria-label="科目筛选">
+            ${data.subjects.map((s) => `
+              <button type="button" class="egg-pill ${eggState.subject === s.id ? "active" : ""}" data-egg-subj="${s.id}">${esc(s.shortName)}</button>
+            `).join("")}
+          </div>
+          <div class="egg-pills-row" role="group" aria-label="年份口径">
+            <button type="button" class="egg-pill ${eggState.range === "allTime" ? "active" : ""}" data-egg-range="allTime">16年全量 (2010–2025)</button>
+            <button type="button" class="egg-pill ${eggState.range === "recent5" ? "active" : ""}" data-egg-range="recent5">近5年 (2021–2025)</button>
+          </div>
+        </div>
+
+        <div class="egg-grid-2">
+          <div class="egg-card">
+            <div class="egg-card-head">
+              <span class="egg-card-title">单选选项频率 · ${esc(curSubj.name)}</span>
+              <span class="egg-card-sub">${esc(curSubj.rangeHint)} · 共 ${single.total} 题</span>
+            </div>
+            <div class="egg-bar-list">
+              ${["A", "B", "C", "D"].map((ltr) => {
+                const cnt = single.counts[ltr] || 0;
+                const pct = eggPct(cnt, single.total);
+                const w = single.total ? Math.round((cnt / maxBarRef) * 100) : 0;
+                const cls = cnt === sMax && sMax > sMin ? "is-top" : (cnt === sMin && sMax > sMin ? "is-low" : "");
+                return `
+                  <div class="egg-bar-row ${cls}">
+                    <span class="egg-bar-letter">${ltr}</span>
+                    <div class="egg-bar-track"><div class="egg-bar-fill" style="width:${w}%"></div></div>
+                    <span class="egg-bar-val">${cnt}次 (${pct}%)</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="egg-note">
+              <strong>${rangeLabel}：</strong>统编原卷最高 <strong>${topLetters.join("/")}</strong>（${eggPct(sMax, single.total)}%），最低 <strong>${lowLetters.join("/")}</strong>（${eggPct(sMin, single.total)}%）。
+              <span style="color:var(--ink-muted);">注：2013年起政治实行“一题多卷（花卷）”，实考选项顺序会被打乱，因此单选做题优先用「4-4-4-4 端水配平法」比硬赌某个字母更可靠。</span>
+            </div>
+          </div>
+
+          <div class="egg-card">
+            <div class="egg-card-head">
+              <span class="egg-card-title">多选个数组合 · ${esc(curSubj.name)}</span>
+              <span class="egg-card-sub">共 ${multi.total} 题</span>
+            </div>
+            <div class="egg-len-kpis">
+              <div class="egg-len-kpi k2">
+                <div class="num">${eggPct(m2, multi.total)}%</div>
+                <div class="lbl">二选 (${m2}题)</div>
+              </div>
+              <div class="egg-len-kpi k3">
+                <div class="num">${eggPct(m3, multi.total)}%</div>
+                <div class="lbl">三选 (${m3}题)</div>
+              </div>
+              <div class="egg-len-kpi k4">
+                <div class="num">${eggPct(m4, multi.total)}%</div>
+                <div class="lbl">四选全选 (${m4}题)</div>
+              </div>
+            </div>
+            ${eggStackBarHtml(multi.countByLen, multi.total, false)}
+            <div>
+              <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:5px;font-weight:700;">该科多选中各字母单字命中率</div>
+              <div class="egg-letter-grid">
+                ${["A", "B", "C", "D"].map((ltr) => {
+                  const lc = multi.letterAppear[ltr] || 0;
+                  return `<div class="egg-letter-pill"><strong>${ltr}</strong> ${eggPct(lc, multi.total)}%</div>`;
+                }).join("")}
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:5px;font-weight:700;">高频答案组合 TOP ${Math.min(8, multi.combos.length)}</div>
+              <div class="egg-combo-list">
+                ${multi.combos.slice(0, 8).map((c, idx) => `
+                  <span class="egg-combo-chip ${idx === 0 ? "rank1" : ""}">${c.combo} · ${c.count}次 (${eggPct(c.count, multi.total)}%)</span>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:12.5px;font-weight:700;color:var(--ink-secondary);margin-bottom:6px;">全科横向对比总表（${rangeLabel}）</div>
+          <div class="egg-table-scroll">
+            <table class="egg-table">
+              <thead>
+                <tr>
+                  <th>科目</th>
+                  <th>单选数</th>
+                  <th>单选最高/分布 (A/B/C/D)</th>
+                  <th>多选数</th>
+                  <th>二选</th>
+                  <th>三选</th>
+                  <th>四选全选</th>
+                  <th>多选第一组合</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.subjects.map((s) => {
+                  const b = s[eggState.range] || s.allTime;
+                  const sc = b.single.counts;
+                  const mc = b.multi.countByLen;
+                  const topS = Math.max(sc.A, sc.B, sc.C, sc.D);
+                  const topSLtrs = ["A", "B", "C", "D"].filter((l) => sc[l] === topS).join("/");
+                  const topCombo = b.multi.combos[0];
+                  return `
+                    <tr class="${s.id === eggState.subject ? "is-highlight" : ""}">
+                      <td><strong>${esc(s.shortName)}</strong></td>
+                      <td class="tabular">${b.single.total}</td>
+                      <td class="tabular"><strong>${topSLtrs}</strong> (${sc.A}/${sc.B}/${sc.C}/${sc.D})</td>
+                      <td class="tabular">${b.multi.total}</td>
+                      <td class="tabular">${eggPct(mc["2"], b.multi.total)}% (${mc["2"]})</td>
+                      <td class="tabular"><strong>${eggPct(mc["3"], b.multi.total)}%</strong> (${mc["3"]})</td>
+                      <td class="tabular">${eggPct(mc["4"], b.multi.total)}% (${mc["4"]})</td>
+                      <td class="tabular">${topCombo ? `${topCombo.combo} (${topCombo.count}次)` : "—"}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEggMatrixTab(data) {
+      const balancedYears = data.byYear.filter((y) => y.isBalanced4444);
+      const maxEverRun = Math.max(...data.byYear.map((y) => y.singleMaxRun));
+
+      return `
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-primary);margin-bottom:6px;">
+            多选题号 17–33 分布与禁区雷达（16 年每年 1 题，共 272 题）
+          </div>
+          <div class="egg-table-scroll">
+            <table class="egg-table">
+              <thead>
+                <tr>
+                  <th>题号</th>
+                  <th>主科</th>
+                  <th>2/3/4 选比例（橙二选 · 蓝三选 · 红全选）</th>
+                  <th>16年 (2/3/4)</th>
+                  <th>近5年 (2/3/4)</th>
+                  <th>高频组合</th>
+                  <th>特征标记</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${data.byMultiNum.map((item) => {
+                  const v = eggMultiVerdict(item);
+                  const c2 = item.countByLen["2"], c3 = item.countByLen["3"], c4 = item.countByLen["4"];
+                  const r2 = item.recent5ByLen["2"], r3 = item.recent5ByLen["3"], r4 = item.recent5ByLen["4"];
+                  return `
+                    <tr>
+                      <td class="tabular"><strong>第 ${item.num} 题</strong></td>
+                      <td>${esc(item.primarySubject)}</td>
+                      <td style="min-width:160px;">${eggStackBarHtml(item.countByLen, 16, true)}</td>
+                      <td class="tabular">${c2} / <strong>${c3}</strong> / ${c4}</td>
+                      <td class="tabular">${r2} / ${r3} / ${r4}</td>
+                      <td class="tabular">${item.topCombos.slice(0, 2).map((c) => `${c.combo}(${c.count})`).join(" · ")}</td>
+                      <td><span class="egg-badge ${v.cls}">${esc(v.text)}</span></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div style="font-size:13px;font-weight:700;color:var(--ink-primary);margin-bottom:4px;">
+            2010–2025 历年 16 道单选「4-4-4-4 端水图谱」与连号极值
+          </div>
+          <div style="font-size:12px;color:var(--ink-secondary);margin-bottom:6px;">
+            16 年中共有 <strong>${balancedYears.length}</strong> 年呈完美 <strong>4-4-4-4</strong>（含 2024、2025 连续两年），最大连续相同字母仅出现过 <strong>${maxEverRun} 连</strong>（<strong>从未出现 4 连号</strong>）。
+          </div>
+          <div class="egg-table-scroll">
+            <table class="egg-table">
+              <thead>
+                <tr>
+                  <th>年份</th>
+                  <th>单选 A/B/C/D 个数</th>
+                  <th>端水状态</th>
+                  <th>最大连号</th>
+                  <th>多选 2/3/4 选分布</th>
+                  <th>时政参考 (15/16 · 32 · 33)</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${[...data.byYear].reverse().map((yr) => {
+                  const sc = yr.singleCounts;
+                  const mb = yr.multiByLen;
+                  return `
+                    <tr class="${yr.isBalanced4444 ? "is-highlight" : ""}">
+                      <td class="tabular"><strong>${yr.year}</strong></td>
+                      <td class="tabular">A:${sc.A} · B:${sc.B} · C:${sc.C} · D:${sc.D}</td>
+                      <td>${yr.isBalanced4444 ? `<span class="egg-badge ok">完美 4-4-4-4</span>` : `<span style="color:var(--ink-muted);font-size:11.5px;">偏态微调</span>`}</td>
+                      <td class="tabular">${yr.singleMaxRun} 连</td>
+                      <td class="tabular">2选:${mb["2"]} · 3选:${mb["3"]} · 4选:${mb["4"]}</td>
+                      <td class="tabular">${yr.q15}/${yr.q16} · ${yr.q32} · ${yr.q33}</td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEggHeuristicsTab(data) {
+      const getS = (id) => data.subjects.find((s) => s.id === id);
+      const all = getS("all");
+      const my = getS("mayuan");
+      const mzt = getS("mzt");
+      const sg = getS("shigang");
+      const sx = getS("sixiu");
+      const sz = getS("shizheng");
+      const balCount = data.byYear.filter((y) => y.isBalanced4444).length;
+
+      return `
+        <div class="egg-tips-grid">
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">1. 单选（1–16）：4-4-4-4 端水配平 + 反四连号</span>
+              <span class="egg-badge ok">16年 ${balCount} 次绝对均分</span>
+            </div>
+            <div class="egg-tip-body">
+              全卷 256 道单选极为均衡（A ${eggPct(all.allTime.single.counts.A, 256)}% / B ${eggPct(all.allTime.single.counts.B, 256)}% / C ${eggPct(all.allTime.single.counts.C, 256)}% / D ${eggPct(all.allTime.single.counts.D, 256)}%），<strong>2024、2025 均回归完美 4-4-4-4</strong>，且 16 年从未出现 4 连相同字母。<br/>
+              <strong>邪修口诀：</strong>因为花卷会打乱字母位置，考场最稳不是无脑选某个字母，而是先数清自己<strong>稳拿的题各选了几个</strong>，哪两个字母少于 3 个、或避免凑出 4 连号，不会做的单选就往缺口补；其中 15–16 题若题干宏大、囊括全局，高频归位选项偏多。
+            </div>
+          </div>
+
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">2. 马原多选（17–21）：全选禁区，近年二选猛涨</span>
+              <span class="egg-badge ban">近5年4选仅 ${eggPct(my.recent5.multi.countByLen["4"], my.recent5.multi.total)}%</span>
+            </div>
+            <div class="egg-tip-body">
+              马原 78 道多选中，全选 ABCD 只占 <strong>${eggPct(my.allTime.multi.countByLen["4"], my.allTime.multi.total)}%</strong>（第 17、20 题甚至 16 年 <strong>0 次全选</strong>）；更夸张的是近 5 年 24 题中，<strong>二选占比飙升至 ${eggPct(my.recent5.multi.countByLen["2"], my.recent5.multi.total)}%</strong>（超过三选的 ${eggPct(my.recent5.multi.countByLen["3"], my.recent5.multi.total)}%）。<br/>
+              <strong>邪修口诀：</strong>马原多选千万别贪多全选！只要读到一个选项出现<strong>偷换主语、因果倒置、夸大“唯一/决定”或与题干无关的正确废话</strong>，果断砍掉，宁选 2 项不硬凑 3 项，绝不轻易 4 选。
+            </div>
+          </div>
+
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">3. 毛中特·新思想多选（22–26）：极忌二选，三选打底</span>
+              <span class="egg-badge hot">3+4选合占 ${eggPct(mzt.allTime.multi.countByLen["3"] + mzt.allTime.multi.countByLen["4"], mzt.allTime.multi.total)}%</span>
+            </div>
+            <div class="egg-tip-body">
+              毛中特 79 道多选中，<strong>二选 16 年仅出现 ${mzt.allTime.multi.countByLen["2"]} 次（${eggPct(mzt.allTime.multi.countByLen["2"], mzt.allTime.multi.total)}%）</strong>，近 5 年更是只有 <strong>${eggPct(mzt.recent5.multi.countByLen["2"], mzt.recent5.multi.total)}%</strong>！其中第 22 题 93.8% 是三选，第 24、25 题 16 年 <strong>0 次二选</strong>，全选 ABCD 也常作为总榜第一（${eggPct(mzt.allTime.multi.countByLen["4"], mzt.allTime.multi.total)}%）。<br/>
+              <strong>邪修口诀：</strong>毛中特/新思想如果只挑出 2 个选项，大概率漏选了一个“看似像废话的正向政治表述”；第 23–26 题只要四项全在夸政策且无明显时态/主语硬伤，放心冲 3 选或全选。
+            </div>
+          </div>
+
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">4. 史纲多选（27–29）：稳健三选主力</span>
+              <span class="egg-badge ok">三选占比 ${eggPct(sg.allTime.multi.countByLen["3"], sg.allTime.multi.total)}%</span>
+            </div>
+            <div class="egg-tip-body">
+              史纲 52 道多选中 <strong>三选高达 ${eggPct(sg.allTime.multi.countByLen["3"], sg.allTime.multi.total)}%</strong>，二选 ${eggPct(sg.allTime.multi.countByLen["2"], sg.allTime.multi.total)}%，全选仅 ${eggPct(sg.allTime.multi.countByLen["4"], sg.allTime.multi.total)}%（第 28 题更是 16 年 <strong>0 次全选</strong>）。单选则 B 最高（${eggPct(sg.allTime.single.counts.B, sg.allTime.single.total)}%）、C 最低（${eggPct(sg.allTime.single.counts.C, sg.allTime.single.total)}%）。<br/>
+              <strong>邪修口诀：</strong>史纲最爱考“<strong>穿越时间线</strong>”（把延安/七大/建国后的提法安到五四/大革命/土地革命时期）和“<strong>夸大程度</strong>”（根本解决、完全消灭、彻底完成）。先把这种穿越项删掉 1 个，大概率落回稳稳的三选。
+            </div>
+          </div>
+
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">5. 思修与法治多选（30–31）：近年回归三选</span>
+              <span class="egg-badge zero">近5年三选 ${eggPct(sx.recent5.multi.countByLen["3"], sx.recent5.multi.total)}%</span>
+            </div>
+            <div class="egg-tip-body">
+              思修多选 16 年里 4 选（${eggPct(sx.allTime.multi.countByLen["4"], sx.allTime.multi.total)}%）与 3 选（${eggPct(sx.allTime.multi.countByLen["3"], sx.allTime.multi.total)}%）并立，但近 5 年 10 题中 <strong>三选占到 ${sx.recent5.multi.countByLen["3"]} 题（${eggPct(sx.recent5.multi.countByLen["3"], sx.recent5.multi.total)}%）</strong>，且二选也占 20%。<br/>
+              <strong>邪修口诀：</strong>法治题专门挖“道德 vs 法律”边界坑（比如把倡导性道德宣传夸大成刑罚惩治武器，或把“法律是底线/他律”写成“唯一约束”），遇到疑似越界表述果断排 1 个落回 3 选或 2 选。
+            </div>
+          </div>
+
+          <div class="egg-tip-card">
+            <div class="egg-tip-head">
+              <span class="egg-tip-title">6. 时政与当代多选（32–33）：16 年从未二选！</span>
+              <span class="egg-badge hot">0次二选 · 32题高全选</span>
+            </div>
+            <div class="egg-tip-body">
+              时政 32 道多选 16 年来 <strong>0 次二选（0.0%）</strong>！其中第 32 题（国内重大会议/周年事件）全选率 <strong>${eggPct(data.byMultiNum.find((x) => x.num === 32).countByLen["4"], 16)}%</strong>，且 <strong>2021–2025 连续 5 年全部是 ABCD 全选</strong>；第 33 题（外交/全球治理）则 <strong>${eggPct(data.byMultiNum.find((x) => x.num === 33).countByLen["3"], 16)}% 为三选</strong>。<br/>
+              <strong>邪修口诀：</strong>32 题只要没有离谱硬伤（如虚构数字/霸权词），闭眼敢冲 ABCD；33 题如果出现“主导国际秩序 / 代替多边机制 / 零和博弈 / 各国同步推进”，果断排除这 1 个送分陷阱落回三选！
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEggToolTab(data) {
+      const bal = eggState.balance;
+      const used = ["A", "B", "C", "D"].reduce((sum, l) => sum + (bal[l] || 0), 0);
+      const rem = Math.max(0, 16 - used);
+
+      // Compute shortfall relative to 4-4-4-4 balanced baseline
+      const gaps = ["A", "B", "C", "D"].map((l) => ({ letter: l, cur: bal[l] || 0, need: 4 - (bal[l] || 0) }));
+      const deficitList = gaps.filter((g) => g.need > 0).sort((a, b) => b.need - a.need);
+      const fullOrOver = gaps.filter((g) => g.need <= 0);
+
+      let adviceHtml = "";
+      if (used === 0) {
+        adviceHtml = `请点击上方各选项的 <code>+</code> 填入你<strong>做完卷面后有把握的单选题答案个数</strong>，系统将按历年最稳 <code>4-4-4-4</code> 配平目标实时算出蒙题优先级。`;
+      } else if (rem === 0) {
+        const isPerfect = gaps.every((g) => g.cur === 4);
+        adviceHtml = isPerfect
+          ? `<span style="color:var(--state-mastered);font-weight:700;">✨ 完美 4-4-4-4！</span> 你的 16 道单选已经严丝合缝贴合 2024–2025 两年真题分布，只需再顺手排查有没有连续 4 题选同一字母的异常连号即可。`
+          : `已填满 16 题。${deficitList.length ? `相比标准 4-4-4-4，目前 <strong>${deficitList.map((d) => `${d.letter} 少 ${d.need} 题`).join("、")}</strong>，而 <strong>${gaps.filter((g) => g.need < 0).map((g) => `${g.letter} 多出 ${-g.need} 题`).join("、")}</strong>——建议回头重点复核你拿不准却选了超额字母的题目。` : ""}`;
+      } else {
+        const topPri = deficitList.length ? deficitList.map((d) => `<strong>${d.letter}</strong>(缺${d.need}题)`).join(" ＞ ") : "当前各字母已达或接近4题";
+        const warnText = fullOrOver.length ? `；已满/超额选项 <strong>${fullOrOver.map((g) => `${g.letter}(已${g.cur})`).join("、")}</strong> 不会写时尽量避开` : "";
+        adviceHtml = `已稳拿 <strong>${used}</strong> 题，还剩 <strong>${rem}</strong> 道蒙题空间。按 4-4-4-4 配平缺口，补位优先级：${topPri}${warnText}（同时检查涂卡区尽量别连着涂 4 个同一字母）。`;
+      }
+
+      const item = data.byMultiNum.find((x) => x.num === eggState.inspectMultiNum) || data.byMultiNum[0];
+      const verdict = eggMultiVerdict(item);
+      const r2 = item.recent5ByLen["2"], r3 = item.recent5ByLen["3"], r4 = item.recent5ByLen["4"];
+
+      return `
+        <div class="egg-calc-box">
+          <div class="egg-card-head">
+            <span class="egg-card-title">单选 4-4-4-4 考场端水配平器（总上限 16 题）</span>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="mini-btn" id="btn-egg-bal-demo">示例(4/3/2/3)</button>
+              <button type="button" class="mini-btn" id="btn-egg-bal-reset">一键清零</button>
+            </div>
+          </div>
+          <div class="egg-stepper-grid">
+            ${["A", "B", "C", "D"].map((ltr) => `
+              <div class="egg-stepper-card">
+                <span class="ltr">选 ${ltr}</span>
+                <div class="egg-stepper-ctrl">
+                  <button type="button" class="egg-step-btn" data-egg-bal-letter="${ltr}" data-egg-bal-delta="-1" aria-label="减少 ${ltr}">−</button>
+                  <span class="egg-step-val">${bal[ltr] || 0}</span>
+                  <button type="button" class="egg-step-btn" data-egg-bal-letter="${ltr}" data-egg-bal-delta="1" aria-label="增加 ${ltr}">+</button>
+                </div>
+                <span style="font-size:11px;color:${4 - (bal[ltr] || 0) > 0 ? "var(--accent-cobalt)" : "var(--ink-muted)"};">${4 - (bal[ltr] || 0) > 0 ? `距4缺 ${4 - (bal[ltr] || 0)}` : (bal[ltr] === 4 ? "已满 4 题" : `超 ${bal[ltr] - 4} 题`)}</span>
+              </div>
+            `).join("")}
+          </div>
+          <div class="egg-note">${adviceHtml}</div>
+        </div>
+
+        <div class="egg-calc-box">
+          <div class="egg-card-head">
+            <span class="egg-card-title">多选题号 17–33 逐题一键速查（点题号看邪修）</span>
+            <span class="egg-badge ${verdict.cls}">${esc(verdict.text)}</span>
+          </div>
+          <div class="egg-num-grid" role="group" aria-label="选择多选题号">
+            ${data.byMultiNum.map((m) => `
+              <button type="button" class="egg-num-btn ${m.num === item.num ? "active" : ""}" data-egg-inspect-num="${m.num}">${m.num}</button>
+            `).join("")}
+          </div>
+          <div class="egg-grid-2">
+            <div style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:var(--radius-sm);padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-weight:700;font-size:13.5px;">第 ${item.num} 题 · ${esc(item.primarySubject)}</div>
+              <div style="font-size:12px;color:var(--ink-secondary);">16年：2选 <strong>${item.countByLen["2"]}</strong>次 · 3选 <strong>${item.countByLen["3"]}</strong>次 · 4选 <strong>${item.countByLen["4"]}</strong>次</div>
+              ${eggStackBarHtml(item.countByLen, 16, false)}
+              <div style="font-size:12px;color:var(--ink-secondary);">近5年 (2021–2025)：2选 <strong>${r2}</strong>次 · 3选 <strong>${r3}</strong>次 · 4选 <strong>${r4}</strong>次</div>
+              ${eggStackBarHtml(item.recent5ByLen, 5, true)}
+            </div>
+            <div style="background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:var(--radius-sm);padding:10px 12px;display:flex;flex-direction:column;gap:8px;">
+              <div style="font-weight:700;font-size:12.5px;color:var(--ink-secondary);">历史高频组合 TOP ${item.topCombos.length}</div>
+              <div class="egg-combo-list">
+                ${item.topCombos.map((c, idx) => `
+                  <span class="egg-combo-chip ${idx === 0 ? "rank1" : ""}">${c.combo} · ${c.count}/16 (${eggPct(c.count, 16)}%)</span>
+                `).join("")}
+              </div>
+              <div class="egg-note" style="margin-top:auto;">
+                <strong>邪修结论：</strong>${esc(verdict.tip)}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderEggDialog() {
+      const body = document.getElementById("egg-dialog-body");
+      if (!body) return;
+      if (!CHOICE_STATS || !Array.isArray(CHOICE_STATS.subjects)) {
+        body.innerHTML = `<div class="egg-disclaimer">未能加载统计数据文件 <code>choice-stats-data.js</code>，请确认该文件与 <code>index.html</code> 位于同一目录。</div>`;
+        return;
+      }
+
+      const tabs = [
+        { id: "overview", label: "分科单/多选频率" },
+        { id: "matrix", label: "题号雷区与端水表" },
+        { id: "heuristics", label: "考场应急邪修" },
+        { id: "tool", label: "端水配平与速查" }
+      ];
+
+      let content = "";
+      if (eggState.tab === "overview") content = renderEggOverviewTab(CHOICE_STATS);
+      else if (eggState.tab === "matrix") content = renderEggMatrixTab(CHOICE_STATS);
+      else if (eggState.tab === "heuristics") content = renderEggHeuristicsTab(CHOICE_STATS);
+      else content = renderEggToolTab(CHOICE_STATS);
+
+      body.innerHTML = `
+        <div class="egg-disclaimer">
+          <strong>🎲 声明（仅供写不出来时的邪修参考）：</strong>统计口径为 2010–2025 共 16 年考研政治官方真题（528 道选择题：单选 256 题 + 多选 272 题）。这并非正规做题方法，真正高分还得靠踏实背诵与精准排错；仅当考场卡壳实在拿不准时用作概率兜底。
+        </div>
+        <div class="dialog-tabs" role="tablist" aria-label="选择题统计面板切换">
+          ${tabs.map((t) => `
+            <button type="button" class="dialog-tab ${eggState.tab === t.id ? "active" : ""}" data-egg-tab="${t.id}">${esc(t.label)}</button>
+          `).join("")}
+        </div>
+        ${content}
       `;
     }
 
@@ -7996,6 +8950,76 @@
         return;
       }
 
+      // Hidden Easter Egg triggers & controls
+      if (target.closest(".brand-title")) {
+        const now = Date.now();
+        eggTitleClicks = eggTitleClicks.filter((t) => now - t < 1200);
+        eggTitleClicks.push(now);
+        if (eggTitleClicks.length >= 3) {
+          eggTitleClicks = [];
+          openEggDialog();
+          showToast("🎲 发现隐藏彩蛋：2010–2025 选择题玄学统计");
+        }
+        return;
+      }
+      if (target.closest("#btn-open-egg-from-sync")) {
+        document.getElementById("sync-dialog")?.close();
+        openEggDialog();
+        return;
+      }
+      if (target.closest("#btn-close-egg") || target.id === "egg-dialog") {
+        document.getElementById("egg-dialog")?.close();
+        return;
+      }
+      const eggTabBtn = target.closest("[data-egg-tab]");
+      if (eggTabBtn) {
+        eggState.tab = eggTabBtn.dataset.eggTab;
+        renderEggDialog();
+        return;
+      }
+      const eggSubjBtn = target.closest("[data-egg-subj]");
+      if (eggSubjBtn) {
+        eggState.subject = eggSubjBtn.dataset.eggSubj;
+        renderEggDialog();
+        return;
+      }
+      const eggRangeBtn = target.closest("[data-egg-range]");
+      if (eggRangeBtn) {
+        eggState.range = eggRangeBtn.dataset.eggRange;
+        renderEggDialog();
+        return;
+      }
+      const eggBalBtn = target.closest("[data-egg-bal-letter]");
+      if (eggBalBtn) {
+        const ltr = eggBalBtn.dataset.eggBalLetter;
+        const delta = Number(eggBalBtn.dataset.eggBalDelta) || 0;
+        const cur = eggState.balance[ltr] || 0;
+        const usedTotal = ["A", "B", "C", "D"].reduce((s, k) => s + (eggState.balance[k] || 0), 0);
+        if (delta > 0 && usedTotal < 16) {
+          eggState.balance[ltr] = cur + 1;
+        } else if (delta < 0 && cur > 0) {
+          eggState.balance[ltr] = cur - 1;
+        }
+        renderEggDialog();
+        return;
+      }
+      if (target.closest("#btn-egg-bal-reset")) {
+        eggState.balance = { A: 0, B: 0, C: 0, D: 0 };
+        renderEggDialog();
+        return;
+      }
+      if (target.closest("#btn-egg-bal-demo")) {
+        eggState.balance = { A: 4, B: 3, C: 2, D: 3 };
+        renderEggDialog();
+        return;
+      }
+      const eggNumBtn = target.closest("[data-egg-inspect-num]");
+      if (eggNumBtn) {
+        eggState.inspectMultiNum = Number(eggNumBtn.dataset.eggInspectNum) || 17;
+        renderEggDialog();
+        return;
+      }
+
       // Sync Dialog Tabs & Actions
       if (target.closest("#btn-open-sync")) {
         renderSyncDialog();
@@ -8287,6 +9311,12 @@
         const wrap = document.getElementById("search-wrap");
         wrap.classList.add("mobile-open");
         searchInput.focus();
+        return;
+      }
+
+      if (e.key === "?") {
+        e.preventDefault();
+        openEggDialog();
         return;
       }
 
